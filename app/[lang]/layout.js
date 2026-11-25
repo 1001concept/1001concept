@@ -44,6 +44,8 @@ export async function generateMetadata({ params }) {
     icons: {
       icon: [
         { url: '/favicon.ico', sizes: '48x48' },
+        // bản lớn cho Google Tìm kiếm (Google cần ảnh vuông, cạnh là bội số của 48)
+        { url: '/icon-192.png', type: 'image/png', sizes: '192x192' },
         { url: '/icon.svg', type: 'image/svg+xml' },
       ],
       apple: '/apple-icon.png',

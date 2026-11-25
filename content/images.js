@@ -29,7 +29,7 @@ export const images = {
 
   // Ảnh bìa bài tạp chí
   journalLight: 'wine-cabinet',
-  journalHouse: 'capy-house',
+  journalHouse: 'timber-house-028',
   journalWood: 'wine-lounge',
 };
 

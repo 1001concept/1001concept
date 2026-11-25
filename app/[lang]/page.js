@@ -111,6 +111,18 @@ export default async function Home({ params }) {
         </div>
       </section>
 
+      {/* Dải số liệu */}
+      <section className="kpis kpis--line" aria-label={h.workKicker}>
+        <dl className="wrap kpis__grid kpis__grid--two">
+          {h.stats.map((s, i) => (
+            <div key={s.label} data-reveal style={{ '--d': `${i * 0.08}s` }}>
+              <dt>{s.value}</dt>
+              <dd>{s.label}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
       {site.showProjects && (
         <section id="work" className="section">
           <div className="wrap">

@@ -2993,5 +2993,12 @@
     ],
     "width": 2119,
     "height": 2359
+  },
+  "founder": {
+    "widths": [
+      768
+    ],
+    "width": 768,
+    "height": 1144
   }
 }

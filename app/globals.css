@@ -2565,6 +2565,22 @@ a:focus-visible .img--zoom img {
   }
 }
 
+/* Biến thể: không nền, có đường kẻ dưới (trang chủ, nằm ngay sau dải nền màu) */
+.kpis--line {
+  margin-top: 0;
+  background: none;
+  border-bottom: 1px solid var(--line);
+}
+.kpis__grid--two {
+  max-width: 820px;
+  margin-inline: auto;
+}
+@media (min-width: 800px) {
+  .kpis__grid--two {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 /* Lưới dự án outsource: thẻ đều nhau như lưới dự án trang chủ */
 .ogrid {
   display: grid;
@@ -2608,5 +2624,38 @@ a:focus-visible .img--zoom img {
     grid-column: 1 / -1;
     justify-self: center;
     width: calc(50% - clamp(8px, 1.2vw, 16px));
+  }
+}
+
+/* Nhà sáng lập (trang Giới thiệu) */
+.founder {
+  display: grid;
+  gap: clamp(32px, 5vw, 80px);
+  align-items: center;
+}
+.founder__media {
+  max-width: 460px;
+}
+.founder__name {
+  margin-top: 24px;
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4.4vw, 3.8rem);
+  font-weight: 400;
+  line-height: 1.1;
+}
+.founder__role {
+  margin-top: 12px;
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.founder .story__body {
+  margin-top: 32px;
+  max-width: 52ch;
+}
+@media (min-width: 900px) {
+  .founder {
+    grid-template-columns: 5fr 7fr;
   }
 }

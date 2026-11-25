@@ -51,6 +51,21 @@ export default async function AboutPage({ params }) {
         <Block title={t.aboutTitle} paragraphs={t.about} />
       </section>
 
+      {/* Nhà sáng lập */}
+      <section className="section section--line">
+        <div className="wrap founder">
+          <div className="founder__media" data-reveal>
+            <Img name="founder" alt={`${t.founderName} — ${t.founderRole}`} ratio="3 / 4" sizes="(min-width: 900px) 36vw, 100vw" />
+          </div>
+          <div className="founder__text" data-reveal style={{ '--d': '0.1s' }}>
+            <p className="kicker">{t.founderKicker}</p>
+            <h2 className="founder__name">{t.founderName}</h2>
+            <p className="founder__role">{t.founderRole}</p>
+            <p className="story__body">{t.founderBio}</p>
+          </div>
+        </div>
+      </section>
+
       <section className="section section--raised">
         <Block title={t.philosophyTitle} lead={t.philosophyLead} paragraphs={t.philosophy} image="philosophySide" />
       </section>
