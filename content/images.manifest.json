@@ -3000,5 +3000,249 @@
     ],
     "width": 768,
     "height": 1144
+  },
+  "tim-villa-01": {
+    "widths": [
+      800,
+      1600,
+      2400
+    ],
+    "width": 3000,
+    "height": 2000
+  },
+  "tim-villa-02": {
+    "widths": [
+      800,
+      1600,
+      2400
+    ],
+    "width": 3000,
+    "height": 2000
+  },
+  "tim-villa-03": {
+    "widths": [
+      800,
+      1600,
+      2400
+    ],
+    "width": 3000,
+    "height": 2000
+  },
+  "tim-villa-04": {
+    "widths": [
+      800,
+      1600,
+      2250
+    ],
+    "width": 2250,
+    "height": 3000
+  },
+  "tim-villa-05": {
+    "widths": [
+      800,
+      1600,
+      2250
+    ],
+    "width": 2250,
+    "height": 3000
+  },
+  "tim-villa-06": {
+    "widths": [
+      800,
+      1600,
+      2400
+    ],
+    "width": 3000,
+    "height": 3000
+  },
+  "tim-villa-07": {
+    "widths": [
+      800,
+      1600,
+      2400
+    ],
+    "width": 3000,
+    "height": 2000
+  },
+  "tim-villa-08": {
+    "widths": [
+      800,
+      1600,
+      2250
+    ],
+    "width": 2250,
+    "height": 3000
+  },
+  "tim-villa-09": {
+    "widths": [
+      800,
+      1600,
+      2250
+    ],
+    "width": 2250,
+    "height": 3000
+  },
+  "tim-villa-10": {
+    "widths": [
+      800,
+      1600,
+      2250
+    ],
+    "width": 2250,
+    "height": 3000
+  },
+  "tim-villa-11": {
+    "widths": [
+      800,
+      1600,
+      2400
+    ],
+    "width": 3000,
+    "height": 2000
+  },
+  "tim-villa-12": {
+    "widths": [
+      800,
+      1600,
+      2400
+    ],
+    "width": 3000,
+    "height": 2000
+  },
+  "tim-villa-13": {
+    "widths": [
+      800,
+      1600
+    ],
+    "width": 1800,
+    "height": 1440
+  },
+  "tim-villa-14": {
+    "widths": [
+      800,
+      1600
+    ],
+    "width": 1800,
+    "height": 1440
+  },
+  "tim-villa-15": {
+    "widths": [
+      800,
+      1600
+    ],
+    "width": 1800,
+    "height": 1440
+  },
+  "tim-villa-16": {
+    "widths": [
+      800,
+      1600
+    ],
+    "width": 1800,
+    "height": 2250
+  },
+  "tim-villa-17": {
+    "widths": [
+      800,
+      1600
+    ],
+    "width": 1800,
+    "height": 2250
+  },
+  "tim-villa-18": {
+    "widths": [
+      800,
+      1600
+    ],
+    "width": 1800,
+    "height": 2250
+  },
+  "tim-villa-19": {
+    "widths": [
+      800,
+      1600
+    ],
+    "width": 1800,
+    "height": 1440
+  },
+  "tim-villa-20": {
+    "widths": [
+      800,
+      1600
+    ],
+    "width": 1800,
+    "height": 2250
+  },
+  "tim-villa-21": {
+    "widths": [
+      800,
+      1600
+    ],
+    "width": 1800,
+    "height": 1440
+  },
+  "tim-villa-22": {
+    "widths": [
+      800,
+      1600
+    ],
+    "width": 1800,
+    "height": 2250
+  },
+  "tim-villa-23": {
+    "widths": [
+      800,
+      1600
+    ],
+    "width": 1800,
+    "height": 1440
+  },
+  "tim-villa-24": {
+    "widths": [
+      800,
+      1600
+    ],
+    "width": 1800,
+    "height": 1440
+  },
+  "tim-villa-25": {
+    "widths": [
+      800,
+      1600
+    ],
+    "width": 1800,
+    "height": 2250
+  },
+  "tim-villa-26": {
+    "widths": [
+      800,
+      1600
+    ],
+    "width": 1800,
+    "height": 2250
+  },
+  "tim-villa-27": {
+    "widths": [
+      800,
+      1600
+    ],
+    "width": 1800,
+    "height": 2250
+  },
+  "tim-villa-28": {
+    "widths": [
+      800,
+      1600
+    ],
+    "width": 1800,
+    "height": 1125
+  },
+  "tim-villa-29": {
+    "widths": [
+      800,
+      1600
+    ],
+    "width": 1800,
+    "height": 2250
   }
 }

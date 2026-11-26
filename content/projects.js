@@ -786,6 +786,113 @@ export const projects = [
       },
     ],
   },
+  {
+    slug: 'tim-villa',
+    category: 'interior',
+    year: '2025',
+    area: '240 m²',
+    cover: 'tim-villa-09',
+    wide: 'tim-villa-01',
+    gallery: ['tim-villa-02', 'tim-villa-05'],
+    vi: {
+      title: 'Tim Villa',
+      tagline: 'Gỗ tối màu, đá vân ngang và ánh sáng hắt trong một tổng thể trầm ấm.',
+      location: 'TP. Hồ Chí Minh',
+      client: '',
+      type: 'Villa',
+      scope: ['Thiết kế'],
+      intro: [
+        'Tim Villa là biệt thự 240 m² tại TP. Hồ Chí Minh, được 1001Concept thiết kế nội thất năm 2025 theo phong cách hiện đại. Gỗ tối màu phủ gần như toàn bộ tường, đi cùng mảng đá sáng màu ở vách tivi và đèn hắt chạy dọc trần, kệ và tủ.',
+        'Trên nền trầm ấm đó, sofa và giường màu kem cùng vài điểm nhấn như chiếc ghế bành vàng mù tạt hay ghế cam ở góc làm việc giữ cho không gian không bị nặng.',
+      ],
+      statement: 'Một bảng vật liệu, nhiều sắc độ: gỗ, đá và ánh sáng ấm làm nên cả ngôi nhà.',
+    },
+    en: {
+      title: 'Tim Villa',
+      tagline: 'Dark timber, banded stone and concealed light in one warm, quiet whole.',
+      location: 'Ho Chi Minh City',
+      client: '',
+      type: 'Villa',
+      scope: ['Design'],
+      intro: [
+        'Tim Villa is a 240 m² villa in Ho Chi Minh City, with interiors designed by 1001Concept in 2025 in a modern style. Dark timber covers almost every wall, paired with a pale stone television wall and concealed lighting that runs along the ceilings, shelves and cabinets.',
+        'Against that warm, deep ground, cream sofas and beds and a few accents, such as a mustard armchair and an orange chair in the study corner, keep the space from feeling heavy.',
+      ],
+      statement: 'One palette, many shades: timber, stone and warm light shape the whole house.',
+    },
+    chapters: [
+      {
+        images: ['tim-villa-04', 'tim-villa-07', 'tim-villa-03', 'tim-villa-10', 'tim-villa-06', 'tim-villa-08', 'tim-villa-11', 'tim-villa-12'],
+        vi: {
+          title: 'Phòng khách',
+          zone: '',
+          text: [
+            'Sofa chữ L màu kem quay về vách tivi ốp đá vân ngang, hai bên là mảng gỗ tối và đèn tường dọc.',
+            'Góc phòng có quầy bar nhỏ với tủ kính hắt sáng và đôi ghế bành xám; kệ trưng bày gỗ có đèn hắt chạy dọc từng tầng.',
+          ],
+        },
+        en: {
+          title: 'Living room',
+          zone: '',
+          text: [
+            'A cream L-shaped sofa faces a television wall in banded stone, framed by dark timber panels and vertical wall lights.',
+            'In one corner is a small bar with a backlit glass cabinet and a pair of grey armchairs; timber display shelves are lit along every tier.',
+          ],
+        },
+      },
+      {
+        images: ['tim-villa-16', 'tim-villa-17', 'tim-villa-13', 'tim-villa-14', 'tim-villa-15', 'tim-villa-18'],
+        vi: {
+          title: 'Phòng ngủ 1',
+          zone: '',
+          text: [
+            'Đầu giường ốp gỗ bo cong ở hai góc, đi cùng đèn bàn hình đĩa. Bên cửa sổ là chiếc ghế bành vàng mù tạt và kệ sách hắt sáng; phía sau là tủ quần áo cửa kính.',
+          ],
+        },
+        en: {
+          title: 'Bedroom 1',
+          zone: '',
+          text: [
+            'The headboard wall is panelled in timber with rounded corners, paired with disc-shaped table lamps. By the window are a mustard armchair and backlit bookshelves; behind is a glass-fronted wardrobe.',
+          ],
+        },
+      },
+      {
+        images: ['tim-villa-19', 'tim-villa-21', 'tim-villa-22', 'tim-villa-23', 'tim-villa-24', 'tim-villa-25', 'tim-villa-26', 'tim-villa-20'],
+        vi: {
+          title: 'Phòng ngủ 2',
+          zone: '',
+          text: [
+            'Phòng ngủ thứ hai sáng hơn với tường màu be, giường bọc nệm kem và thảm vân đá. Kệ âm tường có đèn hắt chạy suốt một mặt tường, cạnh ô cửa sổ cao có rèm sáo.',
+          ],
+        },
+        en: {
+          title: 'Bedroom 2',
+          zone: '',
+          text: [
+            'The second bedroom is lighter, with beige walls, an upholstered cream bed and a stone-patterned rug. Lit recessed shelving runs along one wall, beside a tall window with slatted blinds.',
+          ],
+        },
+      },
+      {
+        images: ['tim-villa-27', 'tim-villa-28', 'tim-villa-29'],
+        vi: {
+          title: 'Sảnh & Góc làm việc',
+          zone: '',
+          text: [
+            'Một góc làm việc nhỏ đặt trong hốc tường gỗ, có bàn liền kệ và đèn hắt. Ở sảnh, kệ kim loại mảnh, chiếc ghế cam và bức tranh chân dung tạo một điểm dừng trước khi vào các phòng.',
+          ],
+        },
+        en: {
+          title: 'Hall & Study',
+          zone: '',
+          text: [
+            'A small study is set into a timber alcove, with a desk built into the shelving and concealed lighting. In the hall, slender metal shelves, an orange chair and a portrait painting make a pause before the rooms.',
+          ],
+        },
+      },
+    ],
+  },
 ];
 
 export const categories = {
