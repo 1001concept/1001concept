@@ -15,13 +15,7 @@ const GROUPS = [
       { key: 'process', href: '/process' },
     ],
   },
-  {
-    key: 'projects',
-    children: [
-      { key: 'selected', href: '/projects' },
-      { key: 'all', href: '/projects#all' },
-    ],
-  },
+  { key: 'projects', href: '/projects' },
   {
     key: 'services',
     children: [

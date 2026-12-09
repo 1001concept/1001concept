@@ -22,7 +22,7 @@
 // Thêm công trình mới: chép nguyên một mục { ... } bên dưới, đổi `slug` và nội dung.
 // Các trường `client` (chủ đầu tư) và `type` (loại hình) là tùy chọn.
 // ─────────────────────────────────────────────────────────────
-export const projects = [
+const list = [
   {
     slug: 'enghouse',
     category: 'interior',
@@ -901,7 +901,7 @@ export const projects = [
     category: 'interior',
     year: '',
     area: '139 m²',
-    cover: 'kim-house-17',
+    cover: 'kim-house-01',
     hero: 'kim-house-21',
     intro: ['kim-house-27', 'kim-house-03'],
     vi: {
@@ -1020,6 +1020,14 @@ export const projects = [
       },
     ],
   },
+];
+
+// Thứ tự hiển thị: các dự án trong FIRST đứng đầu (trang chủ, trang Dự án, dự án trước/sau),
+// các dự án còn lại giữ nguyên thứ tự trong danh sách trên.
+const FIRST = ['kim-house', 'enghouse', 'timber-house', 'tim-villa'];
+export const projects = [
+  ...FIRST.map((slug) => list.find((p) => p.slug === slug)).filter(Boolean),
+  ...list.filter((p) => !FIRST.includes(p.slug)),
 ];
 
 export const categories = {

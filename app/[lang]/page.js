@@ -19,12 +19,8 @@ export default async function Home({ params }) {
   const { lang } = await params;
   const dict = getDict(lang);
   const h = dict.home;
-  // Trang chủ: hai dự án mới nhất lên đầu, sau đó là các dự án còn lại theo thứ tự danh sách.
-  const NEWEST = ['kim-house', 'tim-villa'];
-  const featured = [
-    ...NEWEST.map((slug) => projects.find((p) => p.slug === slug)).filter(Boolean),
-    ...projects.filter((p) => !NEWEST.includes(p.slug)),
-  ].slice(0, 6);
+  // Trang chủ: 6 dự án đầu tiên (thứ tự đặt trong content/projects.js).
+  const featured = projects.slice(0, 6);
   const posts = getPosts(lang).slice(0, 3);
   const services = [
     ...dict.services.items.map((s) => ({ name: s.name, text: s.summary })),
