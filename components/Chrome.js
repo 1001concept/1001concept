@@ -71,7 +71,9 @@ export function Footer({ lang, dict }) {
           <span>
             © {new Date().getFullYear()} {site.name} {site.suffix}. {dict.footer.rights}
           </span>
-          <span>{site.city[lang]}</span>
+          <span>
+            <Link href={`/${lang}/terms`}>{dict.footer.terms}</Link> · {site.city[lang]}
+          </span>
         </div>
       </div>
     </footer>

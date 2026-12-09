@@ -51,6 +51,16 @@ export default async function ProcessPage({ params }) {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: t.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+          }),
+        }}
+      />
       <PageHero kicker={t.kicker} title={t.title} lead={t.lead} />
 
       <Timeline id="design" title={t.designTitle} steps={t.steps} t={t} />

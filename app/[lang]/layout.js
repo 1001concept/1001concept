@@ -4,6 +4,7 @@ import '../globals.css';
 import Header from '@/components/Header';
 import Reveal from '@/components/Reveal';
 import SmoothScroll from '@/components/SmoothScroll';
+import WebMcp from '@/components/WebMcp';
 import { ContactDock, Footer } from '@/components/Chrome';
 import { locales, site } from '@/content/site';
 import { getDict } from '@/lib/dict';
@@ -65,22 +66,57 @@ export default async function RootLayout({ children, params }) {
   if (!locales.includes(lang)) notFound();
   const dict = getDict(lang);
 
+  const orgId = `${site.url}/#organization`;
+  const address = {
+    '@type': 'PostalAddress',
+    streetAddress: site.address[lang],
+    addressLocality: site.city[lang],
+    postalCode: site.postalCode,
+    addressCountry: 'VN',
+  };
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'ProfessionalService',
-    name: `${site.name} ${site.suffix}`,
-    url: site.url,
-    telephone: site.phoneHref,
-    email: site.email,
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: site.address[lang],
-      addressLocality: site.city[lang],
-      postalCode: site.postalCode,
-      addressCountry: 'VN',
-    },
-    sameAs: site.social.map((s) => s.href),
-    description: dict.meta.description,
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': orgId,
+        name: `${site.name} ${site.suffix}`,
+        url: site.url,
+        logo: `${site.url}/icon-192.png`,
+        email: site.email,
+        telephone: site.phoneHref,
+        address,
+        sameAs: site.social.map((s) => s.href),
+        contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', telephone: site.phone, email: site.email, availableLanguage: ['vi', 'en'] },
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${site.url}/#website`,
+        url: site.url,
+        name: `${site.name} ${site.suffix}`,
+        inLanguage: lang,
+        publisher: { '@id': orgId },
+      },
+      {
+        '@type': 'ProfessionalService',
+        '@id': `${site.url}/#service`,
+        name: `${site.name} ${site.suffix}`,
+        url: site.url,
+        telephone: site.phoneHref,
+        email: site.email,
+        address,
+        description: dict.meta.description,
+        parent: { '@id': orgId },
+        hasOfferCatalog: {
+          '@type': 'OfferCatalog',
+          name: dict.services.title,
+          itemListElement: dict.services.items.map((s) => ({
+            '@type': 'Offer',
+            itemOffered: { '@type': 'Service', name: s.name, description: s.summary, provider: { '@id': orgId } },
+          })),
+        },
+      },
+    ],
   };
 
   return (
@@ -98,6 +134,10 @@ export default async function RootLayout({ children, params }) {
         {/* Chatbot AI chỉ hiện khi đã có khóa ANTHROPIC_API_KEY trong biến môi trường */}
         <ContactDock dict={dict} lang={lang} chat={Boolean(process.env.ANTHROPIC_API_KEY)} />
         <Reveal />
+        <WebMcp
+          lang={lang}
+          site={{ contact: { phone: site.phone, zalo: `https://zalo.me/${site.zalo}`, email: site.email, address: site.address[lang], hours: site.hours[lang] } }}
+        />
         <SmoothScroll />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </body>
