@@ -893,6 +893,133 @@ export const projects = [
       },
     ],
   },
+  {
+    // KIM HOUSE dùng bố cục biên tập riêng (layout: 'editorial'): ảnh mở đầu tràn màn hình,
+    // các khối "hai ảnh + chữ" đổi bên luân phiên, xen giữa là ảnh tràn ngang có chữ.
+    slug: 'kim-house',
+    layout: 'editorial',
+    category: 'interior',
+    year: '',
+    area: '139 m²',
+    cover: 'kim-house-17',
+    hero: 'kim-house-21',
+    intro: ['kim-house-27', 'kim-house-03'],
+    vi: {
+      title: 'KIM HOUSE',
+      tagline: 'Gỗ, đá và ánh sáng ấm trong một tổng thể Quiet Luxury.',
+      location: 'TP. Hồ Chí Minh',
+      client: '',
+      type: '',
+      style: 'Quiet Luxury',
+      scope: ['Thiết kế'],
+      intro: [
+        'KIM HOUSE rộng 139 m² tại TP. Hồ Chí Minh, được 1001Concept thiết kế nội thất theo tinh thần Quiet Luxury: ít chi tiết, bảng màu trầm và vật liệu được chọn kỹ.',
+        'Trần nan gỗ chạy suốt không gian chung, tường gỗ sẫm, sàn sáng màu và những mảng đá vân làm điểm nhấn. Ánh sáng được giấu trong kệ, tủ và hốc tường, để căn nhà ấm dần khi trời tối.',
+      ],
+      statement: 'Không gian lắng lại, vật liệu tự cất lời.',
+    },
+    en: {
+      title: 'KIM HOUSE',
+      tagline: 'Timber, stone and warm light in one quiet-luxury whole.',
+      location: 'Ho Chi Minh City',
+      client: '',
+      type: '',
+      style: 'Quiet Luxury',
+      scope: ['Design'],
+      intro: [
+        'KIM HOUSE is a 139 m² home in Ho Chi Minh City, with interiors designed by 1001Concept in the spirit of quiet luxury: few details, a deep palette and carefully chosen materials.',
+        'A slatted timber ceiling runs across the shared spaces, with dark timber walls, pale floors and veined stone as accents. Light is hidden in shelves, cabinets and wall niches, so the home grows warmer as evening falls.',
+      ],
+      statement: 'The space settles down; the materials speak for themselves.',
+    },
+    // Các khối nội dung theo thứ tự. type 'band' = ảnh tràn ngang có một câu chữ ở giữa.
+    sections: [
+      { type: 'band', image: 'kim-house-08' },
+      {
+        images: ['kim-house-17', 'kim-house-28'],
+        more: ['kim-house-01', 'kim-house-15', 'kim-house-18'],
+        vi: {
+          title: 'Phòng khách',
+          text: [
+            'Sofa bọc nệm màu nâu sẫm và bàn trà tròn mặt đá đặt sát vách kính lớn, nhìn ra khoảng xanh bên ngoài. Rèm mỏng lọc nắng ban ngày, đèn tường dọc giữ ánh sáng dịu vào buổi tối.',
+          ],
+        },
+        en: {
+          title: 'Living room',
+          text: [
+            'A deep brown upholstered sofa and a round stone-topped coffee table sit against a wide glass wall that looks out to the greenery. Sheer curtains soften the daylight; slim vertical wall lights keep the evening glow gentle.',
+          ],
+        },
+      },
+      { type: 'band', image: 'kim-house-20', vi: { text: 'Một trần gỗ nối liền các không gian sinh hoạt.' }, en: { text: 'One timber ceiling ties the living spaces together.' } },
+      {
+        images: ['kim-house-29', 'kim-house-05'],
+        more: ['kim-house-07', 'kim-house-19', 'kim-house-02'],
+        wide: ['kim-house-13', 'kim-house-11'],
+        vi: {
+          title: 'Phòng ăn',
+          text: [
+            'Bàn ăn tròn chân khối đặt dưới đèn treo mảnh, giữa phòng khách và bếp. Bức tường phía sau là hệ kệ gỗ sẫm với đèn hắt dưới từng tầng, được ngắt nhịp bằng một khối đá vân đứng.',
+          ],
+        },
+        en: {
+          title: 'Dining',
+          text: [
+            'A round pedestal dining table sits beneath a slender pendant, between the living room and the kitchen. Behind it, a wall of dark timber shelving is lit beneath every tier and broken by a standing block of veined stone.',
+          ],
+        },
+      },
+      { type: 'band', image: 'kim-house-04', vi: { text: 'Ánh sáng nằm trong kệ, không nằm trên trần.' }, en: { text: 'The light lives in the shelves, not on the ceiling.' } },
+      {
+        images: ['kim-house-25', 'kim-house-12'],
+        wide: ['kim-house-22', 'kim-house-23'],
+        vi: {
+          title: 'Bếp',
+          text: [
+            'Hệ tủ bếp tối màu kéo hết chiều cao tường, mặt bếp và ốp tường bằng đá tối. Đảo bếp vừa là chỗ sơ chế vừa là quầy ngồi nhanh, với một dải đèn hắt dọc theo kệ.',
+          ],
+        },
+        en: {
+          title: 'Kitchen',
+          text: [
+            'Dark kitchen cabinetry rises to full wall height, with worktops and splashback in dark stone. The island serves both for preparation and as a quick counter seat, with a line of concealed light along the shelf.',
+          ],
+        },
+      },
+      { type: 'band', image: 'kim-house-10' },
+      {
+        images: ['kim-house-26', 'kim-house-06'],
+        more: ['kim-house-16', 'kim-house-09'],
+        vi: {
+          title: 'Đá & chi tiết',
+          text: [
+            'Những khối đá vân đứng được dùng như điểm dừng của ánh nhìn giữa các mảng gỗ. Đèn treo, đồ gốm và sách trên kệ được chọn ít và đặt thưa, để từng bề mặt có chỗ bắt sáng.',
+          ],
+        },
+        en: {
+          title: 'Stone & details',
+          text: [
+            'Standing blocks of veined stone act as resting points for the eye between the timber surfaces. Pendants, ceramics and books on the shelves are few and spaced apart, leaving each surface room to catch the light.',
+          ],
+        },
+      },
+      {
+        images: ['kim-house-14', 'kim-house-24'],
+        vi: {
+          title: 'Hành lang',
+          text: [
+            'Hành lang ốp gỗ hai bên với khe sáng âm chạy sát sàn và trần. Không thấy đèn, chỉ thấy những đường sáng dẫn bước chân.',
+          ],
+        },
+        en: {
+          title: 'Hallway',
+          text: [
+            'The hallway is lined in timber on both sides, with recessed light slots running along the floor and ceiling. No fittings are visible, only lines of light that guide each step.',
+          ],
+        },
+      },
+    ],
+  },
 ];
 
 export const categories = {

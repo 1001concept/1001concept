@@ -19,7 +19,12 @@ export default async function Home({ params }) {
   const { lang } = await params;
   const dict = getDict(lang);
   const h = dict.home;
-  const featured = projects.slice(0, 4);
+  // Trang chủ: hai dự án mới nhất lên đầu, sau đó là các dự án còn lại theo thứ tự danh sách.
+  const NEWEST = ['kim-house', 'tim-villa'];
+  const featured = [
+    ...NEWEST.map((slug) => projects.find((p) => p.slug === slug)).filter(Boolean),
+    ...projects.filter((p) => !NEWEST.includes(p.slug)),
+  ].slice(0, 6);
   const posts = getPosts(lang).slice(0, 3);
   const services = [
     ...dict.services.items.map((s) => ({ name: s.name, text: s.summary })),
@@ -113,7 +118,7 @@ export default async function Home({ params }) {
 
       {/* Dải số liệu */}
       <section className="kpis kpis--line" aria-label={h.workKicker}>
-        <dl className="wrap kpis__grid kpis__grid--two">
+        <dl className="wrap kpis__grid kpis__grid--three">
           {h.stats.map((s, i) => (
             <div key={s.label} data-reveal style={{ '--d': `${i * 0.08}s` }}>
               <dt>{s.value}</dt>
@@ -128,12 +133,11 @@ export default async function Home({ params }) {
           <div className="wrap">
             <div className="shead">
               <div data-reveal>
-                <p className="kicker">{h.workKicker}</p>
                 <h2 className="h2">{h.workTitle}</h2>
               </div>
               <ArrowLink href={`/${lang}/projects#all`}>{dict.cta.allProjects}</ArrowLink>
             </div>
-            <div className="work">
+            <div className="work work--three">
               {featured.map((p, i) => (
                 <ProjectCard
                   key={p.slug}
@@ -141,7 +145,7 @@ export default async function Home({ params }) {
                   lang={lang}
                   index={i}
                   ratio="4 / 5"
-                  sizes="(min-width: 1100px) 25vw, (min-width: 640px) 50vw, 100vw"
+                  sizes="(min-width: 1100px) 33vw, (min-width: 640px) 50vw, 100vw"
                   label={dict.cta.viewProject}
                 />
               ))}

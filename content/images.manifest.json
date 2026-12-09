@@ -3244,5 +3244,259 @@
     ],
     "width": 1800,
     "height": 2250
+  },
+  "kim-house-01": {
+    "widths": [
+      800,
+      1600,
+      2400
+    ],
+    "width": 2400,
+    "height": 3000
+  },
+  "kim-house-02": {
+    "widths": [
+      800,
+      1600,
+      2400
+    ],
+    "width": 2400,
+    "height": 3000
+  },
+  "kim-house-03": {
+    "widths": [
+      800,
+      1600,
+      2400
+    ],
+    "width": 2400,
+    "height": 3000
+  },
+  "kim-house-04": {
+    "widths": [
+      800,
+      1600,
+      2400
+    ],
+    "width": 3000,
+    "height": 1687
+  },
+  "kim-house-05": {
+    "widths": [
+      800,
+      1600,
+      2400
+    ],
+    "width": 2400,
+    "height": 3000
+  },
+  "kim-house-06": {
+    "widths": [
+      800,
+      1600,
+      2400
+    ],
+    "width": 2400,
+    "height": 3000
+  },
+  "kim-house-07": {
+    "widths": [
+      800,
+      1600,
+      2400
+    ],
+    "width": 2400,
+    "height": 3000
+  },
+  "kim-house-08": {
+    "widths": [
+      800,
+      1600,
+      2400
+    ],
+    "width": 3000,
+    "height": 1687
+  },
+  "kim-house-09": {
+    "widths": [
+      800,
+      1600,
+      2400
+    ],
+    "width": 3000,
+    "height": 3000
+  },
+  "kim-house-10": {
+    "widths": [
+      800,
+      1600
+    ],
+    "width": 1800,
+    "height": 1012
+  },
+  "kim-house-11": {
+    "widths": [
+      800,
+      1600,
+      2400
+    ],
+    "width": 3000,
+    "height": 2400
+  },
+  "kim-house-12": {
+    "widths": [
+      800,
+      1600,
+      2400
+    ],
+    "width": 2400,
+    "height": 3000
+  },
+  "kim-house-13": {
+    "widths": [
+      800,
+      1600,
+      2400
+    ],
+    "width": 3000,
+    "height": 1687
+  },
+  "kim-house-14": {
+    "widths": [
+      800,
+      1440
+    ],
+    "width": 1440,
+    "height": 1800
+  },
+  "kim-house-15": {
+    "widths": [
+      800,
+      1440
+    ],
+    "width": 1440,
+    "height": 1800
+  },
+  "kim-house-16": {
+    "widths": [
+      800,
+      1440
+    ],
+    "width": 1440,
+    "height": 1800
+  },
+  "kim-house-17": {
+    "widths": [
+      800,
+      1440
+    ],
+    "width": 1440,
+    "height": 1800
+  },
+  "kim-house-18": {
+    "widths": [
+      800,
+      1440
+    ],
+    "width": 1440,
+    "height": 1800
+  },
+  "kim-house-19": {
+    "widths": [
+      800,
+      1440
+    ],
+    "width": 1440,
+    "height": 1800
+  },
+  "kim-house-20": {
+    "widths": [
+      800,
+      1600,
+      2400
+    ],
+    "width": 3000,
+    "height": 1688
+  },
+  "kim-house-21": {
+    "widths": [
+      800,
+      1600,
+      2400
+    ],
+    "width": 3000,
+    "height": 1688
+  },
+  "kim-house-22": {
+    "widths": [
+      800,
+      1600,
+      2400
+    ],
+    "width": 3000,
+    "height": 1687
+  },
+  "kim-house-23": {
+    "widths": [
+      800,
+      1600,
+      2400
+    ],
+    "width": 3000,
+    "height": 1687
+  },
+  "kim-house-24": {
+    "widths": [
+      800,
+      1600,
+      2400
+    ],
+    "width": 2400,
+    "height": 3000
+  },
+  "kim-house-25": {
+    "widths": [
+      800,
+      1600,
+      2400
+    ],
+    "width": 2400,
+    "height": 3000
+  },
+  "kim-house-26": {
+    "widths": [
+      800,
+      1600,
+      2400
+    ],
+    "width": 2400,
+    "height": 3000
+  },
+  "kim-house-27": {
+    "widths": [
+      800,
+      1600,
+      2400
+    ],
+    "width": 2400,
+    "height": 3000
+  },
+  "kim-house-28": {
+    "widths": [
+      800,
+      1600,
+      2400
+    ],
+    "width": 2400,
+    "height": 3000
+  },
+  "kim-house-29": {
+    "widths": [
+      800,
+      1600,
+      2400
+    ],
+    "width": 2400,
+    "height": 3000
   }
 }

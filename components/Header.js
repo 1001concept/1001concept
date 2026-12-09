@@ -92,8 +92,12 @@ export default function Header({ lang, nav }) {
   const best = allHrefs.filter(isCurrent).sort((a, b) => b.length - a.length)[0];
   const exact = (href) => (!href.includes('#') && base(href) === best ? 'page' : undefined);
 
-  // Trang chủ mở đầu bằng ảnh/video → chữ header màu sáng.
-  const overMedia = rest === '';
+  // Trang chủ (và trang có ảnh mở đầu tràn màn hình, đánh dấu [data-over-media]) → chữ header màu sáng.
+  const [mediaPage, setMediaPage] = useState(false);
+  useEffect(() => {
+    setMediaPage(Boolean(document.querySelector('[data-over-media]')));
+  }, [pathname]);
+  const overMedia = rest === '' || mediaPage;
   const light = overMedia && !scrolled && !open;
 
   return (

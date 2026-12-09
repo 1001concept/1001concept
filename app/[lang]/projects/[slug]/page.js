@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Carousel from '@/components/Carousel';
+import ProjectEditorial from '@/components/ProjectEditorial';
 import { CtaBand, Img } from '@/components/ui';
 import { imageAspect, isLandscape } from '@/content/images';
 import { getProject, projects } from '@/content/projects';
@@ -78,6 +79,10 @@ export default async function ProjectPage({ params }) {
 
   return (
     <>
+      {project.layout === 'editorial' ? <ProjectEditorial project={project} lang={lang} l={l} /> : null}
+
+      {project.layout !== 'editorial' && (
+        <>
       {/* 1. Mở đầu */}
       <section className="pj-intro">
         <div className="pj-intro__text">
@@ -211,6 +216,9 @@ export default async function ProjectPage({ params }) {
           </section>
         );
       })}
+
+        </>
+      )}
 
       {/* 5. Dự án trước / sau, dự án khác */}
       {next ? (

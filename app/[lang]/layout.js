@@ -95,7 +95,8 @@ export default async function RootLayout({ children, params }) {
         <Header lang={lang} nav={dict.nav} />
         <main id="main">{children}</main>
         <Footer lang={lang} dict={dict} />
-        <ContactDock dict={dict} />
+        {/* Chatbot AI chỉ hiện khi đã có khóa ANTHROPIC_API_KEY trong biến môi trường */}
+        <ContactDock dict={dict} lang={lang} chat={Boolean(process.env.ANTHROPIC_API_KEY)} />
         <Reveal />
         <SmoothScroll />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />

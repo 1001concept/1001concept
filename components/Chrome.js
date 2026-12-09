@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ChatWidget from '@/components/ChatWidget';
 import Logo from '@/components/Logo';
 import { site } from '@/content/site';
 
@@ -77,9 +78,10 @@ export function Footer({ lang, dict }) {
   );
 }
 
-export function ContactDock({ dict }) {
+export function ContactDock({ dict, lang, chat = false }) {
   return (
-    <div className="dock">
+    <div className={chat ? 'dock dock--chat' : 'dock'}>
+      {chat && <ChatWidget t={dict.chat} lang={lang} />}
       <a
         className="dock__zalo"
         href={`https://zalo.me/${site.zalo}`}
