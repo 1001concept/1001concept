@@ -10,7 +10,10 @@ const nextConfig = {
       '</.well-known/mcp/server-card.json>; rel="service-desc"; type="application/json"',
       '</sitemap.xml>; rel="sitemap"; type="application/xml"',
     ].join(', ');
-    return ['/', '/vi', '/en'].map((source) => ({ source, headers: [{ key: 'Link', value: link }, { key: 'Vary', value: 'Accept' }] }));
+    return [
+      ...['/', '/vi', '/en'].map((source) => ({ source, headers: [{ key: 'Link', value: link }, { key: 'Vary', value: 'Accept' }] })),
+      { source: '/fonts/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
+    ];
   },
   async redirects() {
     return [{ source: '/', destination: '/vi', permanent: true }];

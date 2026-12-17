@@ -1,6 +1,7 @@
-import { Be_Vietnam_Pro, Cormorant_Garamond } from 'next/font/google';
 import { notFound } from 'next/navigation';
+import '../fonts.css';
 import '../globals.css';
+import FontPreload from '@/components/FontPreload';
 import Header from '@/components/Header';
 import Reveal from '@/components/Reveal';
 import SmoothScroll from '@/components/SmoothScroll';
@@ -8,21 +9,6 @@ import WebMcp from '@/components/WebMcp';
 import { ContactDock, Footer } from '@/components/Chrome';
 import { locales, site } from '@/content/site';
 import { getDict } from '@/lib/dict';
-
-const serif = Cormorant_Garamond({
-  subsets: ['latin', 'vietnamese'],
-  weight: ['300', '400', '500'],
-  style: ['normal', 'italic'],
-  variable: '--font-serif',
-  display: 'swap',
-});
-
-const sans = Be_Vietnam_Pro({
-  subsets: ['latin', 'vietnamese'],
-  weight: ['300', '400', '500', '600'],
-  variable: '--font-sans',
-  display: 'swap',
-});
 
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
@@ -120,8 +106,9 @@ export default async function RootLayout({ children, params }) {
   };
 
   return (
-    <html lang={lang} className={`${serif.variable} ${sans.variable}`} suppressHydrationWarning>
+    <html lang={lang} suppressHydrationWarning>
       <head>
+        <FontPreload vi={lang === 'vi'} />
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}" }} />
       </head>
       <body>

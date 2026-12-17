@@ -1,8 +1,7 @@
-import { Be_Vietnam_Pro, Cormorant_Garamond } from 'next/font/google';
+import '../fonts.css';
 import '../globals.css';
+import FontPreload from '@/components/FontPreload';
 
-const serif = Cormorant_Garamond({ subsets: ['latin', 'vietnamese'], weight: ['400', '500'], variable: '--font-serif', display: 'swap' });
-const sans = Be_Vietnam_Pro({ subsets: ['latin', 'vietnamese'], weight: ['400', '500', '600'], variable: '--font-sans', display: 'swap' });
 
 export const viewport = { themeColor: '#f6f2ec', colorScheme: 'light' };
 
@@ -17,7 +16,10 @@ export const metadata = {
 
 export default function Layout({ children }) {
   return (
-    <html lang="vi" className={`${serif.variable} ${sans.variable}`}>
+    <html lang="vi">
+      <head>
+        <FontPreload />
+      </head>
       <body>{children}</body>
     </html>
   );
