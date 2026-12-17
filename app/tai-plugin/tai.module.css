@@ -75,7 +75,7 @@
 .dialog { width: min(480px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: 0; border: 0; border-radius: 8px; background: var(--bg); color: var(--ink); overflow: auto; }
 .dialog::backdrop { background: rgba(28, 23, 18, 0.62); }
 .sheet { position: relative; padding: 34px 34px 30px; }
-.page .sheet h2 { font-size: 2.2rem; padding-right: 44px; }
+.page .sheet h2 { outline: 0; font-size: 2.2rem; padding-right: 44px; }
 .close { position: absolute; top: 22px; right: 20px; width: 46px; height: 46px; display: grid; place-items: center; }
 .sheet form { display: grid; gap: 14px; margin-top: 10px; }
 .sheet form[hidden] { display: none; }

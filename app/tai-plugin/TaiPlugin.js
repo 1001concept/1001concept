@@ -113,7 +113,6 @@ const NEED = {
   name: 'Nhập họ và tên của bạn.',
   phone: 'Số điện thoại chưa đúng. Ví dụ: 0912 345 678.',
   email: 'Email chưa đúng. Ví dụ: ten@gmail.com.',
-  code: 'Mã tải không đúng. Hỏi lại người gửi link cho bạn.',
 };
 const FAIL = { limit: 'Thử quá nhiều lần. Chờ 10 phút rồi thử lại.', no_file: 'Chưa có bộ cài trên máy chủ. Báo lại cho 1001Concept.' };
 const KEEP = 'tai1001';
@@ -124,20 +123,18 @@ export function Download({ zip, rbz }) {
   const [err, setErr] = useState({});
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(false);
-  const [code, setCode] = useState('');
   const [phone, setPhone] = useState(false);
   const [note, setNote] = useState('');
   const box = useRef(null);
   const form = useRef(null);
 
   useEffect(() => {
-    try { setCode(decodeURIComponent(location.hash.slice(1))); } catch {}
     setPhone(/Android|iPhone|iPad/i.test(navigator.userAgent));
   }, []);
 
   // Trên điện thoại: gửi link sang máy tính. Không có bảng chia sẻ thì chép link.
   const pass = async () => {
-    const url = location.href;
+    const url = location.origin + location.pathname;
     if (navigator.share) {
       try { await navigator.share({ title: 'Tải 1001 AI Render', url }); } catch {}
       return;
@@ -156,6 +153,7 @@ export function Download({ zip, rbz }) {
     // nhớ trên máy này để lần sau tải bản mới không phải gõ lại
     try { for (const [n, v] of Object.entries(JSON.parse(localStorage.getItem(KEEP) || '{}'))) if (f.elements[n] && !f.elements[n].value) f.elements[n].value = v; } catch {}
     box.current.showModal();
+    box.current.querySelector('h2').focus(); // không để khung viền hiện quanh nút đóng
   };
 
   const send = async (e) => {
@@ -169,7 +167,6 @@ export function Download({ zip, rbz }) {
     setBusy(false);
     if (!j) return setErr({ all: 'Không kết nối được. Kiểm tra mạng rồi thử lại.' });
     if (NEED[j.error]) {
-      if (j.error === 'code') setCode('');
       setErr({ [j.error]: NEED[j.error] });
       return setTimeout(() => f.elements[j.error].focus());
     }
@@ -208,7 +205,7 @@ export function Download({ zip, rbz }) {
           <button type="button" className={s.close} aria-label="Đóng" onClick={() => box.current.close()}>
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
           </button>
-          <h2 id="f-title">{done ? 'Đang tải về' : kind === 'zip' ? 'Tải bộ cài' : 'Tải bản cập nhật'}</h2>
+          <h2 id="f-title" tabIndex={-1}>{done ? 'Đang tải về' : kind === 'zip' ? 'Tải bộ cài' : 'Tải bản cập nhật'}</h2>
           {done && (
             <div className={s.done}>
               <p>File nằm trong thư mục Downloads. {kind === 'zip' ? 'Làm theo năm bước cài đặt ở cuối trang.' : 'Cài đè trong Extension Manager rồi mở lại SketchUp.'}</p>
@@ -220,7 +217,6 @@ export function Download({ zip, rbz }) {
             {field('name', 'Họ và tên', { maxLength: 50, autoComplete: 'name' })}
             {field('phone', 'Số điện thoại', { type: 'tel', maxLength: 20, autoComplete: 'tel' })}
             {field('email', 'Email', { type: 'email', maxLength: 100, autoComplete: 'email' })}
-            {code ? <input type="hidden" name="code" value={code} readOnly /> : field('code', 'Mã tải, có trong link được gửi', { maxLength: 90, autoComplete: 'off', spellCheck: false })}
             <input type="hidden" name="kind" value={kind} readOnly />
             <p className={s.error} role="alert">{err.all}</p>
             <button className={s.cta} disabled={busy}>{busy ? 'Đang kiểm tra' : 'Tải về'}</button>

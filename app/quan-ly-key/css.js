@@ -23,6 +23,7 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke
 .cta{background:var(--ink);color:var(--paper);padding:0 20px}
 .cta:active{background:#45403b}
 .bad{color:var(--bad)}
+h2[tabindex]{outline:0}
 .wrap{max-width:720px;margin:0 auto;padding-left:20px;padding-right:20px}
 
 /* đăng nhập */

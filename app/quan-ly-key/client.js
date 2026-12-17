@@ -2,7 +2,7 @@
 // Nằm trong String.raw nên không được dùng dấu nháy ngược hay dấu $ liền ngoặc nhọn ở trong.
 export const JS = String.raw`
 const $=s=>document.querySelector(s);
-let code='',data=[],people=[],tab='wait',multi=false,picked=new Set(),last='',timer,msgTimer;
+let data=[],people=[],tab='wait',multi=false,picked=new Set(),last='',timer,msgTimer;
 const TERMS=[[7,'7 ngày'],[30,'30 ngày'],[90,'90 ngày'],[182,'6 tháng'],[365,'1 năm'],[0,'Không hạn']];
 const DO={wait:'Duyệt',ok:'Gia hạn',off:'Cấp lại'};
 const ICON={phone:'M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 5.5 5.5l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2Z',mail:'M3.5 6h17v12.5h-17zM4 6.5l8 6.5 8-6.5',go:'m9 5 7 7-7 7',tick:'m5 12.5 4.5 4.5L19 7.5',x:'M6 6l12 12M18 6 6 18'};
@@ -39,7 +39,7 @@ function show(inside){
 async function load(quiet){
   try{
     const j=await api({action:'list'}),first=$('#app').hidden,s=JSON.stringify(j)+now();
-    data=j.list;people=j.people;code=j.code;$('#link').hidden=!code;
+    data=j.list;people=j.people;
     if(first){show(true);setup().catch(()=>{})}
     if(first||s!==last)draw(); // không vẽ lại khi không có gì mới, để khỏi mất chỗ đang chạm
     last=s;
@@ -73,7 +73,7 @@ function draw(){
   if(!rows.length){
     const t=q?['Không tìm thấy ai','Thử tên, số điện thoại hoặc mã máy khác.']:{wait:['Đã duyệt hết','Gửi link tải cho nhân viên để họ cài và xin key.'],ok:['Chưa có máy nào','Duyệt người đang chờ để họ bắt đầu dùng.'],off:['Chưa có máy nào bị dừng','Máy bị thu hồi hoặc hết hạn sẽ nằm ở đây.'],dl:['Chưa có ai tải','Gửi link tải cho nhân viên để bắt đầu.']}[tab];
     none.append(el('b',t[0]),t[1]);
-    if(!q&&code&&(tab==='wait'||tab==='dl'))none.append(el('br'),btn('Chép link tải','cta',copyLink));
+    if(!q&&(tab==='wait'||tab==='dl'))none.append(el('br'),btn('Chép link tải','cta',copyLink));
   }
   bar();
 }
@@ -201,7 +201,7 @@ const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='M
 const inApp=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 let reg,sub,offer;
 const hint=t=>{$('#hint').textContent=t;$('#hint').hidden=!t};
-$('#gear').onclick=()=>$('#more').showModal();
+$('#gear').onclick=()=>{$('#more').showModal();$('#mt').focus()};
 $('#close').onclick=()=>$('#more').close();
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();offer=e;$('#install').hidden=false});
 addEventListener('appinstalled',()=>{$('#install').hidden=true});
@@ -240,7 +240,7 @@ async function toggle(){
 $('#bell').onclick=$('#tipgo').onclick=toggle;
 function copyLink(){
   $('#more').close();
-  const t=el('textarea');t.value=location.origin+'/tai-plugin#'+encodeURIComponent(code);t.readOnly=true;document.body.append(t);t.select();
+  const t=el('textarea');t.value=location.origin+'/tai-plugin';t.readOnly=true;document.body.append(t);t.select();
   const ok=document.execCommand('copy');t.remove();say(ok?'Đã chép link tải. Dán vào nhóm chat của công ty.':'Không chép được. Thử lại.',!ok);
 }
 $('#link').onclick=copyLink;

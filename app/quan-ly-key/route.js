@@ -46,10 +46,10 @@ const page = (nonce) => `<!DOCTYPE html>
 <nav aria-label="Danh sách"><div role="tablist">${TABS.map(([t, name, d]) => `<button type="button" role="tab" data-t="${t}"><span>${svg(d)}${t === 'wait' ? '<i id="badge" hidden></i>' : ''}</span>${name}</button>`).join('')}</div></nav>
 <div id="bar" hidden><div class="wrap"><button id="every" type="button"></button><button id="do" type="button" class="cta"></button></div></div>
 <dialog id="sheet" aria-labelledby="st"></dialog>
-<dialog id="more" aria-labelledby="mt"><div class="sheet"><div class="hd"><h2 id="mt">Cài đặt</h2><button id="close" type="button" class="icon" aria-label="Đóng">${svg(ICON.close)}</button></div>
+<dialog id="more" aria-labelledby="mt"><div class="sheet"><div class="hd"><h2 id="mt" tabindex="-1">Cài đặt</h2><button id="close" type="button" class="icon" aria-label="Đóng">${svg(ICON.close)}</button></div>
 <button id="bell" type="button" class="opt" role="switch" hidden>${svg(ICON.bell)}<span><b>Thông báo</b><small id="bellnote"></small></span><i class="sw"></i></button><p id="hint" role="status" hidden></p>
 <button id="install" type="button" class="opt" hidden>${svg(ICON.install)}<span><b>Cài app lên máy này</b><small>Mở từ màn hình chính như app thường</small></span></button>
-<button id="link" type="button" class="opt" hidden>${svg(ICON.link)}<span><b>Chép link tải cho nhân viên</b><small>Dán vào nhóm chat để họ tự tải và cài</small></span></button>
+<button id="link" type="button" class="opt">${svg(ICON.link)}<span><b>Chép link tải cho nhân viên</b><small>Dán vào nhóm chat để họ tự tải và cài</small></span></button>
 <button id="out" type="button" class="opt">${svg(ICON.out)}<span><b>Đăng xuất</b></span></button></div></dialog>
 </div><script nonce="${nonce}">${JS}</script></body></html>`;
 
