@@ -26,6 +26,7 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke
 .wrap{max-width:720px;margin:0 auto;padding-left:20px;padding-right:20px}
 
 /* đăng nhập */
+body:has(>#app[hidden]){background:var(--ink)}
 #login{min-height:100vh;min-height:100dvh;background:var(--ink);color:var(--paper);display:grid;place-content:center;gap:14px;padding:32px 24px;grid-template-columns:minmax(0,340px)}
 #login img{width:76px;height:auto;margin-bottom:18px}
 #login h1{font-size:44px;margin-bottom:14px}
