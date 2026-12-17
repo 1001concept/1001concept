@@ -1,0 +1,68 @@
+// App Duyệt key, dùng chủ yếu trên điện thoại. Một trang HTML riêng, không dính giao diện website.
+import { randomBytes } from 'node:crypto';
+import { ready } from '@/lib/key-server';
+import { JS } from './client';
+import { CSS } from './css';
+
+export const runtime = 'nodejs';
+export const dynamic = 'force-dynamic';
+
+const svg = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+const mark = (cls = '') => `<img src="/images/logo-mark.webp" alt="" width="441" height="400" class="${cls}">`;
+const ICON = {
+  close: 'M6 6l12 12M18 6 6 18',
+  search: 'M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM15.5 15.5 20 20',
+  settings: 'M4 7h9m5 0h2M4 17h2m5 0h9M15.5 4.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5ZM8.5 14.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z',
+  bell: 'M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15zM10 20.5h4',
+  install: 'M7 3.5h10v17H7zM12 7.5v6m-2.5-2.5 2.5 2.5 2.5-2.5',
+  link: 'M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.7-5.7L12 7m2 3a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.7 5.7L12 17',
+  out: 'M14 4.5H5v15h9M10 12h10m-3.5-3.5L20 12l-3.5 3.5',
+};
+const TABS = [
+  ['wait', 'Chờ duyệt', 'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17ZM12 7.5V12l3 2'],
+  ['ok', 'Đang dùng', 'M3.5 5h17v11h-17zM9 20h6M12 16v4m-3-9.5 2 2 4-4'],
+  ['off', 'Đã dừng', 'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17ZM6 6l12 12'],
+  ['dl', 'Đã tải', 'M12 4v11m-4.5-4.5L12 15l4.5-4.5M4.5 19.5h15'],
+];
+
+const page = (nonce) => `<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#262422"><title>Duyệt key 1001</title>
+<link rel="manifest" href="/quan-ly-key/manifest.webmanifest" crossorigin="use-credentials"><link rel="apple-touch-icon" href="/images/app/key-180.png"><link rel="icon" href="/images/app/key-192.png">
+<meta name="apple-mobile-web-app-title" content="Duyệt key"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style nonce="${nonce}">${CSS}</style></head><body>
+<form id="login" class="dark" hidden>${mark()}<h1>Duyệt key</h1>
+<label for="pass">Mật khẩu quản lý</label><input id="pass" type="password" autocomplete="current-password" required>
+<button>Đăng nhập</button><p id="lmsg" role="alert"></p></form>
+<div id="app" hidden>
+<header class="top dark">${mark('mark')}
+<div class="line wrap"><span>${mark()}Duyệt key</span><button id="gear" type="button" class="icon" aria-label="Cài đặt">${svg(ICON.settings)}<i id="dot" hidden></i></button></div>
+<div id="head" class="wrap"><h1 id="title"></h1><p id="sub"></p></div></header>
+<main>
+<div id="tip" class="wrap" hidden><div><p>Bật thông báo để biết ngay khi có người xin key.</p><button id="tipgo" type="button">Bật</button></div></div>
+<div class="find wrap"><label>${svg(ICON.search)}<input id="q" type="search" placeholder="Tên, số điện thoại" aria-label="Tìm theo tên, số điện thoại, mã máy"></label><button id="multi" type="button" hidden></button></div>
+<ul id="list" class="wrap"></ul><div id="none" class="wrap" hidden></div></main>
+<p id="msg" role="status"></p>
+<nav aria-label="Danh sách"><div role="tablist">${TABS.map(([t, name, d]) => `<button type="button" role="tab" data-t="${t}"><span>${svg(d)}${t === 'wait' ? '<i id="badge" hidden></i>' : ''}</span>${name}</button>`).join('')}</div></nav>
+<div id="bar" hidden><div class="wrap"><button id="every" type="button"></button><button id="do" type="button" class="cta"></button></div></div>
+<dialog id="sheet" aria-labelledby="st"></dialog>
+<dialog id="more" aria-labelledby="mt"><div class="sheet"><div class="hd"><h2 id="mt">Cài đặt</h2><button id="close" type="button" class="icon" aria-label="Đóng">${svg(ICON.close)}</button></div>
+<button id="bell" type="button" class="opt" role="switch" hidden>${svg(ICON.bell)}<span><b>Thông báo</b><small id="bellnote"></small></span><i class="sw"></i></button><p id="hint" role="status" hidden></p>
+<button id="install" type="button" class="opt" hidden>${svg(ICON.install)}<span><b>Cài app lên máy này</b><small>Mở từ màn hình chính như app thường</small></span></button>
+<button id="link" type="button" class="opt" hidden>${svg(ICON.link)}<span><b>Chép link tải cho nhân viên</b><small>Dán vào nhóm chat để họ tự tải và cài</small></span></button>
+<button id="out" type="button" class="opt">${svg(ICON.out)}<span><b>Đăng xuất</b></span></button></div></dialog>
+</div><script nonce="${nonce}">${JS}</script></body></html>`;
+
+export async function GET() {
+  if (!ready()) return new Response('Not found', { status: 404 });
+  const nonce = randomBytes(16).toString('base64');
+  return new Response(page(nonce), {
+    headers: {
+      'Content-Type': 'text/html; charset=utf-8',
+      'Cache-Control': 'no-store',
+      'X-Robots-Tag': 'noindex, nofollow',
+      'Referrer-Policy': 'no-referrer',
+      'Content-Security-Policy': `default-src 'none'; style-src 'nonce-${nonce}'; script-src 'nonce-${nonce}'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'; img-src 'self'; font-src 'self'; manifest-src 'self'; worker-src 'self'`,
+    },
+  });
+}
