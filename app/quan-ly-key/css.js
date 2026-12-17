@@ -118,6 +118,7 @@ dialog::backdrop{background:#1a1816a6;animation:fade .2s}
 .ask{margin:24px 0 10px;font-weight:600}
 .terms{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .terms button{padding:0 4px;border:1px solid var(--edge);font-weight:400}
+.terms button:last-child:nth-child(3n+1){grid-column:1/-1}
 .terms button[aria-pressed=true]{border-color:var(--brass);background:#f1e7d8;box-shadow:inset 0 0 0 1px var(--brass);font-weight:600}
 .go{width:100%;min-height:54px;margin-top:14px}
 .acts{display:flex;gap:8px;margin-top:8px}
