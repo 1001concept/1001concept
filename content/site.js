@@ -21,6 +21,7 @@ export const site = {
   zalo: '84775048557', // số Zalo, viết liền, có mã quốc gia
   zaloGroup: 'https://zalo.me/g/qiihnswgexdyb3uxyv7s', // link mời vào nhóm Zalo người dùng plugin (https://zalo.me/g/...). Để trống thì trang tải plugin ẩn dòng này
   messenger: '1001conceptvn', // username trang Facebook
+  whatsapp: '84775048557', // số WhatsApp, viết liền, có mã quốc gia
   email: 'info@1001concept.com',
 
   address: {

@@ -99,6 +99,7 @@ export const TEXT = {
       groupLink: 'Vào nhóm người dùng plugin',
       phone: 'Điện thoại',
     },
+    dock: { label: 'Liên hệ nhanh', tiktok: 'Xem TikTok của 1001Concept', facebook: 'Mở trang Facebook của 1001Concept', whatsapp: 'Nhắn WhatsApp cho 1001Concept', zalo: 'Nhắn Zalo cho 1001Concept' },
   },
 
   en: {
@@ -196,5 +197,6 @@ export const TEXT = {
       groupLink: 'Join the plugin users group',
       phone: 'Phone',
     },
+    dock: { label: 'Quick contact', tiktok: 'See 1001Concept on TikTok', facebook: 'Open the 1001Concept Facebook page', whatsapp: 'Message 1001Concept on WhatsApp', zalo: 'Message 1001Concept on Zalo' },
   },
 };
