@@ -16,6 +16,7 @@ const ICON = {
   bell: 'M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15zM10 20.5h4',
   install: 'M7 3.5h10v17H7zM12 7.5v6m-2.5-2.5 2.5 2.5 2.5-2.5',
   link: 'M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.7-5.7L12 7m2 3a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.7 5.7L12 17',
+  save: 'M12 4v11m-4.5-4.5L12 15l4.5-4.5M4.5 19.5h15',
   out: 'M14 4.5H5v15h9M10 12h10m-3.5-3.5L20 12l-3.5 3.5',
 };
 const TABS = [
@@ -49,7 +50,8 @@ const page = (nonce) => `<!DOCTYPE html>
 <dialog id="more" aria-labelledby="mt"><div class="sheet"><div class="hd"><h2 id="mt" tabindex="-1">Cài đặt</h2><button id="close" type="button" class="icon" aria-label="Đóng">${svg(ICON.close)}</button></div>
 <button id="bell" type="button" class="opt" role="switch" hidden>${svg(ICON.bell)}<span><b>Thông báo</b><small id="bellnote"></small></span><i class="sw"></i></button><p id="hint" role="status" hidden></p>
 <button id="install" type="button" class="opt" hidden>${svg(ICON.install)}<span><b>Cài app lên máy này</b><small>Mở từ màn hình chính như app thường</small></span></button>
-<button id="link" type="button" class="opt">${svg(ICON.link)}<span><b>Chép link tải cho nhân viên</b><small>Dán vào nhóm chat để họ tự tải và cài</small></span></button>
+<button id="link" type="button" class="opt">${svg(ICON.link)}<span><b>Chép link tải</b><small>Dán vào nhóm chat để họ tự tải và cài</small></span></button>
+<button id="backup" type="button" class="opt">${svg(ICON.save)}<span><b>Tải bản sao lưu</b><small id="backupnote">Máy chủ tự sao lưu mỗi ngày, giữ 60 ngày</small></span></button>
 <button id="out" type="button" class="opt">${svg(ICON.out)}<span><b>Đăng xuất</b></span></button></div></dialog>
 </div><script nonce="${nonce}">${JS}</script></body></html>`;
 

@@ -40,6 +40,7 @@ export async function POST(req) {
   }
   if (!signedIn(req)) return json(401, { error: 'login' });
   if (b.action === 'logout') return json(200, { ok: true }, { 'Set-Cookie': sessionCookie(req, true) });
+  if (b.action === 'backup') return json(200, { at: new Date().toISOString(), may: await readAll(), nguoi: await readAll('nguoi') });
   if (b.action === 'list') return json(200, { list: list(await readAll()), people: people(await readAll('nguoi')) });
 
   if (b.action === 'push-key') return json(200, { key: await publicKey() });

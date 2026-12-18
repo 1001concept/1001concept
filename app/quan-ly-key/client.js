@@ -63,7 +63,7 @@ function draw(){
   $('#badge').textContent=n.wait>99?'99+':n.wait;$('#badge').hidden=!n.wait;
   const low=data.filter(m=>group(m)==='ok'&&soon(m)).length;
   $('#title').textContent={wait:n.wait?n.wait+' máy đang chờ duyệt':'Không có ai đang chờ',ok:n.ok+' máy đang dùng',off:n.off+' máy đã dừng',dl:n.dl+' người đã tải'}[tab];
-  $('#sub').textContent={wait:n.wait?'Chạm vào tên để xem kỹ trước khi duyệt.':'Khi có người xin key, họ hiện ở đây.',ok:low?low+' máy sẽ hết hạn trong 3 ngày tới.':n.ok?'Không máy nào sắp hết hạn.':'',off:'Gồm máy bị thu hồi và máy hết hạn.',dl:'Thông tin nhân viên để lại khi tải bộ cài.'}[tab];
+  $('#sub').textContent={wait:n.wait?'Chạm vào tên để xem kỹ trước khi duyệt.':'Khi có người xin key, họ hiện ở đây.',ok:low?low+' máy sẽ hết hạn trong 3 ngày tới.':n.ok?'Không máy nào sắp hết hạn.':'',off:'Gồm máy bị thu hồi và máy hết hạn.',dl:'Thông tin người dùng để lại khi tải bộ cài.'}[tab];
   const rows=shown();
   if(tab==='dl'||!rows.length)multi=false;
   picked=new Set([...picked].filter(k=>multi&&rows.some(m=>m.machine===k)));
@@ -71,7 +71,7 @@ function draw(){
   $('#list').replaceChildren(...rows.map(row));
   const q=$('#q').value,none=$('#none');none.hidden=rows.length>0;none.replaceChildren();
   if(!rows.length){
-    const t=q?['Không tìm thấy ai','Thử tên, số điện thoại hoặc mã máy khác.']:{wait:['Đã duyệt hết','Gửi link tải cho nhân viên để họ cài và xin key.'],ok:['Chưa có máy nào','Duyệt người đang chờ để họ bắt đầu dùng.'],off:['Chưa có máy nào bị dừng','Máy bị thu hồi hoặc hết hạn sẽ nằm ở đây.'],dl:['Chưa có ai tải','Gửi link tải cho nhân viên để bắt đầu.']}[tab];
+    const t=q?['Không tìm thấy ai','Thử tên, số điện thoại hoặc mã máy khác.']:{wait:['Đã duyệt hết','Gửi link tải để mọi người cài và xin key.'],ok:['Chưa có máy nào','Duyệt người đang chờ để họ bắt đầu dùng.'],off:['Chưa có máy nào bị dừng','Máy bị thu hồi hoặc hết hạn sẽ nằm ở đây.'],dl:['Chưa có ai tải','Gửi link tải để bắt đầu.']}[tab];
     none.append(el('b',t[0]),t[1]);
     if(!q&&(tab==='wait'||tab==='dl'))none.append(el('br'),btn('Chép link tải','cta',copyLink));
   }
@@ -244,6 +244,15 @@ function copyLink(){
   const ok=document.execCommand('copy');t.remove();say(ok?'Đã chép link tải. Dán vào nhóm chat của công ty.':'Không chép được. Thử lại.',!ok);
 }
 $('#link').onclick=copyLink;
+// tải về máy một file chứa toàn bộ danh sách, để cất riêng phòng máy chủ hỏng
+$('#backup').onclick=async()=>{
+  try{
+    const j=await api({action:'backup'}),a=el('a');
+    a.href=URL.createObjectURL(new Blob([JSON.stringify(j,null,1)],{type:'application/json'}));
+    a.download='duyet-key-'+j.at.slice(0,10)+'.json';document.body.append(a);a.click();a.remove();
+    $('#more').close();say('Đã tải bản sao lưu. Cất file này ở nơi an toàn.');
+  }catch(e){$('#more').close();say(e.message,true)}
+};
 $('#out').onclick=async()=>{try{await api({action:'logout'})}catch{}data=[];people=[];last='';tab='wait';$('#list').replaceChildren();show(false)};
 load(true).then(()=>{if($('#app').hidden)show(false)});
 `;
