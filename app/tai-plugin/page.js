@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import { downloadReady, newest } from '@/lib/key-download';
 import Logo from '@/components/Logo';
+import { site } from '@/content/site';
 import { Compare, Download, Tool } from './TaiPlugin';
 import s from './tai.module.css';
 
@@ -9,11 +10,12 @@ export const dynamic = 'force-dynamic';
 export default async function Page() {
   if (!downloadReady()) notFound();
   const files = await newest();
+  const zalo = `https://zalo.me/${site.zalo}`;
   const info = (f) => (f ? { version: f.version, mb: Math.max(0.1, f.size / 1048576) } : null);
 
   return (
     <main className={s.page}>
-      <section className={s.hero}>
+      <section className={s.hero} id="tai">
         <div className={s.intro}>
           <a href="/vi" className={s.logo}>
             <Logo id="logo-tai" />
@@ -25,7 +27,9 @@ export default async function Page() {
             </p>
             <Download zip={info(files.zip)} rbz={info(files.rbz)} />
           </div>
-          <p className={s.small}>Công cụ nội bộ của 1001Concept. Cài xong cần được duyệt key mới dùng được.</p>
+          <p className={s.small}>
+            Mỗi key dùng cho một máy. Muốn dùng thử hoặc mua bản quyền, <a href="#lien-he">liên hệ 1001Concept</a>.
+          </p>
         </div>
         <Compare />
       </section>
@@ -74,6 +78,42 @@ export default async function Page() {
           Tải bản cập nhật, mở Extension Manager trong SketchUp, bấm Install Extension rồi chọn file vừa tải. Mở lại SketchUp là xong, key
           và cài đặt vẫn giữ nguyên.
         </p>
+      </section>
+      <section className={s.contact} id="lien-he">
+        <div>
+          <h2>Dùng thử hoặc mua bản quyền</h2>
+          <p>Bản quyền tính theo máy: mỗi key dùng cho một máy tính. Nhắn Zalo hoặc gọi, 1001Concept trả lời trong giờ làm việc.</p>
+          <dl className={s.reach}>
+            <div>
+              <dt>Zalo</dt>
+              <dd><a href={zalo} target="_blank" rel="noopener noreferrer">{site.phone.replace('+84 ', '0')}</a></dd>
+            </div>
+            {site.zaloGroup && (
+              <div>
+                <dt>Nhóm Zalo</dt>
+                <dd><a href={site.zaloGroup} target="_blank" rel="noopener noreferrer">Vào nhóm người dùng plugin</a></dd>
+              </div>
+            )}
+            <div>
+              <dt>Điện thoại</dt>
+              <dd><a href={`tel:${site.phoneHref}`}>{site.phone.replace('+84 ', '0')}</a></dd>
+            </div>
+          </dl>
+        </div>
+        <article className={s.card}>
+          <img src="/images/plugin/phong-khach-anh.webp" alt="Ảnh render phòng khách bằng 1001 AI Render" width="1600" height="1000" loading="lazy" />
+          <div>
+            <h3>1001 AI Render</h3>
+            <p>Góc nhìn đang mở trong SketchUp thành ảnh phối cảnh 2K, 4K.</p>
+            <p className={s.plan}><span>1 key cho 1 máy</span><b>Liên hệ</b></p>
+            <div className={s.pair2}>
+              <a className={s.cta} href={zalo} target="_blank" rel="noopener noreferrer">Nhắn Zalo</a>
+              <a className={s.ghost} href={site.zaloGroup || `tel:${site.phoneHref}`} target="_blank" rel="noopener noreferrer">{site.zaloGroup ? 'Nhóm Zalo' : 'Gọi điện'}</a>
+            </div>
+            <a className={s.trial} href={zalo} target="_blank" rel="noopener noreferrer">Đăng ký dùng thử 3 ngày</a>
+            <a className={s.top} href="#tai">Tải plugin</a>
+          </div>
+        </article>
       </section>
     </main>
   );
