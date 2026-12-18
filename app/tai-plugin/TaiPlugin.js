@@ -6,11 +6,11 @@ import s from './tai.module.css';
 const IMG = '/images/plugin/';
 // from: ảnh bên trái là khung chụp thẳng từ SketchUp hay ảnh đưa vào bằng nút Nhập ảnh
 const SCENES = [
+  { file: 'phong-khach-toi', name: 'Phòng khách tối màu', from: 'Khung SketchUp' },
   { file: 'phong-khach', name: 'Phòng khách gỗ', from: 'Khung SketchUp' },
   { file: 'ho-boi', name: 'Biệt thự có hồ bơi', from: 'Khung đưa vào' },
   { file: 'loi-vao', name: 'Lối vào', from: 'Khung đưa vào' },
   { file: 'phong-tam', name: 'Phòng tắm', from: 'Khung đưa vào' },
-  { file: 'phong-khach-toi', name: 'Phòng khách tối màu', from: 'Khung SketchUp' },
 ];
 
 // Kéo để so khung đưa vào với ảnh render, bấm ảnh nhỏ để đổi không gian.
@@ -130,6 +130,15 @@ export function Download({ zip, rbz }) {
 
   useEffect(() => {
     setPhone(/Android|iPhone|iPad/i.test(navigator.userAgent));
+    // nút Tải plugin trên thẻ ở đầu trang trỏ tới #tai-bo-cai: mở luôn hộp tải
+    const go = () => {
+      if (location.hash !== '#tai-bo-cai' || !box.current) return;
+      history.replaceState(null, '', location.pathname);
+      open('zip');
+    };
+    go();
+    addEventListener('hashchange', go);
+    return () => removeEventListener('hashchange', go);
   }, []);
 
   // Trên điện thoại: gửi link sang máy tính. Không có bảng chia sẻ thì chép link.
