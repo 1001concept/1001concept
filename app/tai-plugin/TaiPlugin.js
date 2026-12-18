@@ -2,19 +2,23 @@
 
 import { useEffect, useRef, useState } from 'react';
 import s from './tai.module.css';
+import { TEXT } from './text';
 
 const IMG = '/images/plugin/';
 // from: ảnh bên trái là khung chụp thẳng từ SketchUp hay ảnh đưa vào bằng nút Nhập ảnh
+// tên không gian nằm trong text.js, cùng thứ tự
 const SCENES = [
-  { file: 'phong-khach-toi', name: 'Phòng khách tối màu', from: 'Khung SketchUp' },
-  { file: 'phong-khach', name: 'Phòng khách gỗ', from: 'Khung SketchUp' },
-  { file: 'ho-boi', name: 'Biệt thự có hồ bơi', from: 'Khung đưa vào' },
-  { file: 'loi-vao', name: 'Lối vào', from: 'Khung đưa vào' },
-  { file: 'phong-tam', name: 'Phòng tắm', from: 'Khung đưa vào' },
+  { file: 'phong-khach-toi', from: 'sketchup' },
+  { file: 'phong-khach', from: 'sketchup' },
+  { file: 'ho-boi', from: 'imported' },
+  { file: 'loi-vao', from: 'imported' },
+  { file: 'phong-tam', from: 'imported' },
 ];
 
 // Kéo để so khung đưa vào với ảnh render, bấm ảnh nhỏ để đổi không gian.
-export function Compare() {
+export function Compare({ lang }) {
+  const t = TEXT[lang].compare;
+  const names = t.scenes;
   const [at, setAt] = useState(100);
   const [pick, setPick] = useState(0);
   const [seen, setSeen] = useState(() => new Set([0])); // chỉ tải ảnh lớn của không gian đã chọn
@@ -36,22 +40,22 @@ export function Compare() {
     return () => cancelAnimationFrame(raf);
   }, []);
 
-  const scene = SCENES[pick];
+  const scene = { ...SCENES[pick], name: names[pick], from: t[SCENES[pick].from] };
   return (
     <figure className={s.compare}>
       <div className={s.frame} style={{ '--at': `${at}%` }}>
         {SCENES.map((x, i) => seen.has(i) && (
           <div key={x.file} className={s.pair} data-on={i === pick} aria-hidden={i !== pick}>
-            <img src={`${IMG}${x.file}-anh.webp`} alt={`Ảnh render: ${x.name.toLowerCase()}`} />
-            <img className={s.before} src={`${IMG}${x.file}-khung.webp`} alt={`${x.from}: ${x.name.toLowerCase()}`} />
+            <img src={`${IMG}${x.file}-anh.webp`} alt={t.alt(names[i])} />
+            <img className={s.before} src={`${IMG}${x.file}-khung.webp`} alt={t.altFrom(t[x.from], names[i])} />
           </div>
         ))}
         <span className={s.line} aria-hidden="true">
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="m9 7-5 5 5 5M15 7l5 5-5 5" /></svg>
         </span>
         <span className={s.tagL} data-off={at < 24}>{scene.from}</span>
-        <span className={s.tagR} data-off={at > 80}>Ảnh render</span>
-        <input type="range" min="0" max="100" step="0.5" value={at} aria-label="Kéo để so khung đưa vào với ảnh render"
+        <span className={s.tagR} data-off={at > 80}>{t.render}</span>
+        <input type="range" min="0" max="100" step="0.5" value={at} aria-label={t.drag}
           onPointerDown={() => { touched.current = true; }}
           onChange={(e) => { touched.current = true; setAt(+e.target.value); }} />
       </div>
@@ -59,7 +63,7 @@ export function Compare() {
         <span aria-live="polite">{scene.name}</span>
         <div>
           {SCENES.map((x, i) => (
-            <button key={x.file} type="button" aria-label={x.name} aria-pressed={i === pick} onClick={() => choose(i)}>
+            <button key={x.file} type="button" aria-label={names[i]} aria-pressed={i === pick} onClick={() => choose(i)}>
               <img src={`${IMG}${x.file}-nho.webp`} alt="" width="144" height="144" />
             </button>
           ))}
@@ -69,56 +73,44 @@ export function Compare() {
   );
 }
 
-const VIEWS = [
-  { file: 'cua-so-render', name: 'Render', text: 'Chọn scene, tỉ lệ, phong cách, ánh sáng rồi bấm một nút. Thêm tối đa ba ảnh tham chiếu để lấy tinh thần và vật liệu.' },
-  { file: 'cua-so-chinh', name: 'Chỉnh ảnh', text: 'Kéo sáng, tương phản, nhiệt màu cho cả ảnh hoặc riêng từng vật liệu. Giữ một nút để so với ảnh gốc.' },
-];
-const MORE = [
-  ['Nhiều scene một lượt', 'Chọn các scene, plugin render lần lượt trong lúc bạn làm việc khác.'],
-  ['Phóng to x4, x6', 'Ảnh đủ nét để in khổ lớn hoặc cắt chi tiết.'],
-  ['Nhập ảnh có sẵn', 'Đưa một ảnh bên ngoài vào khung rồi render tiếp từ đó.'],
-  ['Lưu cạnh file SketchUp', 'Mọi ảnh nằm trong thư mục AI_Render, mở lại chỉnh tiếp lúc nào cũng được.'],
-];
+const VIEWS = ['cua-so-render', 'cua-so-chinh']; // ảnh cửa sổ plugin, chữ trong text.js
 
-export function Tool() {
+export function Tool({ lang }) {
+  const t = TEXT[lang].tool;
   const [v, setV] = useState(0);
   return (
     <section className={s.tool}>
       <div className={s.toolHead}>
-        <h2>Bên trong công cụ</h2>
+        <h2>{t.h2}</h2>
         <div className={s.pick}>
-          {VIEWS.map((x, i) => (
-            <button key={x.file} type="button" aria-pressed={i === v} onClick={() => setV(i)}>
-              <b>{x.name}</b>
-              <span>{x.text}</span>
+          {t.views.map(([name, text], i) => (
+            <button key={VIEWS[i]} type="button" aria-pressed={i === v} onClick={() => setV(i)}>
+              <b>{name}</b>
+              <span>{text}</span>
             </button>
           ))}
         </div>
       </div>
       <div className={s.screen}>
-        {VIEWS.map((x, i) => (
-          <img key={x.file} src={`${IMG}${x.file}.webp`} alt={i === v ? `Cửa sổ plugin, thẻ ${x.name}` : ''} width="1920" height="1200" loading="lazy" data-on={i === v} />
+        {VIEWS.map((file, i) => (
+          <img key={file} src={`${IMG}${file}.webp`} alt={i === v ? t.shot(t.views[i][0]) : ''} width="1920" height="1200" loading="lazy" data-on={i === v} />
         ))}
       </div>
       <dl className={s.more}>
-        {MORE.map(([t, d]) => (
-          <div key={t}><dt>{t}</dt><dd>{d}</dd></div>
+        {t.more.map(([h, d]) => (
+          <div key={h}><dt>{h}</dt><dd>{d}</dd></div>
         ))}
       </dl>
     </section>
   );
 }
 
-const NEED = {
-  name: 'Nhập họ và tên của bạn.',
-  phone: 'Số điện thoại chưa đúng. Ví dụ: 0912 345 678.',
-  email: 'Email chưa đúng. Ví dụ: ten@gmail.com.',
-};
-const FAIL = { limit: 'Thử quá nhiều lần. Chờ 10 phút rồi thử lại.', no_file: 'Chưa có bộ cài trên máy chủ. Báo lại cho 1001Concept.' };
 const KEEP = 'tai1001';
 const size = (mb) => `${mb < 1 ? mb.toFixed(1).replace('.', ',') : Math.round(mb)} MB`;
 
-export function Download({ zip, rbz }) {
+export function Download({ zip, rbz, lang }) {
+  const t = TEXT[lang].dl;
+  useEffect(() => { document.documentElement.lang = lang; }, [lang]);
   const [kind, setKind] = useState('zip');
   const [err, setErr] = useState({});
   const [busy, setBusy] = useState(false);
@@ -143,9 +135,9 @@ export function Download({ zip, rbz }) {
 
   // Trên điện thoại: gửi link sang máy tính. Không có bảng chia sẻ thì chép link.
   const pass = async () => {
-    const url = location.origin + location.pathname;
+    const url = location.origin + location.pathname + location.search;
     if (navigator.share) {
-      try { await navigator.share({ title: 'Tải 1001 AI Render', url }); } catch {}
+      try { await navigator.share({ title: t.shareTitle, url }); } catch {}
       return;
     }
     const t = document.createElement('textarea');
@@ -153,7 +145,7 @@ export function Download({ zip, rbz }) {
     document.body.append(t); t.select();
     const ok = document.execCommand('copy');
     t.remove();
-    setNote(ok ? 'Đã chép link. Dán vào Zalo hoặc email rồi mở trên máy tính.' : 'Không chép được. Giữ thanh địa chỉ để chép link.');
+    setNote(ok ? t.copied : t.copyFail);
   };
 
   const open = (k) => {
@@ -174,12 +166,12 @@ export function Download({ zip, rbz }) {
     let r, j;
     try { r = await fetch('/api/key/tai', { method: 'POST', body: data }); j = await r.json(); } catch {}
     setBusy(false);
-    if (!j) return setErr({ all: 'Không kết nối được. Kiểm tra mạng rồi thử lại.' });
-    if (NEED[j.error]) {
-      setErr({ [j.error]: NEED[j.error] });
+    if (!j) return setErr({ all: t.offline });
+    if (t.need[j.error]) {
+      setErr({ [j.error]: t.need[j.error] });
       return setTimeout(() => f.elements[j.error].focus());
     }
-    if (!r.ok) return setErr({ all: FAIL[j.error] || 'Máy chủ báo lỗi. Thử lại sau.' });
+    if (!r.ok) return setErr({ all: t.fail[j.error] || t.server });
     try { localStorage.setItem(KEEP, JSON.stringify(Object.fromEntries(['name', 'phone', 'email'].map((n) => [n, f.elements[n].value.trim()])))); } catch {}
     HTMLFormElement.prototype.submit.call(f);
     setDone(true);
@@ -195,41 +187,41 @@ export function Download({ zip, rbz }) {
 
   return (
     <>
-      {!zip ? <p className={s.onphone}>{FAIL.no_file}</p> : phone ? (
+      {!zip ? <p className={s.onphone}>{t.fail.no_file}</p> : phone ? (
         <div className={s.get}>
-          <button type="button" className={s.cta} onClick={pass}>Gửi link sang máy tính</button>
-          <p className={s.small} role="status">{note || 'Plugin cài trên máy tính có SketchUp. Mở link này ở đó để tải.'}</p>
-          <button type="button" className={s.alt} onClick={() => open('zip')}>Vẫn tải về máy này ({size(zip.mb)})</button>
+          <button type="button" className={s.cta} onClick={pass}>{t.sendLink}</button>
+          <p className={s.small} role="status">{note || t.onPhone}</p>
+          <button type="button" className={s.alt} onClick={() => open('zip')}>{t.anyway(size(zip.mb))}</button>
         </div>
       ) : (
         <div className={s.get}>
-          <button type="button" className={s.cta} onClick={() => open('zip')}>Tải bộ cài</button>
-          {rbz && <button type="button" className={s.alt} onClick={() => open('rbz')}>Chỉ tải bản cập nhật</button>}
-          <p className={s.small}>Bản {zip.version}, {size(zip.mb)}{rbz ? `. Bản cập nhật ${size(rbz.mb)}, dành cho máy đã cài.` : ''}</p>
+          <button type="button" className={s.cta} onClick={() => open('zip')}>{t.zip}</button>
+          {rbz && <button type="button" className={s.alt} onClick={() => open('rbz')}>{t.rbz}</button>}
+          <p className={s.small}>{t.version(zip.version, size(zip.mb), rbz && size(rbz.mb))}</p>
         </div>
       )}
 
       <dialog ref={box} className={s.dialog} aria-labelledby="f-title" onClick={(e) => e.target === box.current && box.current.close()}>
         <div className={s.sheet}>
-          <button type="button" className={s.close} aria-label="Đóng" onClick={() => box.current.close()}>
+          <button type="button" className={s.close} aria-label={t.close} onClick={() => box.current.close()}>
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
           </button>
-          <h2 id="f-title" tabIndex={-1}>{done ? 'Đang tải về' : kind === 'zip' ? 'Tải bộ cài' : 'Tải bản cập nhật'}</h2>
+          <h2 id="f-title" tabIndex={-1}>{done ? t.downloading : kind === 'zip' ? t.zip : t.rbzTitle}</h2>
           {done && (
             <div className={s.done}>
-              <p>File nằm trong thư mục Downloads. {kind === 'zip' ? 'Làm theo năm bước cài đặt ở cuối trang.' : 'Cài đè trong Extension Manager rồi mở lại SketchUp.'}</p>
-              <button type="button" className={s.cta} onClick={() => { box.current.close(); document.getElementById('cai-dat').scrollIntoView(); }}>Xem cách cài</button>
+              <p>{kind === 'zip' ? t.doneZip : t.doneRbz}</p>
+              <button type="button" className={s.cta} onClick={() => { box.current.close(); document.getElementById('cai-dat').scrollIntoView(); }}>{t.howTo}</button>
             </div>
           )}
           <form ref={form} hidden={done} method="post" action="/api/key/tai" encType="multipart/form-data" noValidate onSubmit={send}>
-            <p>Để lại thông tin để 1001Concept biết ai đang dùng và duyệt key cho bạn.</p>
-            {field('name', 'Họ và tên', { maxLength: 50, autoComplete: 'name' })}
-            {field('phone', 'Số điện thoại', { type: 'tel', maxLength: 20, autoComplete: 'tel' })}
-            {field('email', 'Email', { type: 'email', maxLength: 100, autoComplete: 'email' })}
+            <p>{t.why}</p>
+            {field('name', t.name, { maxLength: 50, autoComplete: 'name' })}
+            {field('phone', t.phone, { type: 'tel', maxLength: 20, autoComplete: 'tel' })}
+            {field('email', t.email, { type: 'email', maxLength: 100, autoComplete: 'email' })}
             <input type="hidden" name="kind" value={kind} readOnly />
             <p className={s.error} role="alert">{err.all}</p>
-            <button className={s.cta} disabled={busy}>{busy ? 'Đang kiểm tra' : 'Tải về'}</button>
-            <p className={s.small}>Chỉ dùng để quản lý người dùng plugin và liên hệ khi cần. Muốn xóa thì báo 1001Concept.</p>
+            <button className={s.cta} disabled={busy}>{busy ? t.checking : t.submit}</button>
+            <p className={s.small}>{t.privacy}</p>
           </form>
         </div>
       </dialog>

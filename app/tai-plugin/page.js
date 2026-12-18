@@ -4,12 +4,20 @@ import Logo from '@/components/Logo';
 import { site } from '@/content/site';
 import { Compare, Download, Tool } from './TaiPlugin';
 import { PLUGINS } from './plugins';
+import { TEXT, pickLang } from './text';
 import s from './tai.module.css';
 
 export const dynamic = 'force-dynamic';
 
-export default async function Page() {
+export async function generateMetadata({ searchParams }) {
+  const lang = pickLang((await searchParams)?.lang);
+  return { title: TEXT[lang].title };
+}
+
+export default async function Page({ searchParams }) {
   if (!downloadReady()) notFound();
+  const lang = pickLang((await searchParams)?.lang);
+  const t = TEXT[lang];
   const files = await newest();
   const zalo = `https://zalo.me/${site.zalo}`;
   const phone = site.phone.replace('+84 ', '0');
@@ -19,15 +27,21 @@ export default async function Page() {
   return (
     <main className={s.page}>
       <section className={s.store}>
-        <a href="/vi" className={s.logo}>
-          <Logo id="logo-tai" />
-        </a>
+        <div className={s.top}>
+          <a href={`/${lang}`} className={s.logo}>
+            <Logo id="logo-tai" />
+          </a>
+          <div className={s.langs} role="group" aria-label={t.langLabel} lang="en">
+            <a href="?lang=vi" aria-current={lang === 'vi' ? 'true' : undefined} hrefLang="vi">VI</a>
+            <a href="?lang=en" aria-current={lang === 'en' ? 'true' : undefined} hrefLang="en">EN</a>
+          </div>
+        </div>
         <div className={s.storeHead}>
-          <h1>Plugin SketchUp</h1>
-          <p>Công cụ 1001Concept làm cho chính đội thiết kế của mình. Mỗi key dùng cho một máy.</p>
+          <h1>{t.store.h1}</h1>
+          <p>{t.store.lead}</p>
         </div>
         <ul className={s.grid}>
-          {PLUGINS.map((x) => (
+          {PLUGINS.map((p) => ({ ...p, ...p[lang] })).map((x) => (
             <li key={x.code}>
               <article className={s.card}>
                 <div className={s.shot}>
@@ -43,12 +57,12 @@ export default async function Page() {
                   </p>
                   <div className={s.pair2}>
                     <a className={s.cta} href={zalo} {...out}>{x.buy}</a>
-                    {x.group && site.zaloGroup && <a className={s.ghost} href={site.zaloGroup} {...out}>Nhóm Zalo</a>}
+                    {x.group && site.zaloGroup && <a className={s.ghost} href={site.zaloGroup} {...out}>{t.store.group}</a>}
                   </div>
                   {x.trial && <a className={s.trial} href={zalo} {...out}>{x.trial}</a>}
                   <div className={s.links}>
-                    <a href={x.detail}>Xem chi tiết</a>
-                    {x.download && <a href={x.download}>Tải plugin</a>}
+                    <a href={x.detail}>{t.store.detail}</a>
+                    {x.download && <a href={x.download}>{t.store.download}</a>}
                   </div>
                 </div>
               </article>
@@ -60,83 +74,61 @@ export default async function Page() {
       <section className={s.hero} id="tai">
         <div className={s.intro}>
           <div>
-            <h2>Dựng trong SketchUp, render ngay tại chỗ</h2>
-            <p className={s.lead}>
-              1001 AI Render biến góc nhìn đang mở thành ảnh phối cảnh 2K hoặc 4K, bám theo bố cục và đồ đạc bạn đã dựng.
-            </p>
-            <Download zip={info(files.zip)} rbz={info(files.rbz)} />
+            <h2>{t.hero.h2}</h2>
+            <p className={s.lead}>{t.hero.lead}</p>
+            <Download zip={info(files.zip)} rbz={info(files.rbz)} lang={lang} />
           </div>
           <p className={s.small}>
-            Mỗi key dùng cho một máy. Muốn dùng thử hoặc mua bản quyền, <a href="#lien-he">liên hệ 1001Concept</a>.
+            {t.hero.small[0]}<a href="#lien-he">{t.hero.small[1]}</a>{t.hero.small[2]}
           </p>
         </div>
-        <Compare />
+        <Compare lang={lang} />
       </section>
 
-      <Tool />
+      <Tool lang={lang} />
 
       <section className={s.setup} id="cai-dat">
         <div>
-          <h2>Cài lần đầu</h2>
-          <p>Làm đúng thứ tự, phần lớn thời gian là chờ máy tự cài.</p>
-          <h3>Máy cần có</h3>
+          <h2>{t.setup.h2}</h2>
+          <p>{t.setup.lead}</p>
+          <h3>{t.setup.needH}</h3>
           <ul>
-            <li>Windows 10 hoặc 11</li>
-            <li>SketchUp và Google Chrome</li>
-            <li>Ổ C còn trống khoảng 2 GB</li>
-            <li>Một tài khoản Google riêng của bạn</li>
+            {t.setup.need.map((x) => <li key={x}>{x}</li>)}
           </ul>
         </div>
         <ol>
-          <li>
-            <b>Giải nén cả file vừa tải</b>
-            <span>Mở SketchUp một lần rồi đóng hẳn.</span>
-          </li>
-          <li>
-            <b>Bấm đúp 1_CAI_DAT.bat</b>
-            <span>Chờ dòng DA CAI XONG. Nếu Windows cảnh báo, chọn More info rồi Run anyway.</span>
-          </li>
-          <li>
-            <b>Bấm đúp 2_DANG_NHAP.bat</b>
-            <span>Đăng nhập Google của bạn trong cửa sổ Chrome vừa mở.</span>
-          </li>
-          <li>
-            <b>Mở plugin trong SketchUp</b>
-            <span>Vào menu Extensions, chọn 1001 AI Render.</span>
-          </li>
-          <li>
-            <b>Xin key</b>
-            <span>Gõ đúng tên và số điện thoại đã khai khi tải. Được duyệt là plugin tự mở.</span>
-          </li>
+          {t.setup.steps.map(([h, d]) => (
+            <li key={h}>
+              <b>{h}</b>
+              <span>{d}</span>
+            </li>
+          ))}
         </ol>
       </section>
 
       <section className={s.update}>
-        <h2>Đã cài rồi, chỉ cần bản mới</h2>
-        <p>
-          Tải bản cập nhật, mở Extension Manager trong SketchUp, bấm Install Extension rồi chọn file vừa tải. Mở lại SketchUp là xong, key
-          và cài đặt vẫn giữ nguyên.
-        </p>
+        <h2>{t.update.h2}</h2>
+        <p>{t.update.p}</p>
       </section>
 
       <section className={s.contact} id="lien-he">
         <div>
-          <h2>Dùng thử hoặc mua bản quyền</h2>
-          <p>Bản quyền tính theo máy: mỗi key dùng cho một máy tính. Nhắn Zalo hoặc gọi, 1001Concept trả lời trong giờ làm việc.</p>
+          <h2>{t.contact.h2}</h2>
+          <p>{t.contact.p}</p>
         </div>
         <dl className={s.reach}>
           <div>
-            <dt>Zalo</dt>
+            <dt>{t.contact.zalo}</dt>
             <dd><a href={zalo} {...out}>{phone}</a></dd>
           </div>
           {site.zaloGroup && (
             <div>
-              <dt>Nhóm Zalo</dt>
-              <dd><a href={site.zaloGroup} {...out}>Vào nhóm người dùng plugin</a></dd>
+              <dt>{t.contact.group}</dt>
+              <dd><a href={site.zaloGroup} {...out}>{t.contact.groupLink}</a></dd>
             </div>
           )}
           <div>
-            <dt>Điện thoại</dt>
+            <dt>{t.contact.phone}</dt>
             <dd><a href={`tel:${site.phoneHref}`}>{phone}</a></dd>
           </div>
         </dl>
