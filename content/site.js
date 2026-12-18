@@ -23,7 +23,7 @@ export const site = {
   messenger: '1001conceptvn', // username trang Facebook
   whatsapp: '84775048557', // số WhatsApp, viết liền, có mã quốc gia
   // Nút liên hệ nổi ở trang tải plugin: tài khoản cá nhân của chủ studio, không phải trang công ty. Để trống thì ẩn nút.
-  personal: { tiktok: '', facebook: '' },
+  personal: { tiktok: 'https://www.tiktok.com/@bidaythietke', facebook: 'https://www.facebook.com/tuilabimap/' },
   email: 'info@1001concept.com',
 
   address: {
