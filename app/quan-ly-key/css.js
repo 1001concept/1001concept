@@ -146,4 +146,14 @@ dialog::backdrop{background:#1a1816a6;animation:fade .2s}
 @media(hover:hover){.who:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}.cta:hover{background:#45403b}.terms button:hover,.reach a:hover{border-color:var(--brass)}}
 @media(min-width:760px){dialog{margin:auto;border-radius:12px}#title{font-size:56px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after,dialog::backdrop{animation:none!important;transition:none!important}}
+
+/* đổi ngôn ngữ */
+.langs{display:inline-flex;gap:2px;padding:3px;border-radius:10px;background:#e8e0d3;flex:none}
+.langs button{min-height:40px;min-width:48px;padding:0 10px;border-radius:7px;color:var(--mute);font-size:14px;letter-spacing:.04em}
+.langs button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(38,36,34,.18)}
+#login .langs{justify-self:end;background:#37332f;margin-bottom:8px}
+#login .langs button{color:#cfc7ba;background:none;min-height:40px}
+#login .langs button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+.langrow{cursor:default}
+nav button b{font-weight:inherit}
 `;

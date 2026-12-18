@@ -3,8 +3,91 @@
 export const JS = String.raw`
 const $=s=>document.querySelector(s);
 let data=[],people=[],tab='wait',multi=false,picked=new Set(),last='',timer,msgTimer;
-const TERMS=[[3,'3 ngày'],[7,'7 ngày'],[30,'30 ngày'],[90,'90 ngày'],[182,'6 tháng'],[365,'1 năm'],[0,'Không hạn']];
-const DO={wait:'Duyệt',ok:'Gia hạn',off:'Cấp lại'};
+// ── Chữ của app, hai ngôn ngữ. Thêm chữ mới: thêm vào cả vi và en. ──
+const L={
+vi:{terms:['3 ngày','7 ngày','30 ngày','90 ngày','6 tháng','1 năm','Không hạn'],do:{wait:'Duyệt',ok:'Gia hạn',off:'Cấp lại'},
+ today:' hôm nay',onDay:' ngày ',noLimit:'Không hạn',daysLeft:n=>'Còn '+n+' ngày',endsToday:'Hết hôm nay',
+ err:{password:'Mật khẩu không đúng.',limit:'Thử quá nhiều lần. Chờ 10 phút rồi thử lại.',login:'Phiên đã hết. Đăng nhập lại.'},
+ offline:'Không kết nối được. Kiểm tra mạng rồi thử lại.',server:'Máy chủ báo lỗi. Thử lại sau.',
+ state:{wait:'đang chờ duyệt',ok:'đang dùng',off:'đã dừng'},
+ title:{wait:n=>n?n+' máy đang chờ duyệt':'Không có ai đang chờ',ok:n=>n+' máy đang dùng',off:n=>n+' máy đã dừng',dl:n=>n+' người đã tải'},
+ sub:{wait:n=>n?'Chạm vào tên để xem kỹ trước khi duyệt.':'Khi có người xin key, họ hiện ở đây.',ok:(n,low)=>low?low+' máy sẽ hết hạn trong 3 ngày tới.':n?'Không máy nào sắp hết hạn.':'',off:()=>'Gồm máy bị thu hồi và máy hết hạn.',dl:()=>'Thông tin người dùng để lại khi tải bộ cài.'},
+ done:'Xong',multi:'Chọn nhiều',
+ notFound:['Không tìm thấy ai','Thử tên, số điện thoại hoặc mã máy khác.'],
+ empty:{wait:['Đã duyệt hết','Gửi link tải để mọi người cài và xin key.'],ok:['Chưa có máy nào','Duyệt người đang chờ để họ bắt đầu dùng.'],off:['Chưa có máy nào bị dừng','Máy bị thu hồi hoặc hết hạn sẽ nằm ở đây.'],dl:['Chưa có ai tải','Gửi link tải để bắt đầu.']},
+ copyLink:'Chép link tải',machinesAsked:n=>n+' máy đã xin key',machineState:s=>'Máy '+s,noKeyYet:'Chưa xin key',
+ lastUsed:t=>'Dùng lần cuối '+t,noKeyGot:'Chưa nhận key',stoppedAt:t=>'Dừng lúc '+t,expiredOn:d=>'Hết hạn '+d,askedAt:t=>'Xin lúc '+t,
+ twin:'Trùng tên với máy khác',approve:'Duyệt',approveWho:n=>'Duyệt '+n,unpick:'Bỏ chọn',pickAll:'Chọn hết',
+ doN:(d,n)=>d+' '+n+' máy',noPick:'Chưa chọn máy nào',close:'Đóng',
+ goLabel:(d,n,t)=>d+(n>1?' '+n+' máy,':'')+' '+t.toLowerCase(),until:d=>'Dùng đến hết ngày '+d+'.',untilRevoke:'Dùng đến khi bạn thu hồi.',
+ doneMsg:{wait:'Đã duyệt ',ok:'Đã gia hạn ',off:'Đã cấp lại '},autoKey:'. Plugin tự nhận key.',newTerm:'Thời hạn mới, tính từ hôm nay',useFor:'Cho dùng trong',
+ rename:'Đổi tên',reject:'Từ chối',revoke:'Thu hồi key',sureReject:'Chắc chắn từ chối',sureRevoke:'Chắc chắn thu hồi',
+ rejected:n=>'Đã từ chối '+n+'.',revoked:n=>'Đã thu hồi key của '+n+'.',
+ fMachine:'Mã máy',fAsked:'Xin key lúc',fTerm:'Thời hạn',toEnd:d=>'Đến hết '+d,fLeft:'Còn lại',days:n=>n+' ngày',fLast:'Dùng lần cuối',fStopped:'Dừng lúc',
+ sameOwn:s=>'Người này có máy khác '+s+', cùng số điện thoại.',sameOther:'Có máy khác trùng tên nhưng khác số điện thoại. Nên gọi hỏi lại.',
+ newName:'Tên mới',saveName:'Lưu tên',back:'Quay lại',renamed:'Đã đổi tên.',machineCode:c=>'Máy '+c,
+ forget:'Xóa thông tin',sureForget:'Chắc chắn xóa',forgot:n=>'Đã xóa thông tin của '+n+'.',
+ pLast:'Tải lần cuối',pVer:'Phiên bản',pTimes:'Số lần tải',pKey:'Key',pNoKey:'Chưa xin',
+ manyMore:n=>' và '+n+' máy nữa',
+ hintIos:'Để nhận thông báo trên iPhone: bấm nút Chia sẻ của Safari, chọn Thêm vào MH chính, rồi mở app từ biểu tượng vừa tạo.',
+ hintHttps:'Cài app và thông báo chỉ chạy khi trang dùng https, tức là sau khi đưa lên website.',
+ hintNoPush:'Trình duyệt này không nhận được thông báo. Hãy dùng Chrome trên Android hoặc Safari trên iPhone.',
+ bellOn:'Máy này sẽ báo khi có người tải hoặc xin key',bellOff:'Máy này chưa nhận thông báo',
+ blocked:'Máy đang chặn thông báo. Mở cài đặt thông báo của app để cho phép.',pushOk:'Đã bật. Một thông báo thử đang tới máy này.',pushNoTest:'Đã bật nhưng chưa gửi được thông báo thử.',pushFail:'Không bật được thông báo.',
+ copied:'Đã chép link tải. Dán vào nhóm chat của công ty.',copyFail:'Không chép được. Thử lại.',backedUp:'Đã tải bản sao lưu. Cất file này ở nơi an toàn.',
+ html:{title:'Duyệt key',pass:'Mật khẩu quản lý',signin:'Đăng nhập',settings:'Cài đặt',tip:'Bật thông báo để biết ngay khi có người xin key.',tipgo:'Bật',
+  q:'Tên, số điện thoại',qLabel:'Tìm theo tên, số điện thoại, mã máy',lists:'Danh sách',tabs:['Chờ duyệt','Đang dùng','Đã dừng','Đã tải'],
+  bell:'Thông báo',install:'Cài app lên máy này',installNote:'Mở từ màn hình chính như app thường',link:'Chép link tải',linkNote:'Dán vào nhóm chat để họ tự tải và cài',
+  backup:'Tải bản sao lưu',backupNote:'Máy chủ tự sao lưu mỗi ngày, giữ 60 ngày',out:'Đăng xuất',lang:'Ngôn ngữ',langNote:'Tiếng Việt'}},
+en:{terms:['3 days','7 days','30 days','90 days','6 months','1 year','No limit'],do:{wait:'Approve',ok:'Extend',off:'Reissue'},
+ today:' today',onDay:' on ',noLimit:'No limit',daysLeft:n=>n+(n===1?' day left':' days left'),endsToday:'Ends today',
+ err:{password:'Wrong password.',limit:'Too many tries. Wait 10 minutes and try again.',login:'Your session has ended. Sign in again.'},
+ offline:'Cannot connect. Check the network and try again.',server:'The server reported an error. Try again later.',
+ state:{wait:'waiting for approval',ok:'in use',off:'stopped'},
+ title:{wait:n=>n?n+(n===1?' machine waiting':' machines waiting'):'No one is waiting',ok:n=>n+(n===1?' machine in use':' machines in use'),off:n=>n+(n===1?' machine stopped':' machines stopped'),dl:n=>n+(n===1?' person downloaded':' people downloaded')},
+ sub:{wait:n=>n?'Tap a name to check the details before approving.':'When someone asks for a key, they show up here.',ok:(n,low)=>low?low+(low===1?' machine expires':' machines expire')+' in the next 3 days.':n?'No machine is about to expire.':'',off:()=>'Includes revoked and expired machines.',dl:()=>'Details people left when downloading the installer.'},
+ done:'Done',multi:'Select',
+ notFound:['No one found','Try another name, phone number or machine code.'],
+ empty:{wait:['All approved','Send the download link so people can install and ask for a key.'],ok:['No machines yet','Approve people who are waiting so they can start.'],off:['No stopped machines','Revoked or expired machines appear here.'],dl:['No downloads yet','Send the download link to get started.']},
+ copyLink:'Copy download link',machinesAsked:n=>n+' machines asked for a key',machineState:s=>'Machine '+s,noKeyYet:'No key requested',
+ lastUsed:t=>'Last used '+t,noKeyGot:'Key not received yet',stoppedAt:t=>'Stopped '+t,expiredOn:d=>'Expired '+d,askedAt:t=>'Asked '+t,
+ twin:'Same name as another machine',approve:'Approve',approveWho:n=>'Approve '+n,unpick:'Clear',pickAll:'Select all',
+ doN:(d,n)=>d+' '+n+(n===1?' machine':' machines'),noPick:'No machine selected',close:'Close',
+ goLabel:(d,n,t)=>d+(n>1?' '+n+' machines,':'')+' '+t,until:d=>'Valid until the end of '+d+'.',untilRevoke:'Valid until you revoke it.',
+ doneMsg:{wait:'Approved ',ok:'Extended ',off:'Reissued '},autoKey:'. The plugin picks up the key by itself.',newTerm:'New term, starting today',useFor:'Allow use for',
+ rename:'Rename',reject:'Reject',revoke:'Revoke key',sureReject:'Confirm reject',sureRevoke:'Confirm revoke',
+ rejected:n=>'Rejected '+n+'.',revoked:n=>'Revoked the key of '+n+'.',
+ fMachine:'Machine code',fAsked:'Asked at',fTerm:'Term',toEnd:d=>'Until the end of '+d,fLeft:'Remaining',days:n=>n+(n===1?' day':' days'),fLast:'Last used',fStopped:'Stopped at',
+ sameOwn:s=>'This person has another machine '+s+', with the same phone number.',sameOther:'Another machine has the same name but a different phone number. Worth a call to check.',
+ newName:'New name',saveName:'Save name',back:'Back',renamed:'Name changed.',machineCode:c=>'Machine '+c,
+ forget:'Delete details',sureForget:'Confirm delete',forgot:n=>'Deleted the details of '+n+'.',
+ pLast:'Last download',pVer:'Version',pTimes:'Downloads',pKey:'Key',pNoKey:'Not requested',
+ manyMore:n=>' and '+n+' more',
+ hintIos:'To get notifications on iPhone: tap Share in Safari, choose Add to Home Screen, then open the app from the new icon.',
+ hintHttps:'Installing the app and notifications only work over https, that is, once the page is on the website.',
+ hintNoPush:'This browser cannot receive notifications. Use Chrome on Android or Safari on iPhone.',
+ bellOn:'This device alerts you when someone downloads or asks for a key',bellOff:'This device does not get notifications',
+ blocked:'Notifications are blocked on this device. Allow them in the app\'s notification settings.',pushOk:'Turned on. A test notification is on its way.',pushNoTest:'Turned on, but the test notification could not be sent.',pushFail:'Could not turn on notifications.',
+ copied:'Download link copied. Paste it into the team chat.',copyFail:'Could not copy. Try again.',backedUp:'Backup downloaded. Keep this file somewhere safe.',
+ html:{title:'Key approval',pass:'Admin password',signin:'Sign in',settings:'Settings',tip:'Turn on notifications to know as soon as someone asks for a key.',tipgo:'Turn on',
+  q:'Name, phone number',qLabel:'Search by name, phone number, machine code',lists:'Lists',tabs:['Waiting','In use','Stopped','Downloads'],
+  bell:'Notifications',install:'Install the app on this device',installNote:'Open it from the home screen like any app',link:'Copy download link',linkNote:'Paste into a group chat so people can download and install',
+  backup:'Download a backup',backupNote:'The server backs up daily and keeps 60 days',out:'Sign out',lang:'Language',langNote:'English'}}};
+let lang=(()=>{try{return localStorage.getItem('lang1001')}catch{}})()||'vi';if(!L[lang])lang='vi';
+let T=L[lang];
+// chữ cố định trong khung trang: phần tử có data-i (chữ), data-ia (aria-label), data-ip (ô gợi ý)
+function paint(){
+  T=L[lang];document.documentElement.lang=lang;document.title=T.html.title+' 1001';
+  for(const e of document.querySelectorAll('[data-i]'))e.textContent=e.dataset.i.split('.').reduce((o,k)=>o[k],T.html);
+  for(const e of document.querySelectorAll('[data-ia]'))e.setAttribute('aria-label',T.html[e.dataset.ia]);
+  for(const e of document.querySelectorAll('[data-ip]'))e.placeholder=T.html[e.dataset.ip];
+  for(const b of document.querySelectorAll('[data-lang]'))b.setAttribute('aria-pressed',b.dataset.lang===lang);
+}
+function setLang(v){lang=v;try{localStorage.setItem('lang1001',v)}catch{}paint();if(!$('#app').hidden){draw();if(!$('#bell').hidden)bell()}}
+for(const b of document.querySelectorAll('[data-lang]'))b.onclick=()=>setLang(b.dataset.lang);
+paint();
+const TERMS=[3,7,30,90,182,365,0];
+const termName=v=>T.terms[TERMS.indexOf(v)];
 const ICON={phone:'M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 5.5 5.5l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2Z',mail:'M3.5 6h17v12.5h-17zM4 6.5l8 6.5 8-6.5',go:'m9 5 7 7-7 7',tick:'m5 12.5 4.5 4.5L19 7.5',x:'M6 6l12 12M18 6 6 18'};
 const icon=n=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg'),p=document.createElementNS(s.namespaceURI,'path');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');p.setAttribute('d',ICON[n]);s.append(p);return s};
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
@@ -13,23 +96,22 @@ const btn=(text,cls,fn)=>{const b=el('button',text,cls);b.type='button';b.onclic
 const vn=d=>d?d.slice(0,10).split('-').reverse().join('/'):'';
 const day=t=>new Date(t+252e5).toISOString().slice(0,10);
 const now=()=>day(Date.now());
-const when=t=>{if(!t)return'';const d=day(Date.parse(t)),h=new Date(t).toLocaleTimeString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit'});return d===now()?h+' hôm nay':h+' ngày '+vn(d).slice(0,5)};
+const when=t=>{if(!t)return'';const d=day(Date.parse(t)),h=new Date(t).toLocaleTimeString(lang==='en'?'en-GB':'vi-VN',{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit'});return d===now()?h+T.today:h+T.onDay+vn(d).slice(0,5)};
 const daysLeft=m=>Math.round((Date.parse(m.until)-Date.parse(now()))/864e5);
 const soon=m=>m.until&&daysLeft(m)<=3;
-const left=m=>!m.until?'Không hạn':daysLeft(m)>0?'Còn '+daysLeft(m)+' ngày':'Hết hôm nay';
+const left=m=>!m.until?T.noLimit:daysLeft(m)>0?T.daysLeft(daysLeft(m)):T.endsToday;
 const tel=p=>p.replace(/^(\d{4})(\d{3})(\d+)$/,'$1 $2 $3');
 const plain=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d');
 const group=m=>m.status==='wait'?'wait':m.status==='ok'&&!m.expired?'ok':'off';
 
 function say(t,err){clearTimeout(msgTimer);const m=$('#msg');m.textContent='';m.className=err?'err':'';if(t){void m.offsetWidth;m.textContent=t;msgTimer=setTimeout(()=>{m.textContent=''},err?8000:5000)}}
-const ERR={password:'Mật khẩu không đúng.',limit:'Thử quá nhiều lần. Chờ 10 phút rồi thử lại.',login:'Phiên đã hết. Đăng nhập lại.'};
 async function api(body){
   let r,j;
   try{r=await fetch('/api/key/quan-ly',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});j=await r.json()}
-  catch{throw Error('Không kết nối được. Kiểm tra mạng rồi thử lại.')}
+  catch{throw Error(T.offline)}
   if(r.ok)return j;
   if(j.error==='login')show(false);
-  throw Error(ERR[j.error]||'Máy chủ báo lỗi. Thử lại sau.');
+  throw Error(T.err[j.error]||T.server);
 }
 function show(inside){
   $('#login').hidden=inside;$('#app').hidden=!inside;clearInterval(timer);
@@ -55,25 +137,25 @@ function shown(){
   return data.filter(m=>group(m)===tab&&hit(m,m.machine)).sort(order[tab]);
 }
 const twins=m=>data.filter(o=>o.machine!==m.machine&&group(o)!=='off'&&plain(o.name)===plain(m.name));
-const state=m=>({wait:'đang chờ duyệt',ok:'đang dùng',off:'đã dừng'}[group(m)]);
+const state=m=>T.state[group(m)];
 
 function draw(){
   const n={wait:0,ok:0,off:0,dl:people.length};data.forEach(m=>n[group(m)]++);
   for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-selected',b.dataset.t===tab);
   $('#badge').textContent=n.wait>99?'99+':n.wait;$('#badge').hidden=!n.wait;
   const low=data.filter(m=>group(m)==='ok'&&soon(m)).length;
-  $('#title').textContent={wait:n.wait?n.wait+' máy đang chờ duyệt':'Không có ai đang chờ',ok:n.ok+' máy đang dùng',off:n.off+' máy đã dừng',dl:n.dl+' người đã tải'}[tab];
-  $('#sub').textContent={wait:n.wait?'Chạm vào tên để xem kỹ trước khi duyệt.':'Khi có người xin key, họ hiện ở đây.',ok:low?low+' máy sẽ hết hạn trong 3 ngày tới.':n.ok?'Không máy nào sắp hết hạn.':'',off:'Gồm máy bị thu hồi và máy hết hạn.',dl:'Thông tin người dùng để lại khi tải bộ cài.'}[tab];
+  $('#title').textContent=T.title[tab](n[tab]);
+  $('#sub').textContent=T.sub[tab](n[tab],low);
   const rows=shown();
   if(tab==='dl'||!rows.length)multi=false;
   picked=new Set([...picked].filter(k=>multi&&rows.some(m=>m.machine===k)));
-  $('#multi').hidden=tab==='dl'||(rows.length<2&&!multi);$('#multi').setAttribute('aria-pressed',multi);$('#multi').textContent=multi?'Xong':'Chọn nhiều';
+  $('#multi').hidden=tab==='dl'||(rows.length<2&&!multi);$('#multi').setAttribute('aria-pressed',multi);$('#multi').textContent=multi?T.done:T.multi;
   $('#list').replaceChildren(...rows.map(row));
   const q=$('#q').value,none=$('#none');none.hidden=rows.length>0;none.replaceChildren();
   if(!rows.length){
-    const t=q?['Không tìm thấy ai','Thử tên, số điện thoại hoặc mã máy khác.']:{wait:['Đã duyệt hết','Gửi link tải để mọi người cài và xin key.'],ok:['Chưa có máy nào','Duyệt người đang chờ để họ bắt đầu dùng.'],off:['Chưa có máy nào bị dừng','Máy bị thu hồi hoặc hết hạn sẽ nằm ở đây.'],dl:['Chưa có ai tải','Gửi link tải để bắt đầu.']}[tab];
+    const t=q?T.notFound:T.empty[tab];
     none.append(el('b',t[0]),t[1]);
-    if(!q&&(tab==='wait'||tab==='dl'))none.append(el('br'),btn('Chép link tải','cta',copyLink));
+    if(!q&&(tab==='wait'||tab==='dl'))none.append(el('br'),btn(T.copyLink,'cta',copyLink));
   }
   bar();
 }
@@ -81,12 +163,12 @@ function row(m){
   const li=el('li'),b=btn(null,'who'),t=el('span');t.append(el('b',m.name));
   if(tab==='dl'){
     const mine=data.filter(x=>x.phone===m.phone);
-    t.append(el('small',tel(m.phone)),el('small',mine.length?mine.length>1?mine.length+' máy đã xin key':'Máy '+state(mine[0]):'Chưa xin key'));
+    t.append(el('small',tel(m.phone)),el('small',mine.length?mine.length>1?T.machinesAsked(mine.length):T.machineState(state(mine[0])):T.noKeyYet));
     b.append(t,el('em',when(m.last).split(' ').slice(-2).join(' ')),icon('go'));b.onclick=()=>person(m);li.append(b);return li;
   }
-  t.append(el('small',tab==='wait'?(m.phone?tel(m.phone):m.machine):tab==='ok'?(m.seen?'Dùng lần cuối '+when(m.seen):'Chưa nhận key'):m.status==='stopped'?'Dừng lúc '+when(m.stopped):'Hết hạn '+vn(m.until)));
-  if(tab==='wait')t.append(el('small','Xin lúc '+when(m.asked)));
-  if(tab!=='off'&&twins(m).length)t.append(el('small','Trùng tên với máy khác','warn'));
+  t.append(el('small',tab==='wait'?(m.phone?tel(m.phone):m.machine):tab==='ok'?(m.seen?T.lastUsed(when(m.seen)):T.noKeyGot):m.status==='stopped'?T.stoppedAt(when(m.stopped)):T.expiredOn(vn(m.until))));
+  if(tab==='wait')t.append(el('small',T.askedAt(when(m.asked))));
+  if(tab!=='off'&&twins(m).length)t.append(el('small',T.twin,'warn'));
   if(multi){
     const x=el('span',null,'box');x.append(icon('tick'));b.append(x);b.setAttribute('aria-pressed',picked.has(m.machine));
     b.onclick=()=>{const on=!picked.has(m.machine);if(on)picked.add(m.machine);else picked.delete(m.machine);b.setAttribute('aria-pressed',on);bar()};
@@ -95,20 +177,20 @@ function row(m){
   if(tab==='ok')b.append(el('em',left(m),soon(m)?'soon':''));
   if(!multi&&tab!=='wait')b.append(icon('go'));
   li.append(b);
-  if(!multi&&tab==='wait'){const a=btn('Duyệt','cta',()=>machine(m));a.setAttribute('aria-label','Duyệt '+m.name);li.append(a)}
+  if(!multi&&tab==='wait'){const a=btn(T.approve,'cta',()=>machine(m));a.setAttribute('aria-label',T.approveWho(m.name));li.append(a)}
   return li;
 }
 function bar(){
   const n=picked.size;$('#bar').hidden=!multi;$('nav').hidden=multi;$('#do').disabled=!n;
-  $('#every').textContent=n&&n===shown().length?'Bỏ chọn':'Chọn hết';
-  $('#do').textContent=n?DO[tab]+' '+n+' máy':'Chưa chọn máy nào';
+  $('#every').textContent=n&&n===shown().length?T.unpick:T.pickAll;
+  $('#do').textContent=n?T.doN(T.do[tab],n):T.noPick;
 }
 
 // ── Tấm chi tiết ──
 const sheet=$('#sheet');
 function open(title,...parts){
   const box=el('div',null,'sheet'),hd=el('div',null,'hd'),h=el('h2',title),x=btn(null,'icon',()=>sheet.close());
-  h.id='st';h.tabIndex=-1;x.setAttribute('aria-label','Đóng');x.append(icon('x'));hd.append(h,x);box.append(hd,...parts.filter(Boolean));
+  h.id='st';h.tabIndex=-1;x.setAttribute('aria-label',T.close);x.append(icon('x'));hd.append(h,x);box.append(hd,...parts.filter(Boolean));
   sheet.replaceChildren(box);if(!sheet.open)sheet.showModal();sheet.scrollTop=0;h.focus({preventScroll:true});
 }
 for(const d of document.querySelectorAll('dialog'))d.onclick=e=>{if(e.target===d)d.close()};
@@ -133,44 +215,45 @@ function danger(text,sure,fn){
 function terms(g,machines,who){
   let d=30;const box=el('div'),grid=el('div',null,'terms'),note=el('p',null,'meta'),go=btn('','cta go');
   const set=v=>{
-    d=v;[...grid.children].forEach((b,i)=>b.setAttribute('aria-pressed',TERMS[i][0]===v));
-    go.textContent=DO[g]+(machines.length>1?' '+machines.length+' máy,':'')+' '+TERMS.find(t=>t[0]===v)[1].toLowerCase();
-    note.textContent=v?'Dùng đến hết ngày '+vn(day(Date.now()+v*864e5))+'.':'Dùng đến khi bạn thu hồi.';
+    d=v;
+    [...grid.children].forEach((b,i)=>b.setAttribute('aria-pressed',TERMS[i]===v));
+    go.textContent=T.goLabel(T.do[g],machines.length,termName(v));
+    note.textContent=v?T.until(vn(day(Date.now()+v*864e5))):T.untilRevoke;
   };
-  for(const [v,t] of TERMS)grid.append(btn(t,'',()=>set(v)));
-  go.onclick=()=>run(go,{action:'approve',machines,days:d},({wait:'Đã duyệt ',ok:'Đã gia hạn ',off:'Đã cấp lại '})[g]+who+'. Plugin tự nhận key.');
-  box.append(el('p',g==='ok'?'Thời hạn mới, tính từ hôm nay':'Cho dùng trong','ask'),grid,note,go);set(30);return box;
+  for(const v of TERMS)grid.append(btn(termName(v),'',()=>set(v)));
+  go.onclick=()=>run(go,{action:'approve',machines,days:d},T.doneMsg[g]+who+T.autoKey);
+  box.append(el('p',g==='ok'?T.newTerm:T.useFor,'ask'),grid,note,go);set(30);return box;
 }
 function machine(m){
   const g=group(m),p=people.find(x=>x.phone===m.phone),same=twins(m),acts=el('div',null,'acts');
-  acts.append(btn('Đổi tên','',()=>rename(m)));
-  if(g!=='off')acts.append(danger(g==='wait'?'Từ chối':'Thu hồi key',g==='wait'?'Chắc chắn từ chối':'Chắc chắn thu hồi',b=>run(b,{action:'stop',machines:[m.machine]},(g==='wait'?'Đã từ chối ':'Đã thu hồi key của ')+m.name+'.')));
+  acts.append(btn(T.rename,'',()=>rename(m)));
+  if(g!=='off')acts.append(danger(g==='wait'?T.reject:T.revoke,g==='wait'?T.sureReject:T.sureRevoke,b=>run(b,{action:'stop',machines:[m.machine]},g==='wait'?T.rejected(m.name):T.revoked(m.name))));
   const own=m.phone&&same.every(o=>o.phone===m.phone);
-  const info=[['Mã máy',m.machine]];
-  if(g==='wait')info.push(['Xin key lúc',when(m.asked)]);
-  else info.push(['Thời hạn',m.until?'Đến hết '+vn(m.until):'Không hạn']);
-  if(g==='ok'&&m.until)info.push(['Còn lại',daysLeft(m)>0?daysLeft(m)+' ngày':'Hết hôm nay']);
-  if(g==='ok')info.push(['Dùng lần cuối',m.seen?when(m.seen):'Chưa nhận key']);
-  if(m.status==='stopped')info.push(['Dừng lúc',when(m.stopped)]);
+  const info=[[T.fMachine,m.machine]];
+  if(g==='wait')info.push([T.fAsked,when(m.asked)]);
+  else info.push([T.fTerm,m.until?T.toEnd(vn(m.until)):T.noLimit]);
+  if(g==='ok'&&m.until)info.push([T.fLeft,daysLeft(m)>0?T.days(daysLeft(m)):T.endsToday]);
+  if(g==='ok')info.push([T.fLast,m.seen?when(m.seen):T.noKeyGot]);
+  if(m.status==='stopped')info.push([T.fStopped,when(m.stopped)]);
   open(m.name,
-    same.length?el('p',own?'Người này có máy khác '+state(same[0])+', cùng số điện thoại.':'Có máy khác trùng tên nhưng khác số điện thoại. Nên gọi hỏi lại.','alert'):null,
+    same.length?el('p',own?T.sameOwn(state(same[0])):T.sameOther,'alert'):null,
     reach(m.phone,p&&p.email),facts(info),terms(g,[m.machine],m.name),acts);
 }
 function rename(m){
-  const f=el('form',null,'edit'),l=el('label','Tên mới'),i=el('input'),s=el('button','Lưu tên','cta');
+  const f=el('form',null,'edit'),l=el('label',T.newName),i=el('input'),s=el('button',T.saveName,'cta');
   i.id='newname';l.htmlFor=i.id;i.value=m.name;i.maxLength=50;i.required=true;i.autocomplete='off';
-  f.append(l,i,s,btn('Quay lại','',()=>machine(m)));
-  f.onsubmit=e=>{e.preventDefault();run(s,{action:'rename',machines:[m.machine],name:i.value},'Đã đổi tên.')};
-  open('Đổi tên',el('p','Máy '+m.machine,'meta'),f);i.focus();i.select();
+  f.append(l,i,s,btn(T.back,'',()=>machine(m)));
+  f.onsubmit=e=>{e.preventDefault();run(s,{action:'rename',machines:[m.machine],name:i.value},T.renamed)};
+  open(T.rename,el('p',T.machineCode(m.machine),'meta'),f);i.focus();i.select();
 }
 function person(p){
   const mine=data.filter(m=>m.phone===p.phone),acts=el('div',null,'acts');
-  acts.append(danger('Xóa thông tin','Chắc chắn xóa',async b=>{
+  acts.append(danger(T.forget,T.sureForget,async b=>{
     b.disabled=true;
-    try{people=(await api({action:'forget',phone:p.phone})).people;sheet.close();say('Đã xóa thông tin của '+p.name+'.');draw()}catch(e){b.disabled=false;fail(e)}
+    try{people=(await api({action:'forget',phone:p.phone})).people;sheet.close();say(T.forgot(p.name));draw()}catch(e){b.disabled=false;fail(e)}
   }));
   open(p.name,reach(p.phone,p.email),
-    facts([['Tải lần cuối',when(p.last)],['Phiên bản',p.version],['Số lần tải',String(p.times)],...(mine.length?mine.map(m=>['Máy '+m.machine,state(m)]):[['Key','Chưa xin']])]),acts);
+    facts([[T.pLast,when(p.last)],[T.pVer,p.version],[T.pTimes,String(p.times)],...(mine.length?mine.map(m=>[T.machineCode(m.machine),state(m)]):[[T.pKey,T.pNoKey]])]),acts);
 }
 // lời báo thường nằm dưới tấm chi tiết, nên lỗi phải hiện ngay trong tấm
 function fail(e){
@@ -193,7 +276,7 @@ $('#multi').onclick=()=>{multi=!multi;picked.clear();draw()};
 $('#every').onclick=()=>{const r=shown();picked=new Set(picked.size===r.length?[]:r.map(m=>m.machine));draw()};
 $('#do').onclick=()=>{
   const k=[...picked],n=data.filter(m=>picked.has(m.machine)).map(m=>m.name);
-  open(DO[tab]+' '+k.length+' máy',el('p',n.slice(0,6).join(', ')+(n.length>6?' và '+(n.length-6)+' máy nữa':''),'meta'),terms(tab,k,k.length+' máy'));
+  open(T.doN(T.do[tab],k.length),el('p',n.slice(0,6).join(', ')+(n.length>6?T.manyMore(n.length-6):''),'meta'),terms(tab,k,T.doN('',k.length).trim()));
 };
 
 // ── Cài đặt: thông báo, cài app, link tải ──
@@ -208,13 +291,13 @@ addEventListener('appinstalled',()=>{$('#install').hidden=true});
 $('#install').onclick=async()=>{await offer.prompt();$('#install').hidden=true};
 function bell(){
   $('#bell').hidden=false;$('#bell').setAttribute('aria-checked',!!sub);
-  $('#bellnote').textContent=sub?'Máy này sẽ báo khi có người tải hoặc xin key':'Máy này chưa nhận thông báo';
+  $('#bellnote').textContent=sub?T.bellOn:T.bellOff;
   $('#tip').hidden=$('#dot').hidden=!!sub;
 }
 async function setup(){
-  if(ios&&!inApp)return hint('Để nhận thông báo trên iPhone: bấm nút Chia sẻ của Safari, chọn Thêm vào MH chính, rồi mở app từ biểu tượng vừa tạo.');
-  if(!isSecureContext)return hint('Cài app và thông báo chỉ chạy khi trang dùng https, tức là sau khi đưa lên website.');
-  if(!('serviceWorker'in navigator&&'PushManager'in window&&'Notification'in window))return hint('Trình duyệt này không nhận được thông báo. Hãy dùng Chrome trên Android hoặc Safari trên iPhone.');
+  if(ios&&!inApp)return hint(T.hintIos);
+  if(!isSecureContext)return hint(T.hintHttps);
+  if(!('serviceWorker'in navigator&&'PushManager'in window&&'Notification'in window))return hint(T.hintNoPush);
   reg=await navigator.serviceWorker.register('/quan-ly-key/sw.js',{scope:'/quan-ly-key'});
   sub=await reg.pushManager.getSubscription();
   // đăng ký lại lặng lẽ, phòng khi máy chủ đã mất danh sách thiết bị
@@ -228,20 +311,20 @@ async function toggle(){
   try{
     if(sub){await api({action:'push-off',endpoint:sub.endpoint});await sub.unsubscribe();sub=null}
     else{
-      if(await Notification.requestPermission()!=='granted')throw Error('Máy đang chặn thông báo. Mở cài đặt thông báo của app để cho phép.');
+      if(await Notification.requestPermission()!=='granted')throw Error(T.blocked);
       await navigator.serviceWorker.ready.catch(()=>{});
       const s=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:bytes((await api({action:'push-key'})).key)});
       const j=await api({action:'push-on',sub:s.toJSON()});sub=s;
-      tell(j.sent?'Đã bật. Một thông báo thử đang tới máy này.':'Đã bật nhưng chưa gửi được thông báo thử.',!j.sent);
+      tell(j.sent?T.pushOk:T.pushNoTest,!j.sent);
     }
-  }catch(e){tell(e.message||'Không bật được thông báo.',true)}
+  }catch(e){tell(e.message||T.pushFail,true)}
   lock(false);bell();
 }
 $('#bell').onclick=$('#tipgo').onclick=toggle;
 function copyLink(){
   $('#more').close();
   const t=el('textarea');t.value=location.origin+'/tai-plugin';t.readOnly=true;document.body.append(t);t.select();
-  const ok=document.execCommand('copy');t.remove();say(ok?'Đã chép link tải. Dán vào nhóm chat của công ty.':'Không chép được. Thử lại.',!ok);
+  const ok=document.execCommand('copy');t.remove();say(ok?T.copied:T.copyFail,!ok);
 }
 $('#link').onclick=copyLink;
 // tải về máy một file chứa toàn bộ danh sách, để cất riêng phòng máy chủ hỏng
@@ -250,7 +333,7 @@ $('#backup').onclick=async()=>{
     const j=await api({action:'backup'}),a=el('a');
     a.href=URL.createObjectURL(new Blob([JSON.stringify(j,null,1)],{type:'application/json'}));
     a.download='duyet-key-'+j.at.slice(0,10)+'.json';document.body.append(a);a.click();a.remove();
-    $('#more').close();say('Đã tải bản sao lưu. Cất file này ở nơi an toàn.');
+    $('#more').close();say(T.backedUp);
   }catch(e){$('#more').close();say(e.message,true)}
 };
 $('#out').onclick=async()=>{try{await api({action:'logout'})}catch{}data=[];people=[];last='';tab='wait';$('#list').replaceChildren();show(false)};
