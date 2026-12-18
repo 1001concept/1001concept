@@ -11,6 +11,7 @@ export const dynamic = 'force-dynamic';
 
 // Cột nút liên hệ nổi bên phải: TikTok, Facebook, WhatsApp, Zalo
 const social = (label) => site.social.find((x) => x.label === label)?.href;
+const NAMES = { tiktok: 'TikTok', facebook: 'Facebook', whatsapp: 'WhatsApp', zalo: 'Zalo' };
 function Dock({ t, zalo, out }) {
   const items = [
     ['tiktok', social('TikTok'), <path key="i" fill="currentColor" d="M16.6 3c.4 2.2 1.8 3.6 4 3.8v3.1c-1.5 0-2.9-.5-4-1.3v6.2c0 3.4-2.7 5.8-5.8 5.8S5 18.2 5 15c0-3.3 2.9-5.9 6.3-5.5v3.2c-1.5-.4-3.1.6-3.1 2.3 0 1.4 1.1 2.5 2.5 2.5s2.6-1 2.6-2.6V3h3.3Z" />],
@@ -21,8 +22,9 @@ function Dock({ t, zalo, out }) {
   return (
     <nav className={s.dock} aria-label={t.dock.label}>
       {items.map(([k, href, icon]) => (
-        <a key={k} className={s[k]} href={href} aria-label={t.dock[k]} {...out}>
-          {icon ? <svg viewBox="0 0 24 24" aria-hidden="true">{icon}</svg> : <span aria-hidden="true">Zalo</span>}
+        <a key={k} href={href} aria-label={t.dock[k]} {...out}>
+          {icon ? <svg viewBox="0 0 24 24" aria-hidden="true">{icon}</svg> : <i aria-hidden="true">Zalo</i>}
+          <span className={s.tip} aria-hidden="true">{NAMES[k]}</span>
         </a>
       ))}
     </nav>

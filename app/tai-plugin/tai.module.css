@@ -154,22 +154,17 @@
 @media (max-width: 480px) { .compare figcaption { flex-direction: column; align-items: flex-start; gap: 10px; padding: 12px var(--gutter) 16px; } .more { grid-template-columns: 1fr; gap: 20px; } .setup ol li { grid-template-columns: 48px 1fr; } }
 @media (prefers-reduced-motion: reduce) { .page *, .pair { transition: none; } }
 
-/* ── cột nút liên hệ nổi bên phải ── */
-.dock { position: fixed; right: max(14px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom)); z-index: 20; display: grid; gap: 12px; }
-.dock a { position: relative; width: 52px; height: 52px; display: grid; place-items: center; border-radius: 50%; color: #fff; text-decoration: none; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35); transition: transform 0.15s; }
-.dock a::before { content: ''; position: absolute; inset: -5px; border-radius: 50%; border: 2px solid var(--ring); opacity: 0.55; animation: ring 2.4s ease-out infinite; }
-.dock a:hover { transform: scale(1.06); }
-.dock a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
-.dock svg { width: 24px; height: 24px; }
-.dock span { font: 700 0.875rem/1 var(--font-sans, sans-serif); letter-spacing: 0.01em; }
-.tiktok { background: #111; --ring: #25f4ee; }
-.tiktok svg { filter: drop-shadow(-1.5px -1px 0 #25f4ee) drop-shadow(1.5px 1px 0 #fe2c55); }
-.facebook { background: #1877f2; --ring: #1877f2; }
-.whatsapp { background: #25d366; --ring: #25d366; }
-.zalo { background: #0068ff; --ring: #0068ff; }
-.dock a:nth-child(2)::before { animation-delay: 0.6s; }
-.dock a:nth-child(3)::before { animation-delay: 1.2s; }
-.dock a:nth-child(4)::before { animation-delay: 1.8s; }
-@keyframes ring { 0% { transform: scale(0.92); opacity: 0.7; } 100% { transform: scale(1.22); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .dock a::before { animation: none; opacity: 0.4; } }
-@media (max-width: 640px) { .dock { gap: 10px; right: 10px; } .dock a { width: 46px; height: 46px; } .dock svg { width: 21px; height: 21px; } }
+/* ── cột nút liên hệ nổi bên phải: một thanh dọc tông mực và đồng, tên hiện khi rê chuột ── */
+.dock { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(24px, env(safe-area-inset-bottom)); z-index: 20; display: flex; flex-direction: column; padding: 6px; border-radius: 999px; background: rgba(38, 36, 34, 0.92); border: 1px solid rgba(201, 165, 116, 0.35); box-shadow: 0 10px 30px rgba(11, 10, 9, 0.35); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.dock a { position: relative; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; color: #efe9df; text-decoration: none; transition: color 0.2s, background-color 0.2s; }
+.dock a + a { margin-top: 4px; }
+.dock a + a::before { content: ''; position: absolute; top: -3px; left: 12px; right: 12px; height: 1px; background: rgba(239, 233, 223, 0.14); }
+.dock a:hover, .dock a:focus-visible { color: #262422; background: #c9a574; }
+.dock a:focus-visible { outline: 2px solid #c9a574; outline-offset: 3px; }
+.dock svg { width: 20px; height: 20px; }
+.dock i { font: 600 0.75rem/1 var(--font-sans, sans-serif); font-style: normal; letter-spacing: 0.02em; }
+.tip { position: absolute; right: calc(100% + 14px); top: 50%; padding: 6px 10px; border-radius: 6px; background: #262422; color: #efe9df; font-size: 0.8125rem; white-space: nowrap; pointer-events: none; opacity: 0; transform: translate(6px, -50%); transition: opacity 0.18s, transform 0.18s; }
+.dock a:hover .tip, .dock a:focus-visible .tip { opacity: 1; transform: translate(0, -50%); }
+@media (hover: none) { .tip { display: none; } }
+@media (prefers-reduced-motion: reduce) { .dock a, .tip { transition: none; } }
+@media (max-width: 640px) { .dock { right: 10px; bottom: 16px; padding: 5px; } .dock a { width: 42px; height: 42px; } }
