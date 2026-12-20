@@ -1,7 +1,7 @@
 // Tải bộ cài. Gửi bằng POST để tên và số điện thoại không nằm trong địa chỉ và nhật ký máy chủ.
 import { createReadStream } from 'node:fs';
 import { Readable } from 'node:stream';
-import { downloadReady, newest } from '@/lib/key-download';
+import { downloadReady, manifest, newest } from '@/lib/key-download';
 import { notify } from '@/lib/key-notify';
 import { PLUGINS, allow, change, cleanEmail, cleanName, cleanPhone, ipOf, json } from '@/lib/key-server';
 
@@ -16,6 +16,16 @@ export async function POST(req) {
   const files = await newest();
   if (form.get('kind') === 'info') {
     return json(200, Object.fromEntries(Object.entries(files).map(([k, f]) => [k, { version: f.version, size: f.size }])));
+  }
+  if (form.get('kind') === 'update') {
+    // plugin hỏi có bản mới không: không cần khai thông tin, chỉ trả số bản và dung lượng
+    const top = files.zip || files.rbz;
+    if (!top) return json(404, { error: 'no_file' });
+    const notes = await manifest();
+    const rank = (v) => v.split('.').reduce((n, x) => n * 1e3 + +x, 0);
+    const versions = Object.fromEntries(Object.entries(notes).filter(([v]) => /^\d+\.\d+\.\d+$/.test(v) && rank(v) <= rank(top.version))
+      .map(([v, n]) => [v, { full: n?.full === true, note: String(n?.note ?? '').slice(0, 300) }]));
+    return json(200, { version: top.version, zip: files.zip?.version === top.version ? files.zip.size : 0, rbz: files.rbz?.version === top.version ? files.rbz.size : 0, versions });
   }
   const f = Object.hasOwn(files, String(form.get('kind'))) ? files[form.get('kind')] : null;
   if (!f) return json(404, { error: 'no_file' });
