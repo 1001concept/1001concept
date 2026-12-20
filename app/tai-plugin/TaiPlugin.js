@@ -108,10 +108,12 @@ export function Tool({ lang }) {
 const KEEP = 'tai1001';
 const size = (mb) => `${mb < 1 ? mb.toFixed(1).replace('.', ',') : Math.round(mb)} MB`;
 
-export function Download({ zip, rbz, lang }) {
+// mode 'door': bộ cài 1001 Door (một file .rbz); mặc định là bộ cài 1001 AI Render
+export function Download({ zip, rbz, own, lang, mode, name }) {
+  const isDoor = Boolean(mode); // plugin riêng (door, moulding): một file .rbz
   const t = TEXT[lang].dl;
   useEffect(() => { document.documentElement.lang = lang; }, [lang]);
-  const [kind, setKind] = useState('zip');
+  const [kind, setKind] = useState(mode || 'zip');
   const [err, setErr] = useState({});
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(false);
@@ -124,9 +126,9 @@ export function Download({ zip, rbz, lang }) {
     setPhone(/Android|iPhone|iPad/i.test(navigator.userAgent));
     // nút Tải plugin trên thẻ ở đầu trang trỏ tới #tai-bo-cai: mở luôn hộp tải
     const go = () => {
-      if (location.hash !== '#tai-bo-cai' || !box.current) return;
+      if (location.hash !== (isDoor ? `#tai-${mode === 'door' ? 'cua' : 'phao'}` : '#tai-bo-cai') || !box.current) return;
       history.replaceState(null, '', location.pathname);
-      open('zip');
+      open(mode || 'zip');
     };
     go();
     addEventListener('hashchange', go);
@@ -187,7 +189,18 @@ export function Download({ zip, rbz, lang }) {
 
   return (
     <>
-      {!zip ? <p className={s.onphone}>{t.fail.no_file}</p> : phone ? (
+      {isDoor ? (!own ? <p className={s.onphone}>{t.fail.no_file}</p> : phone ? (
+        <div className={s.get}>
+          <button type="button" className={s.cta} onClick={pass}>{t.sendLink}</button>
+          <p className={s.small} role="status">{note || t.onPhone}</p>
+          <button type="button" className={s.alt} onClick={() => open(mode)}>{t.anyway(size(own.mb))}</button>
+        </div>
+      ) : (
+        <div className={s.get}>
+          <button type="button" className={s.cta} onClick={() => open(mode)}>{t.ownBtn(name)}</button>
+          <p className={s.small}>{t.ownVersion(own.version, size(own.mb))}</p>
+        </div>
+      )) : !zip ? <p className={s.onphone}>{t.fail.no_file}</p> : phone ? (
         <div className={s.get}>
           <button type="button" className={s.cta} onClick={pass}>{t.sendLink}</button>
           <p className={s.small} role="status">{note || t.onPhone}</p>
@@ -206,11 +219,11 @@ export function Download({ zip, rbz, lang }) {
           <button type="button" className={s.close} aria-label={t.close} onClick={() => box.current.close()}>
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
           </button>
-          <h2 id="f-title" tabIndex={-1}>{done ? t.downloading : kind === 'zip' ? t.zip : t.rbzTitle}</h2>
+          <h2 id="f-title" tabIndex={-1}>{done ? t.downloading : kind === mode && mode ? t.ownBtn(name) : kind === 'zip' ? t.zip : t.rbzTitle}</h2>
           {done && (
             <div className={s.done}>
-              <p>{kind === 'zip' ? t.doneZip : t.doneRbz}</p>
-              <button type="button" className={s.cta} onClick={() => { box.current.close(); document.getElementById('cai-dat').scrollIntoView(); }}>{t.howTo}</button>
+              <p>{kind === mode && mode ? t.doneOwn : kind === 'zip' ? t.doneZip : t.doneRbz}</p>
+              <button type="button" className={s.cta} onClick={() => { box.current.close(); document.getElementById(isDoor ? (mode === 'door' ? 'cua' : 'phao') : 'cai-dat').scrollIntoView(); }}>{t.howTo}</button>
             </div>
           )}
           <form ref={form} hidden={done} method="post" action="/api/key/tai" encType="multipart/form-data" noValidate onSubmit={send}>

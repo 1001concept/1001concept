@@ -1,0 +1,108 @@
+import { notFound } from 'next/navigation';
+import { downloadReady, newest } from '@/lib/key-download';
+import Logo from '@/components/Logo';
+import { site } from '@/content/site';
+import { Download } from '../TaiPlugin';
+import { PLUGINS } from '../plugins';
+import { TEXT, pickLang } from '../text';
+import s from '../tai.module.css';
+import d from '../detail.module.css';
+
+export const dynamic = 'force-dynamic';
+
+// Trang riêng của từng plugin (door, moulding): ảnh, giá, nút nhắn Zalo, điểm nổi bật, bước cài, nút tải
+const OWN = { door: '1001 Door', moulding: '1001 Moulding' };
+
+export async function generateMetadata({ params, searchParams }) {
+  const { id } = await params;
+  const lang = pickLang((await searchParams)?.lang);
+  return { title: OWN[id] ? (lang === 'en' ? `Download ${OWN[id]}` : `Tải ${OWN[id]}`) : TEXT[lang].title };
+}
+
+export default async function Page({ params, searchParams }) {
+  const { id } = await params;
+  if (!downloadReady() || !Object.hasOwn(OWN, id)) notFound();
+  const lang = pickLang((await searchParams)?.lang);
+  const t = TEXT[lang];
+  const o = t.own[id];
+  const u = t.detail;
+  const f = (await newest())[id];
+  const card = PLUGINS.find((p) => p.id === id)[lang];
+  const zalo = `https://zalo.me/${site.zalo}`;
+  const out = { target: '_blank', rel: 'noopener noreferrer' };
+
+  return (
+    <main className={`${s.page} ${d.page}`} id={id === 'door' ? 'cua' : 'phao'}>
+      <header className={d.head}>
+        <div className={d.top}>
+          <a href={`/${lang}`} className={d.logo}>
+            <Logo id="logo-tai" />
+          </a>
+          <div className={d.langs} role="group" aria-label={t.langLabel} lang="en">
+            <a href="?lang=vi" aria-current={lang === 'vi' ? 'true' : undefined} hrefLang="vi">VI</a>
+            <a href="?lang=en" aria-current={lang === 'en' ? 'true' : undefined} hrefLang="en">EN</a>
+          </div>
+        </div>
+        <a className={d.back} href={`/tai-plugin?lang=${lang}`}>{u.all}</a>
+      </header>
+
+      <div className={d.body}>
+        <div className={d.wrap}>
+          <section className={d.hero}>
+            <div className={d.media}>
+              <img src={o.img} alt={o.imgAlt} />
+            </div>
+            <div className={d.info}>
+              <h1>{OWN[id]}</h1>
+              <p className={d.sub}>{o.tag}</p>
+              <p className={d.desc}>{o.lead}</p>
+              <div className={d.plan}><span>{u.from}</span><b>{card.plan[1]}</b></div>
+              <a className={d.buy} href={zalo} {...out}>{card.buy}</a>
+              {card.trial && <a className={d.trial} href={zalo} {...out}>{card.trial}</a>}
+            </div>
+          </section>
+
+          <section className={d.section}>
+            <h2>{u.does}</h2>
+            <ul className={d.cards}>
+              {o.points.map(([h, text], i) => (
+                <li key={h}>
+                  <span className={d.ic} aria-hidden="true">{i + 1}</span>
+                  <b>{h}</b>
+                  <p>{text}</p>
+                </li>
+              ))}
+            </ul>
+            <p className={d.need}><b>{u.need}</b> {u.needText}</p>
+          </section>
+
+          <section className={d.section}>
+            <h2>{u.how}</h2>
+            <ol className={d.steps}>
+              {o.steps.map(([h, text]) => (
+                <li key={h}>
+                  <b>{h}</b>
+                  <span>{text}</span>
+                </li>
+              ))}
+            </ol>
+          </section>
+
+          <div className={d.dlbar} id={id === 'door' ? 'tai-cua' : 'tai-phao'}>
+            <p><b>{u.pre}</b> – {u.preNote}</p>
+            <div className={d.dl}>
+              <Download own={f ? { version: f.version, mb: Math.max(0.1, f.size / 1048576) } : null} lang={lang} mode={id} name={OWN[id]} />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className={d.sticky}>
+        <div>
+          <p><b>{OWN[id]}</b>{u.from} · {card.plan[1]}</p>
+          <a className={d.buy} href={zalo} {...out}>{card.buy}</a>
+        </div>
+      </div>
+    </main>
+  );
+}

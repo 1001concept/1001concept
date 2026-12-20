@@ -3,7 +3,7 @@ import { createReadStream } from 'node:fs';
 import { Readable } from 'node:stream';
 import { downloadReady, newest } from '@/lib/key-download';
 import { notify } from '@/lib/key-notify';
-import { allow, change, cleanEmail, cleanName, cleanPhone, ipOf, json } from '@/lib/key-server';
+import { PLUGINS, allow, change, cleanEmail, cleanName, cleanPhone, ipOf, json } from '@/lib/key-server';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -30,8 +30,16 @@ export async function POST(req) {
   if (!allow(`tai|${ipOf(req)}`, 150, 36e5)) return json(429, { error: 'limit' });
   const at = new Date().toISOString();
   const saved = await change((all) => {
-    const before = all[phone]?.version;
     if (!all[phone] && Object.keys(all).length >= 3000) return false;
+    const own = String(form.get('kind'));
+    if (Object.hasOwn(PLUGINS, own)) {
+      // mỗi plugin riêng ghi riêng, không đè lên dòng của 1001 AI Render
+      const before = all[phone]?.[own]?.version;
+      const d = all[phone]?.[own];
+      all[phone] = { ...all[phone], name, email, first: all[phone]?.first || at, last: at, [own]: { first: d?.first || at, last: at, times: (d?.times || 0) + 1, version: f.version } };
+      return before === f.version ? 'again' : 'new';
+    }
+    const before = all[phone]?.version;
     all[phone] = { ...all[phone], name, email, first: all[phone]?.first || at, last: at, times: (all[phone]?.times || 0) + 1, version: f.version };
     return before === f.version ? 'again' : 'new'; // tải lại cùng bản thì không báo nữa
   }, 'nguoi');

@@ -2,7 +2,7 @@
 // Nằm trong String.raw nên không được dùng dấu nháy ngược hay dấu $ liền ngoặc nhọn ở trong.
 export const JS = String.raw`
 const $=s=>document.querySelector(s);
-let data=[],people=[],tab='wait',multi=false,picked=new Set(),last='',timer,msgTimer;
+let data=[],people=[],plug='air',tab='wait',multi=false,picked=new Set(),last='',timer,msgTimer;
 // ── Chữ của app, hai ngôn ngữ. Thêm chữ mới: thêm vào cả vi và en. ──
 const L={
 vi:{terms:['3 ngày','7 ngày','30 ngày','90 ngày','6 tháng','1 năm','Không hạn'],do:{wait:'Duyệt',ok:'Gia hạn',off:'Cấp lại'},
@@ -129,21 +129,60 @@ async function load(quiet){
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('#app').hidden)load(true)});
 
+// Mỗi plugin một mục riêng: máy xin key Door có mã bắt đầu bằng 'door:', người tải Door có mục 'door'
+const PLUGS=[['air','1001 AI Render'],['door','1001 Door'],['moulding','1001 Moulding']];
+const kindOf=m=>m.machine.includes(':')?m.machine.split(':')[0]:'air';
+const mach=p=>data.filter(m=>kindOf(m)===(p||plug));
+const folks=p=>(p||plug)==='air'?people.filter(x=>x.version):people.filter(x=>x[p||plug]).map(x=>({...x,...x[p||plug]}));
+function plugBar(){
+  let b=$('#plugs');
+  if(!b){
+    b=el('div',null,'plugs');b.id='plugs';b.setAttribute('role','tablist');
+    $('.find').before(b);
+    b.onclick=e=>{const x=e.target.closest('button');if(x&&x.dataset.p&&x.dataset.p!==plug){plug=x.dataset.p;multi=false;picked.clear();$('#q').value='';say('');try{localStorage.setItem('plug1001',plug)}catch{};draw();scrollTo(0,0)}};
+    const w=(()=>{try{return localStorage.getItem('plug1001')}catch{}})();if(PLUGS.some(x=>x[0]===w))plug=w;
+  }
+  const waitN=id=>mach(id).filter(m=>group(m)==='wait').length;
+  if(PLUGS.length>3){ // nhiều plugin: một nút chọn, bấm mở bảng danh sách có tìm kiếm
+    const cur=PLUGS.find(x=>x[0]===plug),others=PLUGS.filter(x=>x[0]!==plug).reduce((t,x)=>t+waitN(x[0]),0);
+    const x=btn(null,'pick1',()=>plugList());x.setAttribute('aria-haspopup','dialog');
+    x.append(el('span',cur[1]),icon('go'));if(others)x.append(el('i',others>99?'99+':String(others)));
+    b.className='plugs one';b.replaceChildren(x);return;
+  }
+  b.className='plugs';
+  b.replaceChildren(...PLUGS.map(([id,name])=>{
+    const n=mach(id).filter(m=>group(m)==='wait').length,x=btn(null,null);x.dataset.p=id;x.setAttribute('role','tab');x.setAttribute('aria-selected',id===plug);
+    x.append(el('span',name));if(n)x.append(el('i',n>99?'99+':String(n)));return x;
+  }));
+}
+function plugList(){
+  const q=el('input');q.type='search';q.placeholder='Tìm plugin';q.setAttribute('aria-label','Tìm plugin');q.className='plugq';
+  const ul=el('ul',null,'plist');
+  const fill=()=>{
+    const t=plain(q.value.trim());
+    ul.replaceChildren(...PLUGS.map(([id,name])=>({id,name,n:mach(id).filter(m=>group(m)==='wait').length}))
+      .filter(x=>!t||plain(x.name).includes(t)).sort((a,b)=>b.n-a.n||a.name.localeCompare(b.name,'vi'))
+      .map(x=>{const li=el('li'),b=btn(null,'who',()=>{plug=x.id;multi=false;picked.clear();$('#q').value='';say('');try{localStorage.setItem('plug1001',plug)}catch{};sheet.close();draw();scrollTo(0,0)});
+        b.setAttribute('aria-pressed',x.id===plug);b.append(el('span',x.name));if(x.n)b.append(el('i',String(x.n)));li.append(b);return li}));
+  };
+  q.oninput=fill;fill();open('Chọn plugin',q,ul);
+}
 function shown(){
   const q=plain($('#q').value.trim()),digits=q.replace(/\s/g,'');
   const hit=(x,id)=>!q||plain(x.name+' '+id+' '+(x.email||'')).includes(q)||(x.phone||'').includes(digits);
-  if(tab==='dl')return people.filter(p=>hit(p,'')).sort((a,b)=>b.last.localeCompare(a.last));
+  if(tab==='dl')return folks().filter(p=>hit(p,'')).sort((a,b)=>b.last.localeCompare(a.last));
   const order={wait:(a,b)=>(a.asked||'').localeCompare(b.asked||''),ok:(a,b)=>(a.until||'9').localeCompare(b.until||'9')||a.name.localeCompare(b.name,'vi'),off:(a,b)=>(b.stopped||b.until||'').localeCompare(a.stopped||a.until||'')};
-  return data.filter(m=>group(m)===tab&&hit(m,m.machine)).sort(order[tab]);
+  return mach().filter(m=>group(m)===tab&&hit(m,m.machine)).sort(order[tab]);
 }
-const twins=m=>data.filter(o=>o.machine!==m.machine&&group(o)!=='off'&&plain(o.name)===plain(m.name));
+const twins=m=>mach().filter(o=>o.machine!==m.machine&&group(o)!=='off'&&plain(o.name)===plain(m.name));
 const state=m=>T.state[group(m)];
 
 function draw(){
-  const n={wait:0,ok:0,off:0,dl:people.length};data.forEach(m=>n[group(m)]++);
+  plugBar();
+  const n={wait:0,ok:0,off:0,dl:folks().length};mach().forEach(m=>n[group(m)]++);
   for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-selected',b.dataset.t===tab);
   $('#badge').textContent=n.wait>99?'99+':n.wait;$('#badge').hidden=!n.wait;
-  const low=data.filter(m=>group(m)==='ok'&&soon(m)).length;
+  const low=mach().filter(m=>group(m)==='ok'&&soon(m)).length;
   $('#title').textContent=T.title[tab](n[tab]);
   $('#sub').textContent=T.sub[tab](n[tab],low);
   const rows=shown();
@@ -162,7 +201,7 @@ function draw(){
 function row(m){
   const li=el('li'),b=btn(null,'who'),t=el('span');t.append(el('b',m.name));
   if(tab==='dl'){
-    const mine=data.filter(x=>x.phone===m.phone);
+    const mine=mach().filter(x=>x.phone===m.phone);
     t.append(el('small',tel(m.phone)),el('small',mine.length?mine.length>1?T.machinesAsked(mine.length):T.machineState(state(mine[0])):T.noKeyYet));
     b.append(t,el('em',when(m.last).split(' ').slice(-2).join(' ')),icon('go'));b.onclick=()=>person(m);li.append(b);return li;
   }
@@ -247,7 +286,7 @@ function rename(m){
   open(T.rename,el('p',T.machineCode(m.machine),'meta'),f);i.focus();i.select();
 }
 function person(p){
-  const mine=data.filter(m=>m.phone===p.phone),acts=el('div',null,'acts');
+  const mine=mach().filter(m=>m.phone===p.phone),acts=el('div',null,'acts');
   acts.append(danger(T.forget,T.sureForget,async b=>{
     b.disabled=true;
     try{people=(await api({action:'forget',phone:p.phone})).people;sheet.close();say(T.forgot(p.name));draw()}catch(e){b.disabled=false;fail(e)}

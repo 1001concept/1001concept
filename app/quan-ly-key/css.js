@@ -83,6 +83,17 @@ ul{list-style:none;padding:0}
 #none button{margin-top:20px}
 
 /* thanh dưới */
+#plugs{max-width:560px;margin:14px auto 0;padding:0 16px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#plugs button{min-height:44px;border-radius:12px;border:1px solid var(--edge);background:var(--card);color:var(--mute);font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 10px}
+#plugs button[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+#plugs i{font:600 12px/19px BeVN,sans-serif;min-width:19px;height:19px;border-radius:10px;background:var(--brass);color:#fff;padding:0 5px;text-align:center}
+#plugs.one{grid-template-columns:1fr}
+.pick1{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--edge);background:var(--ink);color:#fff;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 14px}
+.pick1 i,.plist i{font:600 12px/19px BeVN,sans-serif;min-width:19px;height:19px;border-radius:10px;background:var(--brass);color:#fff;padding:0 5px;text-align:center}
+.plugq{width:100%;min-height:44px;border:1px solid var(--edge);border-radius:12px;padding:0 12px;margin:0 0 10px;background:var(--card)}
+.plist{list-style:none;margin:0;padding:0;max-height:55vh;overflow:auto}
+.plist button{width:100%;min-height:48px;display:flex;justify-content:space-between;align-items:center;padding:0 6px;border-bottom:1px solid var(--line)}
+.plist button[aria-pressed=true]{font-weight:700}
 nav,#bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:2}
 nav>div{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
 nav button{min-height:66px;display:grid;justify-items:center;align-content:center;gap:4px;font-size:13px;color:var(--mute);border-radius:0;padding:0}

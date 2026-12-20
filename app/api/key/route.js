@@ -1,5 +1,5 @@
 // Plugin gọi vào đây: "xin" gửi yêu cầu, "hoi" lấy trạng thái và key mới.
-import { allow, askFor, change, cleanMachine, cleanName, cleanPhone, expired, ipOf, json, leaseKey, readAll, ready } from '@/lib/key-server';
+import { PLUGINS, allow, askFor, change, cleanMachine, cleanName, cleanPhone, expired, ipOf, json, leaseKey, readAll, ready } from '@/lib/key-server';
 
 import { notify } from '@/lib/key-notify';
 
@@ -15,7 +15,8 @@ export async function POST(req) {
   } catch {
     body = null;
   }
-  const machine = cleanMachine(body?.machine);
+  const plain = cleanMachine(body?.machine);
+  const machine = plain && !plain.includes(':') && Object.hasOwn(PLUGINS, String(body?.plugin)) ? `${body.plugin}:${plain}` : plain;
   if (!machine || !['ask', 'check'].includes(body.action)) return json(400, { error: 'bad_request' });
 
   const ip = ipOf(req);
@@ -28,7 +29,7 @@ export async function POST(req) {
     if (!allow(`ask|${ip}`, 150, 36e5)) return json(429, { error: 'limit' });
     m = await change((all) => askFor(all, machine, name, phone));
     if (!m) return json(429, { error: 'full' });
-    if (m.fresh) notify('ask', name);
+    if (m.fresh) notify(machine.includes(':') ? `ask-${machine.split(':')[0]}` : 'ask', name);
   } else {
     if (!allow(`check|${ip}`, 3000, 6e5)) return json(429, { error: 'limit' });
     m = (await readAll())[machine];
