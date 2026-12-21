@@ -93,7 +93,7 @@ export function Tool({ lang }) {
       </div>
       <div className={s.screen}>
         {VIEWS.map((file, i) => (
-          <img key={file} src={`${IMG}${file}.webp`} alt={i === v ? t.shot(t.views[i][0]) : ''} width="1920" height="1200" loading="lazy" data-on={i === v} />
+          <img key={file} src={`${IMG}${file}${lang === 'en' ? '-en' : ''}.webp`} alt={i === v ? t.shot(t.views[i][0]) : ''} width="1920" height="1200" loading="lazy" data-on={i === v} />
         ))}
       </div>
       <dl className={s.more}>

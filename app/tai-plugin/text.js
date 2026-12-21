@@ -223,7 +223,7 @@ export const TEXT = {
       h2: 'Inside the tool',
       views: [
         ['Render', 'Pick a scene, ratio, style and lighting, then press one button. Add up to three reference images for mood and materials.'],
-        ['Edit', 'Adjust brightness, contrast and colour temperature for the whole image or one material at a time. Hold a button to compare with the original.'],
+        ['Adjust', 'Change brightness, contrast and colour temperature for the whole image or one material at a time. Hold a button to compare with the original.'],
       ],
       shot: (n) => `Plugin window, ${n} tab`,
       more: [
