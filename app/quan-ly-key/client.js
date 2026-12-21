@@ -7,7 +7,7 @@ let data=[],people=[],plug='air',tab='wait',multi=false,picked=new Set(),last=''
 const L={
 vi:{terms:['3 ngày','7 ngày','30 ngày','90 ngày','6 tháng','1 năm','Không hạn'],do:{wait:'Duyệt',ok:'Gia hạn',off:'Cấp lại'},
  today:' hôm nay',onDay:' ngày ',noLimit:'Không hạn',daysLeft:n=>'Còn '+n+' ngày',endsToday:'Hết hôm nay',
- err:{password:'Mật khẩu không đúng.',limit:'Thử quá nhiều lần. Chờ 10 phút rồi thử lại.',login:'Phiên đã hết. Đăng nhập lại.'},
+ err:{password:'Mật khẩu không đúng.',limit:'Thử quá nhiều lần. Chờ 10 phút rồi thử lại.',login:'Phiên đã hết. Đăng nhập lại.',no_phone:'Số điện thoại chưa đúng.'},
  offline:'Không kết nối được. Kiểm tra mạng rồi thử lại.',server:'Máy chủ báo lỗi. Thử lại sau.',
  state:{wait:'đang chờ duyệt',ok:'đang dùng',off:'đã dừng'},
  title:{wait:n=>n?n+' máy đang chờ duyệt':'Không có ai đang chờ',ok:n=>n+' máy đang dùng',off:n=>n+' máy đã dừng',dl:n=>n+' người đã tải'},
@@ -29,6 +29,7 @@ vi:{terms:['3 ngày','7 ngày','30 ngày','90 ngày','6 tháng','1 năm','Không
  forget:'Xóa thông tin',sureForget:'Chắc chắn xóa',forgot:n=>'Đã xóa thông tin của '+n+'.',
  pLast:'Tải lần cuối',pVer:'Phiên bản',pTimes:'Số lần tải',pKey:'Key',pNoKey:'Chưa xin',
  manyMore:n=>' và '+n+' máy nữa',
+ addTitle:'Thêm máy thủ công',addNote:'Cho máy chưa gửi được yêu cầu lên website',addName:'Tên người dùng',addCode:'Mã máy (ABCDE-12345)',addPhone:'Số điện thoại (không bắt buộc)',addGo:'Thêm và cho dùng',addBad:'Mã máy chưa đúng, cần dạng ABCDE-12345.',addNoName:'Hãy nhập tên người dùng.',addDone:n=>'Đã thêm '+n+'. Key có hiệu lực khi máy đó nhận được.',
  hintIos:'Để nhận thông báo trên iPhone: bấm nút Chia sẻ của Safari, chọn Thêm vào MH chính, rồi mở app từ biểu tượng vừa tạo.',
  hintHttps:'Cài app và thông báo chỉ chạy khi trang dùng https, tức là sau khi đưa lên website.',
  hintNoPush:'Trình duyệt này không nhận được thông báo. Hãy dùng Chrome trên Android hoặc Safari trên iPhone.',
@@ -38,10 +39,10 @@ vi:{terms:['3 ngày','7 ngày','30 ngày','90 ngày','6 tháng','1 năm','Không
  html:{title:'Duyệt key',pass:'Mật khẩu quản lý',signin:'Đăng nhập',settings:'Cài đặt',tip:'Bật thông báo để biết ngay khi có người xin key.',tipgo:'Bật',
   q:'Tên, số điện thoại',qLabel:'Tìm theo tên, số điện thoại, mã máy',lists:'Danh sách',tabs:['Chờ duyệt','Đang dùng','Đã dừng','Đã tải'],
   bell:'Thông báo',install:'Cài app lên máy này',installNote:'Mở từ màn hình chính như app thường',link:'Chép link tải',linkNote:'Dán vào nhóm chat để họ tự tải và cài',
-  backup:'Tải bản sao lưu',backupNote:'Máy chủ tự sao lưu mỗi ngày, giữ 60 ngày',out:'Đăng xuất',lang:'Ngôn ngữ',langNote:'Tiếng Việt'}},
+  addm:'Thêm máy thủ công',addmNote:'Cho máy chưa xin key được qua website',backup:'Tải bản sao lưu',backupNote:'Máy chủ tự sao lưu mỗi ngày, giữ 60 ngày',out:'Đăng xuất',lang:'Ngôn ngữ',langNote:'Tiếng Việt'}},
 en:{terms:['3 days','7 days','30 days','90 days','6 months','1 year','No limit'],do:{wait:'Approve',ok:'Extend',off:'Reissue'},
  today:' today',onDay:' on ',noLimit:'No limit',daysLeft:n=>n+(n===1?' day left':' days left'),endsToday:'Ends today',
- err:{password:'Wrong password.',limit:'Too many tries. Wait 10 minutes and try again.',login:'Your session has ended. Sign in again.'},
+ err:{password:'Wrong password.',limit:'Too many tries. Wait 10 minutes and try again.',login:'Your session has ended. Sign in again.',no_phone:'The phone number is wrong.'},
  offline:'Cannot connect. Check the network and try again.',server:'The server reported an error. Try again later.',
  state:{wait:'waiting for approval',ok:'in use',off:'stopped'},
  title:{wait:n=>n?n+(n===1?' machine waiting':' machines waiting'):'No one is waiting',ok:n=>n+(n===1?' machine in use':' machines in use'),off:n=>n+(n===1?' machine stopped':' machines stopped'),dl:n=>n+(n===1?' person downloaded':' people downloaded')},
@@ -63,6 +64,7 @@ en:{terms:['3 days','7 days','30 days','90 days','6 months','1 year','No limit']
  forget:'Delete details',sureForget:'Confirm delete',forgot:n=>'Deleted the details of '+n+'.',
  pLast:'Last download',pVer:'Version',pTimes:'Downloads',pKey:'Key',pNoKey:'Not requested',
  manyMore:n=>' and '+n+' more',
+ addTitle:'Add a machine by hand',addNote:'For a machine that cannot reach the website',addName:'User name',addCode:'Machine code (ABCDE-12345)',addPhone:'Phone number (optional)',addGo:'Add and allow',addBad:'The machine code is wrong. It looks like ABCDE-12345.',addNoName:'Enter the user name.',addDone:n=>'Added '+n+'. The key works once that machine receives it.',
  hintIos:'To get notifications on iPhone: tap Share in Safari, choose Add to Home Screen, then open the app from the new icon.',
  hintHttps:'Installing the app and notifications only work over https, that is, once the page is on the website.',
  hintNoPush:'This browser cannot receive notifications. Use Chrome on Android or Safari on iPhone.',
@@ -72,7 +74,7 @@ en:{terms:['3 days','7 days','30 days','90 days','6 months','1 year','No limit']
  html:{title:'Key approval',pass:'Admin password',signin:'Sign in',settings:'Settings',tip:'Turn on notifications to know as soon as someone asks for a key.',tipgo:'Turn on',
   q:'Name, phone number',qLabel:'Search by name, phone number, machine code',lists:'Lists',tabs:['Waiting','In use','Stopped','Downloads'],
   bell:'Notifications',install:'Install the app on this device',installNote:'Open it from the home screen like any app',link:'Copy download link',linkNote:'Paste into a group chat so people can download and install',
-  backup:'Download a backup',backupNote:'The server backs up daily and keeps 60 days',out:'Sign out',lang:'Language',langNote:'English'}}};
+  addm:'Add a machine by hand',addmNote:'For a machine that cannot ask for a key online',backup:'Download a backup',backupNote:'The server backs up daily and keeps 60 days',out:'Sign out',lang:'Language',langNote:'English'}}};
 let lang=(()=>{try{return localStorage.getItem('lang1001')}catch{}})()||'vi';if(!L[lang])lang='vi';
 let T=L[lang];
 // chữ cố định trong khung trang: phần tử có data-i (chữ), data-ia (aria-label), data-ip (ô gợi ý)
@@ -366,6 +368,28 @@ function copyLink(){
   const ok=document.execCommand('copy');t.remove();say(ok?T.copied:T.copyFail,!ok);
 }
 $('#link').onclick=copyLink;
+function addMachine(){
+  $('#more').close();
+  const f=(ph,type)=>{const i=el('input');i.type=type||'text';i.placeholder=ph;i.setAttribute('aria-label',ph);i.autocomplete='off';return i};
+  const name=f(T.addName),code=f(T.addCode),phone=f(T.addPhone,'tel');code.maxLength=12;code.style.textTransform='uppercase';
+  let d=7;const grid=el('div',null,'terms'),note=el('p',null,'meta'),go=btn(T.addGo,'cta go');
+  const set=v=>{d=v;[...grid.children].forEach((b,i)=>b.setAttribute('aria-pressed',TERMS[i]===v));note.textContent=v?T.until(vn(day(Date.now()+v*864e5))):T.untilRevoke};
+  for(const v of TERMS)grid.append(btn(termName(v),'',()=>set(v)));
+  go.onclick=async()=>{
+    const c=code.value.toUpperCase().replace(/[^0-9A-F]/g,'');
+    if(!name.value.trim())return fail(Error(T.addNoName));
+    if(c.length!==10)return fail(Error(T.addBad));
+    go.disabled=true;
+    try{
+      data=(await api({action:'add',name:name.value,machine:c.slice(0,5)+'-'+c.slice(5),phone:phone.value,plugin:plug==='air'?'':plug,days:d})).list;
+      sheet.close();tab='ok';say(T.addDone(name.value.trim()));draw();
+    }catch(e){go.disabled=false;fail(e)}
+  };
+  set(7);
+  open(T.addTitle,el('p',T.addNote,'meta'),name,code,phone,el('p',T.useFor,'ask'),grid,note,go);
+}
+$('#addm').onclick=addMachine;
+
 // tải về máy một file chứa toàn bộ danh sách, để cất riêng phòng máy chủ hỏng
 $('#backup').onclick=async()=>{
   try{

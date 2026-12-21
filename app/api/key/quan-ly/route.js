@@ -1,5 +1,5 @@
 // Trang quản lý gọi vào đây. Mọi việc trừ đăng nhập đều cần phiên đã đăng nhập.
-import { TERMS, allow, change, cleanMachine, cleanName, cleanPhone, expired, ipOf, json, passwordOk, plusDays, readAll, ready, sessionCookie, signedIn, today } from '@/lib/key-server';
+import { PLUGINS, TERMS, allow, change, cleanMachine, cleanName, cleanPhone, expired, ipOf, json, passwordOk, plusDays, readAll, ready, sessionCookie, signedIn, today } from '@/lib/key-server';
 
 import { cleanSub, publicKey, push, subscribe, unsubscribe } from '@/lib/key-push';
 
@@ -60,6 +60,24 @@ export async function POST(req) {
     const phone = cleanPhone(b.phone);
     if (!phone) return json(400, { error: 'bad_request' });
     return json(200, { people: people(await change((all) => { delete all[phone]; return all; }, 'nguoi')) });
+  }
+
+  // Thêm máy bằng tay: dành cho máy chưa gửi được yêu cầu (mạng chặn). Ghi như máy đã được duyệt.
+  if (b.action === 'add') {
+    const plain = cleanMachine(b.machine);
+    const kind = b.plugin && Object.hasOwn(PLUGINS, String(b.plugin)) ? `${b.plugin}:` : '';
+    const name = cleanName(b.name);
+    const phone = b.phone ? cleanPhone(b.phone) : '';
+    if (!plain || plain.includes(':') || !name || !TERMS.includes(b.days)) return json(400, { error: 'bad_request' });
+    if (phone === null) return json(400, { error: 'no_phone' });
+    const key = kind + plain;
+    return json(200, {
+      list: list(await change((all) => {
+        const now = new Date().toISOString();
+        all[key] = { ...all[key], name, phone, status: 'ok', until: b.days ? plusDays(today(), b.days) : '', approved: now, asked: all[key]?.asked ?? now, manual: true };
+        return all;
+      })),
+    });
   }
 
   const act = Object.hasOwn(ACTIONS, b.action) ? ACTIONS[b.action] : null;

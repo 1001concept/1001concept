@@ -54,6 +54,7 @@ const page = (nonce) => `<!DOCTYPE html>
 <button id="bell" type="button" class="opt" role="switch" hidden>${svg(ICON.bell)}<span><b data-i="bell">Thông báo</b><small id="bellnote"></small></span><i class="sw"></i></button><p id="hint" role="status" hidden></p>
 <button id="install" type="button" class="opt" hidden>${svg(ICON.install)}<span><b data-i="install">Cài app lên máy này</b><small data-i="installNote">Mở từ màn hình chính như app thường</small></span></button>
 <button id="link" type="button" class="opt">${svg(ICON.link)}<span><b data-i="link">Chép link tải</b><small data-i="linkNote">Dán vào nhóm chat để họ tự tải và cài</small></span></button>
+<button id="addm" type="button" class="opt">${svg(ICON.link)}<span><b data-i="addm">Thêm máy thủ công</b><small data-i="addmNote">Cho máy chưa xin key được qua website</small></span></button>
 <button id="backup" type="button" class="opt">${svg(ICON.save)}<span><b data-i="backup">Tải bản sao lưu</b><small id="backupnote" data-i="backupNote">Máy chủ tự sao lưu mỗi ngày, giữ 60 ngày</small></span></button>
 <div class="opt langrow">${svg(ICON.globe)}<span><b data-i="lang">Ngôn ngữ</b><small data-i="langNote">Tiếng Việt</small></span>${LANGS}</div>
 <button id="out" type="button" class="opt">${svg(ICON.out)}<span><b data-i="out">Đăng xuất</b></span></button></div></dialog>

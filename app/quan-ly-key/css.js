@@ -136,6 +136,7 @@ dialog::backdrop{background:#1a1816a6;animation:fade .2s}
 .acts button{flex:1}
 .acts .sure{background:var(--bad);color:#fff}
 .edit{display:grid;gap:10px;margin-top:18px}
+.sheet>input{width:100%;min-height:52px;border:1px solid var(--edge);background:#fff;padding:0 14px;margin-top:10px}
 .edit input{width:100%;min-height:52px;border:1px solid var(--edge);background:#fff;padding:0 14px}
 .opt{width:100%;display:flex;align-items:center;gap:14px;text-align:left;min-height:64px;padding:10px 0;border-bottom:1px solid var(--line);border-radius:0;font-weight:400}
 .opt:last-child{border:0}
