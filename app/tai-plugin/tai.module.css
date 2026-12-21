@@ -67,7 +67,7 @@
 .screen { position: relative; aspect-ratio: 16 / 10; border-radius: 8px; overflow: hidden; background: #131210; box-shadow: 0 30px 70px -30px rgba(60, 42, 22, 0.55); }
 .screen img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.35s; }
 .screen img[data-on='true'] { opacity: 1; }
-.more { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px clamp(24px, 3vw, 48px); margin: 32px 0 0; }
+.more { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px clamp(24px, 3vw, 48px); margin: 32px 0 0; }
 .more dt { font-weight: 500; }
 .more dd { margin: 6px 0 0; color: var(--ink-muted); font-size: 0.9375rem; line-height: 1.6; }
 

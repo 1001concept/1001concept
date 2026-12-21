@@ -73,7 +73,7 @@ export function Compare({ lang }) {
   );
 }
 
-const VIEWS = ['cua-so-render', 'cua-so-chinh']; // ảnh cửa sổ plugin, chữ trong text.js
+const VIEWS = ['cua-so-render-143', 'cua-so-chinh-143']; // ảnh cửa sổ plugin, chữ trong text.js. Đổi ảnh thì đổi cả tên file: máy khách giữ ảnh cũ 7 ngày
 
 export function Tool({ lang }) {
   const t = TEXT[lang].tool;

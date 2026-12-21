@@ -80,6 +80,8 @@ export const TEXT = {
       ],
       shot: (n) => `Cửa sổ plugin, thẻ ${n}`,
       more: [
+        ['Đồng bộ góc', 'Chọn một ảnh ưng ý làm góc chính, các góc sau bám theo vật liệu, đồ đạc và ánh sáng của ảnh đó.'],
+        ['Dải Scene', 'Khung đã chụp được lưu lại kèm tên scene, bấm là mở lại để render.'],
         ['Nhiều scene một lượt', 'Chọn các scene, plugin render lần lượt trong lúc bạn làm việc khác.'],
         ['Phóng to x4, x6', 'Ảnh đủ nét để in khổ lớn hoặc cắt chi tiết.'],
         ['Nhập ảnh có sẵn', 'Đưa một ảnh bên ngoài vào khung rồi render tiếp từ đó.'],
@@ -225,6 +227,8 @@ export const TEXT = {
       ],
       shot: (n) => `Plugin window, ${n} tab`,
       more: [
+        ['View matching', 'Set one image you like as the main view. Later views follow its materials, furniture and lighting.'],
+        ['Scene strip', 'Captured views are saved with their scene names. Click one to open it again and render.'],
         ['Several scenes in one go', 'Pick the scenes and the plugin renders them one by one while you keep working.'],
         ['Upscale x4, x6', 'Sharp enough for large prints or close-up crops.'],
         ['Import an image', 'Bring an outside image into the frame and keep rendering from it.'],
