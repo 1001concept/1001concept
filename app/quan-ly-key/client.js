@@ -133,9 +133,9 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('#app'
 
 // Mỗi plugin một mục riêng: máy xin key Door có mã bắt đầu bằng 'door:', người tải Door có mục 'door'
 const PLUGS=[['air','1001 AI Render'],['door','1001 Door'],['moulding','1001 Moulding'],['led','1001SMARTLED']];
-const FREE=['led']; // miễn phí: chỉ có danh sách người tải, không có key
+const FREE=['door','moulding','led']; // miễn phí: chỉ có danh sách người tải, không có key
 const kindOf=m=>m.machine.includes(':')?m.machine.split(':')[0]:'air';
-const mach=p=>data.filter(m=>kindOf(m)===(p||plug));
+const mach=p=>FREE.includes(p||plug)?[]:data.filter(m=>kindOf(m)===(p||plug));
 const folks=p=>(p||plug)==='air'?people.filter(x=>x.version):people.filter(x=>x[p||plug]).map(x=>({...x,...x[p||plug]}));
 function plugBar(){
   let b=$('#plugs');

@@ -1,5 +1,5 @@
 // Plugin gọi vào đây: "xin" gửi yêu cầu, "hoi" lấy trạng thái và key mới.
-import { PLUGINS, allow, askFor, change, cleanMachine, cleanName, cleanPhone, expired, ipOf, json, leaseKey, readAll, ready } from '@/lib/key-server';
+import { PLUGINS, allow, askFor, change, cleanMachine, cleanName, cleanPhone, expired, ipOf, isFree, json, leaseKey, letIn, needsLetIn, readAll, ready } from '@/lib/key-server';
 
 import { notify } from '@/lib/key-notify';
 
@@ -27,13 +27,17 @@ export async function POST(req) {
     const phone = cleanPhone(body.phone);
     if (!phone) return json(400, { error: 'no_phone' });
     if (!allow(`ask|${ip}`, 150, 36e5)) return json(429, { error: 'limit' });
-    m = await change((all) => askFor(all, machine, name, phone));
+    m = await change((all) => {
+      const asked = askFor(all, machine, name, phone);
+      return asked && isFree(machine) ? letIn(all, machine) : asked;
+    });
     if (!m) return json(429, { error: 'full' });
     if (m.fresh) notify(machine.includes(':') ? `ask-${machine.split(':')[0]}` : 'ask', name);
   } else {
     if (!allow(`check|${ip}`, 3000, 6e5)) return json(429, { error: 'limit' });
     m = (await readAll())[machine];
     if (!m) return json(200, { status: 'none' });
+    if (isFree(machine) && needsLetIn(m)) m = (await change((all) => letIn(all, machine))) ?? m;
   }
 
   if (m.status !== 'ok') return json(200, { status: m.status });

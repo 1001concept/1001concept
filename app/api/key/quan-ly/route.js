@@ -1,5 +1,5 @@
 // Trang quản lý gọi vào đây. Mọi việc trừ đăng nhập đều cần phiên đã đăng nhập.
-import { PLUGINS, TERMS, allow, change, cleanMachine, cleanName, cleanPhone, expired, ipOf, json, passwordOk, plusDays, readAll, ready, sessionCookie, signedIn, today } from '@/lib/key-server';
+import { FREE, PLUGINS, TERMS, allow, change, cleanMachine, cleanName, cleanPhone, expired, ipOf, json, passwordOk, plusDays, readAll, ready, sessionCookie, signedIn, today } from '@/lib/key-server';
 
 import { cleanSub, publicKey, push, subscribe, unsubscribe } from '@/lib/key-push';
 
@@ -65,7 +65,7 @@ export async function POST(req) {
   // Thêm máy bằng tay: dành cho máy chưa gửi được yêu cầu (mạng chặn). Ghi như máy đã được duyệt.
   if (b.action === 'add') {
     const plain = cleanMachine(b.machine);
-    if (b.plugin && !Object.hasOwn(PLUGINS, String(b.plugin))) return json(400, { error: 'bad_request' }); // plugin miễn phí không cấp key
+    if (b.plugin && (Object.hasOwn(FREE, String(b.plugin)) || !Object.hasOwn(PLUGINS, String(b.plugin)))) return json(400, { error: 'bad_request' }); // plugin miễn phí không cấp key
     const kind = b.plugin && Object.hasOwn(PLUGINS, String(b.plugin)) ? `${b.plugin}:` : '';
     const name = cleanName(b.name);
     const phone = b.phone ? cleanPhone(b.phone) : '';
