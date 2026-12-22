@@ -1,6 +1,7 @@
 // Trang quản lý gọi vào đây. Mọi việc trừ đăng nhập đều cần phiên đã đăng nhập.
 import { FREE, PLUGINS, TERMS, allow, change, cleanMachine, cleanName, cleanPhone, expired, ipOf, json, passwordOk, plusDays, readAll, ready, sessionCookie, signedIn, today } from '@/lib/key-server';
 
+import { BANKS, cleanBank } from '@/lib/don-hang';
 import { cleanSub, publicKey, push, subscribe, unsubscribe } from '@/lib/key-push';
 
 export const runtime = 'nodejs';
@@ -10,6 +11,9 @@ const list = (all) =>
   Object.entries(all).map(([machine, m]) => ({ machine, ...m, expired: m.status === 'ok' && expired(m) }));
 
 const people = (all) => Object.entries(all).map(([phone, p]) => ({ phone, ...p }));
+
+// không gửi mã băm của mã riêng ra ngoài
+const orders = (all) => Object.entries(all).map(([code, { hash, ...o }]) => ({ code, ...o }));
 
 const ACTIONS = {
   approve(m, { days }) {
@@ -40,8 +44,29 @@ export async function POST(req) {
   }
   if (!signedIn(req)) return json(401, { error: 'login' });
   if (b.action === 'logout') return json(200, { ok: true }, { 'Set-Cookie': sessionCookie(req, true) });
-  if (b.action === 'backup') return json(200, { at: new Date().toISOString(), may: await readAll(), nguoi: await readAll('nguoi') });
-  if (b.action === 'list') return json(200, { list: list(await readAll()), people: people(await readAll('nguoi')) });
+  if (b.action === 'backup') return json(200, { at: new Date().toISOString(), may: await readAll(), nguoi: await readAll('nguoi'), don: await readAll('don'), nganHang: await readAll('ngan-hang') });
+  if (b.action === 'list') return json(200, { list: list(await readAll()), people: people(await readAll('nguoi')), orders: orders(await readAll('don')), bank: await readAll('ngan-hang'), banks: BANKS });
+
+  // Đơn mua: xác nhận đã nhận tiền, bỏ xác nhận, xóa đơn chưa trả, cho tải lại, cho đổi máy
+  if (['paid', 'unpaid', 'drop', 'again', 'move'].includes(b.action)) {
+    const code = String(b.code ?? '');
+    const all = await change((x) => {
+      const o = Object.hasOwn(x, code) ? x[code] : null;
+      if (o && b.action === 'paid') o.paid ??= new Date().toISOString();
+      if (o && b.action === 'unpaid') delete o.paid;
+      if (o && b.action === 'again') delete o.down;
+      if (o && b.action === 'move') { delete o.machine; delete o.active; delete o.down; }
+      if (o && b.action === 'drop' && !o.paid) delete x[code];
+      return x;
+    }, 'don');
+    return json(200, { orders: orders(all) });
+  }
+  if (b.action === 'bank') {
+    const bank = cleanBank(b);
+    if (!bank) return json(400, { error: 'bank' });
+    await change((x) => { Object.assign(x, bank); }, 'ngan-hang');
+    return json(200, { bank });
+  }
 
   if (b.action === 'push-key') return json(200, { key: await publicKey() });
   if (b.action === 'push-on') {

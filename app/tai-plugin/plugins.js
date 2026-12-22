@@ -2,7 +2,8 @@
 // - code: chữ viết tắt ở góc ảnh; img: ảnh 16:10 trong /public; plan: dòng gói và giá.
 // - buy: nút chính (để trống thì dùng Zalo), group: nút nhóm Zalo, trial: nút dùng thử.
 // - Chữ hiển thị có hai bản: vi và en.
-// - free: plugin miễn phí, không cần key nhưng phải điền thông tin mới tải được. File nằm trong bo-cai-mien-phi/, ra bản mới thì thay file.
+// - free: plugin miễn phí, không cần key nhưng phải điền thông tin mới tải được. File nằm trong bo-cai-mien-phi/, ra bản mới thì thay file. was: giá gốc gạch ngang, giá hiện tại là 0đ.
+// - sale: plugin bán trả một lần, không cần key; giá lấy từ PAID trong lib/don-hang.js, nút chính mở trang mua.
 // - detail: link xem chi tiết; download: link tải ('#tai-bo-cai' mở hộp tải của 1001 AI Render).
 export const PLUGINS = [
   {
@@ -32,16 +33,17 @@ export const PLUGINS = [
     name: '1001 Door',
     img: '/images/plugin/door-the.webp',
     free: true,
+    was: 79000,
     vi: {
       text: 'Chọn kiểu cửa, bấm vào tường là cửa tự khoét lỗ, dựng khung, cánh và tay nắm.',
       alt: 'Các mẫu cửa hiện đại và cổ điển tạo bằng 1001 Door',
-      plan: ['Không cần key', 'Miễn phí'],
+      plan: ['Giảm 100%', ''],
       buy: 'Tải miễn phí',
     },
     en: {
       text: 'Pick a door style, click the wall, and it cuts the opening and builds frame, leaf and handle.',
       alt: 'Modern and classic doors made with 1001 Door',
-      plan: ['No key needed', 'Free'],
+      plan: ['100% off', ''],
       buy: 'Free download',
     },
     id: 'door',
@@ -53,16 +55,17 @@ export const PLUGINS = [
     name: '1001 Moulding',
     img: '/images/plugin/moulding-the.webp',
     free: true,
+    was: 79000,
     vi: {
       text: 'Thư viện 38 mẫu phào chỉ. Bấm vào cạnh là phào chạy dọc, tự cắt góc; hoặc vẽ thủ công theo đường bất kỳ.',
       alt: 'Cửa sổ 1001 Moulding và phào chân tường, phào trần dựng trong SketchUp',
-      plan: ['Không cần key', 'Miễn phí'],
+      plan: ['Giảm 100%', ''],
       buy: 'Tải miễn phí',
     },
     en: {
       text: 'A library of 38 moulding profiles. Click an edge and it runs along it with mitred corners, or draw it by hand along any path.',
       alt: '1001 Moulding window with skirting and cornice built in SketchUp',
-      plan: ['No key needed', 'Free'],
+      plan: ['100% off', ''],
       buy: 'Free download',
     },
     id: 'moulding',
@@ -73,18 +76,18 @@ export const PLUGINS = [
     code: 'LED',
     name: '1001SMARTLED',
     img: '/images/plugin/smartled-the-2.webp',
-    free: true,
+    sale: true,
     vi: {
       text: 'Bấm vào trần là có đèn, tự khoét lỗ. Đèn LED hắt trần, hắt vách chạy hết cạnh chỉ với một lần bấm.',
       alt: 'Trần giật cấp có LED hắt và ba đèn âm trần đặt bằng 1001SMARTLED',
-      plan: ['Không cần key', 'Miễn phí'],
-      buy: 'Tải miễn phí',
+      plan: ['Cho 1 máy', ''],
+      buy: 'Mua và tải',
     },
     en: {
       text: 'Click the ceiling and the light is in, hole cut. Cove and wall-wash LED runs a whole edge in one click.',
       alt: 'Dropped ceiling with cove light and three downlights placed with 1001SMARTLED',
-      plan: ['No key needed', 'Free'],
-      buy: 'Free download',
+      plan: ['1 computer', ''],
+      buy: 'Buy and download',
     },
     id: 'led',
     detail: '/tai-plugin/led',

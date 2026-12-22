@@ -172,3 +172,6 @@
 @keyframes glow { 0% { transform: scale(1); opacity: 0.75; } 100% { transform: scale(1.35, 1.12); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .dock a, .tip { transition: none; } .dock::before, .dock::after { animation: none; opacity: 0; } }
 @media (max-width: 640px) { .dock { right: 10px; bottom: 16px; padding: 5px; } .dock a { width: 42px; height: 42px; } }
+
+.plan > * { white-space: nowrap; }
+.plan s { margin-right: 4px; color: rgba(239, 233, 223, 0.6); font-size: 0.8125rem; font-weight: 400; }

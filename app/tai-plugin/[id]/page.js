@@ -2,6 +2,9 @@ import { notFound } from 'next/navigation';
 import { downloadReady, newest } from '@/lib/key-download';
 import Logo from '@/components/Logo';
 import { site } from '@/content/site';
+import { PAID, money } from '@/lib/don-hang';
+import { readAll } from '@/lib/key-server';
+import { Buy } from '../Mua';
 import { Download } from '../TaiPlugin';
 import { PLUGINS } from '../plugins';
 import { TEXT, pickLang } from '../text';
@@ -32,7 +35,10 @@ export default async function Page({ params, searchParams }) {
   const f = (await newest())[id];
   const zalo = `https://zalo.me/${site.zalo}`;
   const out = { target: '_blank', rel: 'noopener noreferrer' };
-  const main = free ? { href: `#tai-${o.anchor}` } : { href: zalo, ...out };
+  const sale = plugin.sale && PAID[id];
+  const canPay = sale && Boolean((await readAll('ngan-hang')).account); // chưa nhập tài khoản nhận tiền thì mời nhắn Zalo
+  const cost = sale ? <><s>{money(sale.was)}</s> {money(sale.price)}</> : plugin.was ? <><s>{money(plugin.was)}</s> {money(0)}</> : card.plan[1];
+  const main = free || canPay ? { href: `#tai-${o.anchor}` } : { href: zalo, ...out };
 
   return (
     <main className={`${s.page} ${d.page}`} id={o.anchor}>
@@ -61,7 +67,7 @@ export default async function Page({ params, searchParams }) {
               <h1>{OWN[id]}</h1>
               <p className={d.sub}>{o.tag}</p>
               <p className={d.desc}>{o.lead}</p>
-              <div className={d.plan}><span>{card.plan[0]}</span><b>{card.plan[1]}</b></div>
+              <div className={d.plan}><span>{card.plan[0]}</span><b>{cost}</b></div>
               <a className={d.buy} {...main}>{card.buy}</a>
               {card.trial && <a className={d.trial} href={zalo} {...out}>{card.trial}</a>}
             </div>
@@ -94,9 +100,9 @@ export default async function Page({ params, searchParams }) {
           </section>
 
           <div className={d.dlbar} id={`tai-${o.anchor}`}>
-            <p><b>{free ? u.free : u.pre}</b> – {free ? u.freeNote : u.preNote}</p>
+            <p><b>{sale ? u.sale : free ? u.free : u.pre}</b> – {sale ? u.saleNote : free ? u.freeNote : u.preNote}</p>
             <div className={d.dl}>
-              <Download own={f ? { version: f.version, mb: Math.max(0.1, f.size / 1048576) } : null} lang={lang} mode={id} name={OWN[id]} anchor={o.anchor} free={free} />
+              {sale ? <Buy id={id} name={OWN[id]} anchor={o.anchor} lang={lang} open={canPay} price={money(sale.price)} zalo={zalo} version={f?.version} /> : <Download own={f ? { version: f.version, mb: Math.max(0.1, f.size / 1048576) } : null} lang={lang} mode={id} name={OWN[id]} anchor={o.anchor} free={free} />}
             </div>
           </div>
         </div>
@@ -104,7 +110,7 @@ export default async function Page({ params, searchParams }) {
 
       <div className={d.sticky}>
         <div>
-          <p><b>{OWN[id]}</b>{card.plan[0]} · {card.plan[1]}</p>
+          <p><b>{OWN[id]}</b>{cost}</p>
           <a className={d.buy} {...main}>{card.buy}</a>
         </div>
       </div>

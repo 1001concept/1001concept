@@ -2,12 +2,12 @@
 // Nằm trong String.raw nên không được dùng dấu nháy ngược hay dấu $ liền ngoặc nhọn ở trong.
 export const JS = String.raw`
 const $=s=>document.querySelector(s);
-let data=[],people=[],plug='air',tab='wait',multi=false,picked=new Set(),last='',timer,msgTimer;
+let data=[],people=[],orders=[],bank={},banks={},plug='air',tab='wait',multi=false,picked=new Set(),last='',timer,msgTimer;
 // ── Chữ của app, hai ngôn ngữ. Thêm chữ mới: thêm vào cả vi và en. ──
 const L={
 vi:{terms:['3 ngày','7 ngày','30 ngày','90 ngày','6 tháng','1 năm','Không hạn'],do:{wait:'Duyệt',ok:'Gia hạn',off:'Cấp lại'},
  today:' hôm nay',onDay:' ngày ',noLimit:'Không hạn',daysLeft:n=>'Còn '+n+' ngày',endsToday:'Hết hôm nay',
- err:{password:'Mật khẩu không đúng.',limit:'Thử quá nhiều lần. Chờ 10 phút rồi thử lại.',login:'Phiên đã hết. Đăng nhập lại.',no_phone:'Số điện thoại chưa đúng.'},
+ err:{password:'Mật khẩu không đúng.',limit:'Thử quá nhiều lần. Chờ 10 phút rồi thử lại.',login:'Phiên đã hết. Đăng nhập lại.',no_phone:'Số điện thoại chưa đúng.',bank:'Kiểm tra lại: chọn ngân hàng, số tài khoản và tên chủ tài khoản.'},
  offline:'Không kết nối được. Kiểm tra mạng rồi thử lại.',server:'Máy chủ báo lỗi. Thử lại sau.',
  state:{wait:'đang chờ duyệt',ok:'đang dùng',off:'đã dừng'},
  title:{wait:n=>n?n+' máy đang chờ duyệt':'Không có ai đang chờ',ok:n=>n+' máy đang dùng',off:n=>n+' máy đã dừng',dl:n=>n+' người đã tải'},
@@ -36,13 +36,21 @@ vi:{terms:['3 ngày','7 ngày','30 ngày','90 ngày','6 tháng','1 năm','Không
  bellOn:'Máy này sẽ báo khi có người tải hoặc xin key',bellOff:'Máy này chưa nhận thông báo',
  blocked:'Máy đang chặn thông báo. Mở cài đặt thông báo của app để cho phép.',pushOk:'Đã bật. Một thông báo thử đang tới máy này.',pushNoTest:'Đã bật nhưng chưa gửi được thông báo thử.',pushFail:'Không bật được thông báo.',
  copied:'Đã chép link tải. Dán vào nhóm chat của công ty.',copyFail:'Không chép được. Thử lại.',backedUp:'Đã tải bản sao lưu. Cất file này ở nơi an toàn.',
- html:{title:'Duyệt key',pass:'Mật khẩu quản lý',signin:'Đăng nhập',settings:'Cài đặt',tip:'Bật thông báo để biết ngay khi có người xin key.',tipgo:'Bật',
+ sell:{tabs:['Chờ tiền','Đã trả'],
+  title:{wait:n=>n?n+' đơn chờ tiền':'Không có đơn nào đang chờ',ok:n=>n+' đơn đã trả'},
+  sub:{wait:(n,said)=>said?said+' người báo đã chuyển. Xem tài khoản ngân hàng rồi mới xác nhận.':n?'Chưa ai báo đã chuyển khoản.':'Khi có người đặt mua, đơn hiện ở đây.',ok:()=>'Khách của các đơn này tải được plugin.'},
+  empty:{wait:['Không có đơn chờ','Gửi link trang plugin để mọi người mua.'],ok:['Chưa có đơn nào đã trả','Đơn bạn xác nhận đã nhận tiền sẽ nằm ở đây.']},
+  said:t=>'Báo đã chuyển lúc '+t,at:t=>'Đặt lúc '+t,notSaid:'Chưa báo chuyển khoản',got:'Đã nhận tiền',sureGot:'Chắc chắn đã nhận tiền',drop:'Xóa đơn',sureDrop:'Chắc chắn xóa',undo:'Bỏ xác nhận',sureUndo:'Chắc chắn bỏ xác nhận',
+  fCode:'Nội dung chuyển khoản',fAmount:'Số tiền',fAt:'Đặt lúc',fSaid:'Báo đã chuyển',fPaid:'Xác nhận lúc',check:'Đối chiếu số tiền và nội dung trong tài khoản ngân hàng trước khi xác nhận.',
+  okPaid:n=>'Đã xác nhận. '+n+' tải được plugin ngay.',fDown:'Tải lúc',fMach:'Máy đã kích hoạt',noDown:'Chưa tải',noMach:'Chưa kích hoạt',again:'Cho tải lại',sureAgain:'Chắc chắn cho tải lại',okAgain:'Khách tải lại được một lần nữa.',move:'Cho đổi máy',sureMove:'Chắc chắn đổi máy',okMove:'Đã gỡ máy cũ. Khách tải và kích hoạt trên máy mới được.',okUndo:'Đã bỏ xác nhận.',okDrop:'Đã xóa đơn.',bought:'Đã mua',before:'Tải lúc còn miễn phí',
+  bank:'Tài khoản nhận tiền',bankNote:'Mã QR trên trang mua sẽ chuyển tiền vào tài khoản này. Nhập xong hãy quét thử bằng app ngân hàng.',pickBank:'Chọn ngân hàng',account:'Số tài khoản',holder:'Tên chủ tài khoản',saveBank:'Lưu tài khoản',okBank:'Đã lưu tài khoản nhận tiền.',noBank:'Chưa có tài khoản nhận tiền nên trang mua chưa hiện mã QR.',setBank:'Nhập tài khoản'},
+ html:{bank:'Tài khoản nhận tiền',bankNote:'Dùng cho mã QR ở trang mua plugin',title:'Duyệt key',pass:'Mật khẩu quản lý',signin:'Đăng nhập',settings:'Cài đặt',tip:'Bật thông báo để biết ngay khi có người xin key.',tipgo:'Bật',
   q:'Tên, số điện thoại',qLabel:'Tìm theo tên, số điện thoại, mã máy',lists:'Danh sách',tabs:['Chờ duyệt','Đang dùng','Đã dừng','Đã tải'],
   bell:'Thông báo',install:'Cài app lên máy này',installNote:'Mở từ màn hình chính như app thường',link:'Chép link tải',linkNote:'Dán vào nhóm chat để họ tự tải và cài',
   addm:'Thêm máy thủ công',addmNote:'Cho máy chưa xin key được qua website',backup:'Tải bản sao lưu',backupNote:'Máy chủ tự sao lưu mỗi ngày, giữ 60 ngày',out:'Đăng xuất',lang:'Ngôn ngữ',langNote:'Tiếng Việt'}},
 en:{terms:['3 days','7 days','30 days','90 days','6 months','1 year','No limit'],do:{wait:'Approve',ok:'Extend',off:'Reissue'},
  today:' today',onDay:' on ',noLimit:'No limit',daysLeft:n=>n+(n===1?' day left':' days left'),endsToday:'Ends today',
- err:{password:'Wrong password.',limit:'Too many tries. Wait 10 minutes and try again.',login:'Your session has ended. Sign in again.',no_phone:'The phone number is wrong.'},
+ err:{password:'Wrong password.',limit:'Too many tries. Wait 10 minutes and try again.',login:'Your session has ended. Sign in again.',no_phone:'The phone number is wrong.',bank:'Check the bank, account number and account holder.'},
  offline:'Cannot connect. Check the network and try again.',server:'The server reported an error. Try again later.',
  state:{wait:'waiting for approval',ok:'in use',off:'stopped'},
  title:{wait:n=>n?n+(n===1?' machine waiting':' machines waiting'):'No one is waiting',ok:n=>n+(n===1?' machine in use':' machines in use'),off:n=>n+(n===1?' machine stopped':' machines stopped'),dl:n=>n+(n===1?' person downloaded':' people downloaded')},
@@ -71,7 +79,15 @@ en:{terms:['3 days','7 days','30 days','90 days','6 months','1 year','No limit']
  bellOn:'This device alerts you when someone downloads or asks for a key',bellOff:'This device does not get notifications',
  blocked:'Notifications are blocked on this device. Allow them in the app\'s notification settings.',pushOk:'Turned on. A test notification is on its way.',pushNoTest:'Turned on, but the test notification could not be sent.',pushFail:'Could not turn on notifications.',
  copied:'Download link copied. Paste it into the team chat.',copyFail:'Could not copy. Try again.',backedUp:'Backup downloaded. Keep this file somewhere safe.',
- html:{title:'Key approval',pass:'Admin password',signin:'Sign in',settings:'Settings',tip:'Turn on notifications to know as soon as someone asks for a key.',tipgo:'Turn on',
+ sell:{tabs:['Unpaid','Paid'],
+  title:{wait:n=>n?n+(n===1?' order waiting for payment':' orders waiting for payment'):'No orders waiting',ok:n=>n+(n===1?' paid order':' paid orders')},
+  sub:{wait:(n,said)=>said?said+' said they have paid. Check your bank account before confirming.':n?'No one has reported a transfer yet.':'New orders show up here.',ok:()=>'These buyers can download the plugin.'},
+  empty:{wait:['No orders waiting','Send the plugin page link so people can buy.'],ok:['No paid orders yet','Orders you confirm as paid appear here.']},
+  said:t=>'Reported paid '+t,at:t=>'Ordered '+t,notSaid:'No transfer reported',got:'Payment received',sureGot:'Confirm payment received',drop:'Delete order',sureDrop:'Confirm delete',undo:'Undo confirmation',sureUndo:'Confirm undo',
+  fCode:'Transfer note',fAmount:'Amount',fAt:'Ordered',fSaid:'Reported paid',fPaid:'Confirmed',check:'Match the amount and the note in your bank account before confirming.',
+  okPaid:n=>'Confirmed. '+n+' can download the plugin now.',fDown:'Downloaded',fMach:'Active on',noDown:'Not yet',noMach:'Not activated',again:'Allow another download',sureAgain:'Confirm another download',okAgain:'The buyer can download once more.',move:'Move to another computer',sureMove:'Confirm move',okMove:'Old computer released. The buyer can download and activate on a new one.',okUndo:'Confirmation undone.',okDrop:'Order deleted.',bought:'Purchased',before:'Downloaded while free',
+  bank:'Receiving account',bankNote:'The QR code on the purchase page sends money to this account. Scan it with a banking app to check after saving.',pickBank:'Choose a bank',account:'Account number',holder:'Account holder',saveBank:'Save account',okBank:'Receiving account saved.',noBank:'No receiving account yet, so the purchase page shows no QR code.',setBank:'Add account'},
+ html:{bank:'Receiving account',bankNote:'Used for the QR code on the purchase page',title:'Key approval',pass:'Admin password',signin:'Sign in',settings:'Settings',tip:'Turn on notifications to know as soon as someone asks for a key.',tipgo:'Turn on',
   q:'Name, phone number',qLabel:'Search by name, phone number, machine code',lists:'Lists',tabs:['Waiting','In use','Stopped','Downloads'],
   bell:'Notifications',install:'Install the app on this device',installNote:'Open it from the home screen like any app',link:'Copy download link',linkNote:'Paste into a group chat so people can download and install',
   addm:'Add a machine by hand',addmNote:'For a machine that cannot ask for a key online',backup:'Download a backup',backupNote:'The server backs up daily and keeps 60 days',out:'Sign out',lang:'Language',langNote:'English'}}};
@@ -123,7 +139,7 @@ function show(inside){
 async function load(quiet){
   try{
     const j=await api({action:'list'}),first=$('#app').hidden,s=JSON.stringify(j)+now();
-    data=j.list;people=j.people;
+    data=j.list;people=j.people;orders=j.orders||[];bank=j.bank||{};banks=j.banks||{};
     if(first){show(true);setup().catch(()=>{})}
     if(first||s!==last)draw(); // không vẽ lại khi không có gì mới, để khỏi mất chỗ đang chạm
     last=s;
@@ -133,7 +149,12 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('#app'
 
 // Mỗi plugin một mục riêng: máy xin key Door có mã bắt đầu bằng 'door:', người tải Door có mục 'door'
 const PLUGS=[['air','1001 AI Render'],['door','1001 Door'],['moulding','1001 Moulding'],['led','1001SMARTLED']];
-const FREE=['door','moulding','led']; // miễn phí: chỉ có danh sách người tải, không có key
+const FREE=['door','moulding']; // miễn phí: chỉ có danh sách người tải, không có key
+const PAID=['led']; // bán trả một lần: có đơn mua và danh sách người tải, không có key
+const sell=()=>PAID.includes(plug);
+const bought=(t,p)=>orders.filter(o=>o.plugin===(p||plug)&&!!o.paid===(t==='ok'));
+const todo=p=>PAID.includes(p)?bought('wait',p).filter(o=>o.said).length:mach(p).filter(m=>group(m)==='wait').length;
+const money=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'.')+'đ';
 const kindOf=m=>m.machine.includes(':')?m.machine.split(':')[0]:'air';
 const mach=p=>FREE.includes(p||plug)?[]:data.filter(m=>kindOf(m)===(p||plug));
 const folks=p=>(p||plug)==='air'?people.filter(x=>x.version):people.filter(x=>x[p||plug]).map(x=>({...x,...x[p||plug]}));
@@ -145,7 +166,7 @@ function plugBar(){
     b.onclick=e=>{const x=e.target.closest('button');if(x&&x.dataset.p&&x.dataset.p!==plug){plug=x.dataset.p;multi=false;picked.clear();$('#q').value='';say('');try{localStorage.setItem('plug1001',plug)}catch{};draw();scrollTo(0,0)}};
     const w=(()=>{try{return localStorage.getItem('plug1001')}catch{}})();if(PLUGS.some(x=>x[0]===w))plug=w;
   }
-  const waitN=id=>mach(id).filter(m=>group(m)==='wait').length;
+  const waitN=todo;
   if(PLUGS.length>3){ // nhiều plugin: một nút chọn, bấm mở bảng danh sách có tìm kiếm
     const cur=PLUGS.find(x=>x[0]===plug),others=PLUGS.filter(x=>x[0]!==plug).reduce((t,x)=>t+waitN(x[0]),0);
     const x=btn(null,'pick1',()=>plugList());x.setAttribute('aria-haspopup','dialog');
@@ -154,7 +175,7 @@ function plugBar(){
   }
   b.className='plugs';
   b.replaceChildren(...PLUGS.map(([id,name])=>{
-    const n=mach(id).filter(m=>group(m)==='wait').length,x=btn(null,null);x.dataset.p=id;x.setAttribute('role','tab');x.setAttribute('aria-selected',id===plug);
+    const n=todo(id),x=btn(null,null);x.dataset.p=id;x.setAttribute('role','tab');x.setAttribute('aria-selected',id===plug);
     x.append(el('span',name));if(n)x.append(el('i',n>99?'99+':String(n)));return x;
   }));
 }
@@ -163,7 +184,7 @@ function plugList(){
   const ul=el('ul',null,'plist');
   const fill=()=>{
     const t=plain(q.value.trim());
-    ul.replaceChildren(...PLUGS.map(([id,name])=>({id,name,n:mach(id).filter(m=>group(m)==='wait').length}))
+    ul.replaceChildren(...PLUGS.map(([id,name])=>({id,name,n:todo(id)}))
       .filter(x=>!t||plain(x.name).includes(t)).sort((a,b)=>b.n-a.n||a.name.localeCompare(b.name,'vi'))
       .map(x=>{const li=el('li'),b=btn(null,'who',()=>{plug=x.id;multi=false;picked.clear();$('#q').value='';say('');try{localStorage.setItem('plug1001',plug)}catch{};sheet.close();draw();scrollTo(0,0)});
         b.setAttribute('aria-pressed',x.id===plug);b.append(el('span',x.name));if(x.n)b.append(el('i',String(x.n)));li.append(b);return li}));
@@ -174,6 +195,7 @@ function shown(){
   const q=plain($('#q').value.trim()),digits=q.replace(/\s/g,'');
   const hit=(x,id)=>!q||plain(x.name+' '+id+' '+(x.email||'')).includes(q)||(x.phone||'').includes(digits);
   if(tab==='dl')return folks().filter(p=>hit(p,'')).sort((a,b)=>b.last.localeCompare(a.last));
+  if(sell())return bought(tab).filter(o=>hit(o,o.code)).sort((a,b)=>tab==='ok'?b.paid.localeCompare(a.paid):(b.said||'').localeCompare(a.said||'')||b.at.localeCompare(a.at));
   const order={wait:(a,b)=>(a.asked||'').localeCompare(b.asked||''),ok:(a,b)=>(a.until||'9').localeCompare(b.until||'9')||a.name.localeCompare(b.name,'vi'),off:(a,b)=>(b.stopped||b.until||'').localeCompare(a.stopped||a.until||'')};
   return mach().filter(m=>group(m)===tab&&hit(m,m.machine)).sort(order[tab]);
 }
@@ -183,31 +205,75 @@ const state=m=>T.state[group(m)];
 function draw(){
   plugBar();
   if(FREE.includes(plug))tab='dl';
-  $('nav').style.display=$('#addm').style.display=FREE.includes(plug)?'none':'';
+  if(sell()&&tab==='off')tab='wait';
+  $('nav').style.display=FREE.includes(plug)?'none':'';$('#addm').style.display=FREE.includes(plug)||sell()?'none':'';
+  $('nav [data-t=off]').style.display=sell()?'none':'';$('nav>div').style.gridTemplateColumns=sell()?'repeat(3,1fr)':'';
+  $('nav [data-t=wait] b').textContent=sell()?T.sell.tabs[0]:T.html.tabs[0];$('nav [data-t=ok] b').textContent=sell()?T.sell.tabs[1]:T.html.tabs[1];
   const n={wait:0,ok:0,off:0,dl:folks().length};mach().forEach(m=>n[group(m)]++);
+  if(sell()){n.wait=bought('wait').length;n.ok=bought('ok').length}
   for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-selected',b.dataset.t===tab);
-  $('#badge').textContent=n.wait>99?'99+':n.wait;$('#badge').hidden=!n.wait;
+  const due=todo(plug);$('#badge').textContent=due>99?'99+':due;$('#badge').hidden=!due;
   const low=mach().filter(m=>group(m)==='ok'&&soon(m)).length;
-  $('#title').textContent=T.title[tab](n[tab]);
-  $('#sub').textContent=T.sub[tab](n[tab],low);
+  const W=sell()&&tab!=='dl'?T.sell:T;
+  $('#title').textContent=W.title[tab](n[tab]);
+  $('#sub').textContent=W.sub[tab](n[tab],sell()?due:low);
   const rows=shown();
-  if(tab==='dl'||!rows.length)multi=false;
+  if(tab==='dl'||sell()||!rows.length)multi=false;
   picked=new Set([...picked].filter(k=>multi&&rows.some(m=>m.machine===k)));
-  $('#multi').hidden=tab==='dl'||(rows.length<2&&!multi);$('#multi').setAttribute('aria-pressed',multi);$('#multi').textContent=multi?T.done:T.multi;
-  $('#list').replaceChildren(...rows.map(row));
+  $('#multi').hidden=tab==='dl'||sell()||(rows.length<2&&!multi);$('#multi').setAttribute('aria-pressed',multi);$('#multi').textContent=multi?T.done:T.multi;
+  $('#list').replaceChildren(...rows.map(sell()&&tab!=='dl'?orderRow:row));
   const q=$('#q').value,none=$('#none');none.hidden=rows.length>0;none.replaceChildren();
   if(!rows.length){
-    const t=q?T.notFound:T.empty[tab];
+    const t=q?T.notFound:W.empty[tab];
     none.append(el('b',t[0]),t[1]);
     if(!q&&(tab==='wait'||tab==='dl'))none.append(el('br'),btn(T.copyLink,'cta',copyLink));
   }
+  if(sell()&&!bank.account&&!q){none.hidden=false;none.append(el('p',T.sell.noBank,'alert'),btn(T.sell.setBank,'cta',bankForm))}
   bar();
 }
+function orderRow(o){
+  const li=el('li'),b=btn(null,'who',()=>order(o)),t=el('span');
+  t.append(el('b',o.name),el('small',o.code+' · '+money(o.amount)),el('small',o.paid?T.sell.fPaid+' '+when(o.paid):o.said?T.sell.said(when(o.said)):T.sell.at(when(o.at))+'. '+T.sell.notSaid));
+  b.append(t,icon('go'));li.append(b);return li;
+}
+function order(o){
+  const s=T.sell,acts=el('div',null,'acts');
+  const go=(action,done)=>async b=>{
+    b.disabled=true;
+    try{orders=(await api({action,code:o.code})).orders;sheet.close();say(done);draw()}catch(e){b.disabled=false;fail(e)}
+  };
+  if(o.paid&&o.machine)acts.append(danger(s.move,s.sureMove,go('move',s.okMove)));
+  else if(o.down)acts.append(danger(s.again,s.sureAgain,go('again',s.okAgain)));
+  if(o.paid)acts.append(danger(s.undo,s.sureUndo,go('unpaid',s.okUndo)));
+  else acts.append(danger(s.drop,s.sureDrop,go('drop',s.okDrop)));
+  const info=[[s.fCode,o.code],[s.fAmount,money(o.amount)],[s.fAt,when(o.at)],[s.fSaid,o.said?when(o.said):s.notSaid]];
+  if(o.paid)info.push([s.fPaid,when(o.paid)],[s.fDown,o.down?when(o.down):s.noDown],[s.fMach,o.machine||s.noMach]);
+  const yes=btn(s.got,'cta go',()=>{ // bấm hai lần để khỏi lỡ tay
+    if(yes.dataset.sure)return go('paid',s.okPaid(o.name))(yes);
+    yes.dataset.sure='1';yes.textContent=s.sureGot;setTimeout(()=>{delete yes.dataset.sure;yes.textContent=s.got},5000);
+  });
+  open(o.name,reach(o.phone,o.email),facts(info),o.paid?null:el('p',s.check,'meta'),o.paid?null:yes,acts);
+}
+function bankForm(){
+  $('#more').close();
+  const s=T.sell,f=el('form',null,'edit'),pick=el('select'),acc=el('input'),who=el('input'),go=el('button',s.saveBank,'cta');
+  const field=(i,id,text)=>{const l=el('label',text);l.htmlFor=i.id=id;i.required=true;f.append(l,i)};
+  pick.append(new Option(s.pickBank,''),...Object.entries(banks).sort((a,b)=>a[1].localeCompare(b[1])).map(x=>new Option(x[1],x[0])));
+  pick.value=bank.bin||'';acc.value=bank.account||'';who.value=bank.holder||'';
+  acc.autocomplete=who.autocomplete='off';acc.inputMode='numeric';acc.maxLength=30;who.maxLength=50;
+  field(pick,'bbin',s.pickBank);field(acc,'bacc',s.account);field(who,'bwho',s.holder);f.append(go);
+  f.onsubmit=async e=>{
+    e.preventDefault();go.disabled=true;
+    try{bank=(await api({action:'bank',bin:pick.value,account:acc.value,holder:who.value})).bank;sheet.close();say(s.okBank);draw()}catch(x){go.disabled=false;fail(x)}
+  };
+  open(s.bank,el('p',s.bankNote,'meta'),f);
+}
+$('#bankb').onclick=bankForm;
 function row(m){
   const li=el('li'),b=btn(null,'who'),t=el('span');t.append(el('b',m.name));
   if(tab==='dl'){
     const mine=mach().filter(x=>x.phone===m.phone);
-    t.append(el('small',tel(m.phone)),el('small',mine.length?mine.length>1?T.machinesAsked(mine.length):T.machineState(state(mine[0])):FREE.includes(plug)?T.freeUse:T.noKeyYet));
+    t.append(el('small',tel(m.phone)),el('small',mine.length?mine.length>1?T.machinesAsked(mine.length):T.machineState(state(mine[0])):sell()?bought('ok').some(o=>o.phone===m.phone)?T.sell.bought:T.sell.before:FREE.includes(plug)?T.freeUse:T.noKeyYet));
     b.append(t,el('em',when(m.last).split(' ').slice(-2).join(' ')),icon('go'));b.onclick=()=>person(m);li.append(b);return li;
   }
   t.append(el('small',tab==='wait'?(m.phone?tel(m.phone):m.machine):tab==='ok'?(m.seen?T.lastUsed(when(m.seen)):T.noKeyGot):m.status==='stopped'?T.stoppedAt(when(m.stopped)):T.expiredOn(vn(m.until))));
@@ -297,7 +363,7 @@ function person(p){
     try{people=(await api({action:'forget',phone:p.phone})).people;sheet.close();say(T.forgot(p.name));draw()}catch(e){b.disabled=false;fail(e)}
   }));
   open(p.name,reach(p.phone,p.email),
-    facts([[T.pLast,when(p.last)],[T.pVer,p.version],[T.pTimes,String(p.times)],...(mine.length?mine.map(m=>[T.machineCode(m.machine),state(m)]):[[T.pKey,FREE.includes(plug)?T.freeUse:T.pNoKey]])]),acts);
+    facts([[T.pLast,when(p.last)],[T.pVer,p.version],[T.pTimes,String(p.times)],...(mine.length?mine.map(m=>[T.machineCode(m.machine),state(m)]):sell()?[]:[[T.pKey,FREE.includes(plug)?T.freeUse:T.pNoKey]])]),acts);
 }
 // lời báo thường nằm dưới tấm chi tiết, nên lỗi phải hiện ngay trong tấm
 function fail(e){

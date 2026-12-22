@@ -1,0 +1,219 @@
+'use client';
+
+// Mua plugin: điền thông tin, quét mã QR chuyển khoản, chờ xác nhận rồi tải.
+// Đơn được nhớ trên máy này; link đơn hàng (#don-...) mở lại được trên máy khác.
+import { useEffect, useRef, useState } from 'react';
+import s from './tai.module.css';
+import m from './mua.module.css';
+import { TEXT } from './text';
+
+const T = {
+  vi: {
+    buy: (n) => `Mua ${n}`, open: (p) => `Mua ${p}`, version: (v) => `Bản ${v}. Trả một lần, dùng lâu dài trên một máy.`,
+    zalo: 'Nhắn Zalo để mua', soon: 'Thanh toán qua mã QR sắp mở. Tạm thời nhắn Zalo để mua.',
+    why: 'Thông tin này để 1001Concept xác nhận đơn và hỗ trợ bạn khi cần. Mỗi đơn tải một lần và dùng trên một máy.', next: 'Tiếp tục thanh toán',
+    pay: 'Chuyển khoản để nhận plugin', scan: 'Mở app ngân hàng, quét mã. Số tiền và nội dung đã điền sẵn.', qr: 'Mã QR chuyển khoản',
+    bank: 'Ngân hàng', account: 'Số tài khoản', holder: 'Chủ tài khoản', amount: 'Số tiền', note: 'Nội dung', keep: 'Giữ nguyên nội dung để đơn được nhận ra.',
+    said: 'Tôi đã chuyển khoản', wait: 'Đang chờ 1001Concept xác nhận', waitNote: 'Xác nhận xong là nút tải hiện tại đây. Bạn đóng trang cũng được, lúc khác mở lại đơn vẫn còn.',
+        link: 'Chép link đơn hàng', linkNote: 'Mở link này trên máy có SketchUp để tải.', copied: 'Đã chép link đơn hàng.', copyFail: 'Không chép được.',
+    ask: 'Cần hỗ trợ, nhắn Zalo', paid: 'Đã nhận thanh toán', paidNote: 'Cảm ơn bạn. Mỗi đơn chỉ tải một lần, nên hãy tải trên đúng máy có SketchUp.', codeNote: 'Mở plugin lần đầu, nhập mã này để kích hoạt. Mã dùng cho một máy.', codeName: 'Mã đơn hàng',
+    got: 'Đơn này đã tải', gotNote: 'Mỗi đơn chỉ tải một lần. Tải bị lỗi hoặc cần đổi máy thì nhắn Zalo, 1001Concept mở lại cho bạn.', grace: 'Đã bắt đầu tải. Nếu tải lỗi, bạn bấm lại được trong 15 phút.', get: 'Tải plugin', fresh: 'Đặt đơn mới',
+    noOrder: 'Đơn này không còn trên hệ thống. Bạn đặt lại giúp nhé.', noBank: 'Chưa mở thanh toán trực tuyến. Nhắn Zalo để mua.',
+  },
+  en: {
+    buy: (n) => `Buy ${n}`, open: (p) => `Buy for ${p}`, version: (v) => `Version ${v}. Pay once, keep using it on one computer.`,
+    zalo: 'Message on Zalo to buy', soon: 'QR payment opens soon. For now, message us on Zalo to buy.',
+    why: '1001Concept uses these details to confirm your order and help you when needed. Each order is one download for one computer.', next: 'Continue to payment',
+    pay: 'Pay by bank transfer', scan: 'Scan with a Vietnamese banking app. Amount and note are filled in.', qr: 'Bank transfer QR code',
+    bank: 'Bank', account: 'Account number', holder: 'Account holder', amount: 'Amount', note: 'Transfer note', keep: 'Keep the note unchanged so we can match your order.',
+    said: 'I have paid', wait: 'Waiting for 1001Concept to confirm', waitNote: 'The download button appears here once your payment is confirmed. You can close this page; your order will still be here.',
+        link: 'Copy order link', linkNote: 'Open this link on the computer with SketchUp to download.', copied: 'Order link copied.', copyFail: 'Could not copy.',
+    ask: 'Need help? Message on Zalo', paid: 'Payment received', paidNote: 'Thank you. Each order downloads once, so use the computer that has SketchUp.', codeNote: 'Enter this code the first time you open the plugin. It works on one computer.', codeName: 'Order code',
+    got: 'Already downloaded', gotNote: 'Each order downloads once. If the download failed or you need another computer, message us on Zalo and we will reopen it.', grace: 'Download started. If it fails, you can press again within 15 minutes.', get: 'Download plugin', fresh: 'Place a new order',
+    noOrder: 'This order is no longer in the system. Please order again.', noBank: 'Online payment is not open yet. Message us on Zalo to buy.',
+  },
+};
+const KEEP = 'tai1001';
+const load = (k) => { try { return localStorage.getItem(k) || ''; } catch { return ''; } };
+const save = (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch {} };
+
+export function Buy({ id, name, anchor, lang, open: ready, price, zalo, version }) {
+  const t = T[lang];
+  const dl = TEXT[lang].dl;
+  const slot = `don1001-${id}`;
+  const box = useRef(null);
+  const form = useRef(null);
+  const [order, setOrder] = useState(null);
+  const [err, setErr] = useState({});
+  const [busy, setBusy] = useState(false);
+  const [note, setNote] = useState('');
+
+  const call = async (body) => {
+    try {
+      const r = await fetch('/api/key/mua', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      return await r.json();
+    } catch { return null; }
+  };
+  const forget = () => { save(slot, ''); setOrder(null); setNote(''); };
+  const refresh = async (token) => {
+    const j = await call({ action: 'status', token });
+    if (j?.code) { save(slot, token); setOrder(j); } else if (j?.error === 'no_order') { forget(); setErr({ all: t.noOrder }); }
+  };
+  const show = () => {
+    setErr({}); setNote('');
+    try { for (const [n, v] of Object.entries(JSON.parse(load(KEEP) || '{}'))) { const f = form.current?.elements[n]; if (f && !f.value) f.value = v; } } catch {}
+    if (!box.current.open) box.current.showModal();
+    box.current.querySelector('h2').focus();
+  };
+
+  useEffect(() => { document.documentElement.lang = lang; }, [lang]);
+  useEffect(() => {
+    const go = () => {
+      const link = /^#don-([\w-]+\.[\w-]+)$/.exec(location.hash);
+      if (!link && location.hash !== `#tai-${anchor}`) return;
+      history.replaceState(null, '', location.pathname + location.search);
+      if (link) refresh(link[1]);
+      if (ready || link) show();
+    };
+    if (load(slot)) refresh(load(slot));
+    go();
+    addEventListener('hashchange', go);
+    return () => removeEventListener('hashchange', go);
+  }, []);
+  // chờ xác nhận: hỏi lại mỗi 5 giây khi trang đang mở, và ngay khi khách quay lại từ app ngân hàng
+  const token = order?.token;
+  const pending = order && order.status !== 'paid';
+  useEffect(() => {
+    if (!pending) return;
+    const ask = () => { if (!document.hidden) refresh(token); };
+    const timer = setInterval(ask, 5000);
+    document.addEventListener('visibilitychange', ask);
+    return () => { clearInterval(timer); document.removeEventListener('visibilitychange', ask); };
+  }, [token, pending]);
+
+  const send = async (e) => {
+    e.preventDefault();
+    const f = form.current;
+    const who = Object.fromEntries(['name', 'phone', 'email'].map((n) => [n, f.elements[n].value.trim()]));
+    setErr({}); setBusy(true);
+    const j = await call({ action: 'order', plugin: id, ...who });
+    setBusy(false);
+    if (!j) return setErr({ all: dl.offline });
+    if (dl.need[j.error]) { setErr({ [j.error]: dl.need[j.error] }); return setTimeout(() => f.elements[j.error].focus()); }
+    if (!j.code) return setErr({ all: j.error === 'no_bank' ? t.noBank : dl.fail[j.error] || dl.server });
+    save(KEEP, JSON.stringify(who)); save(slot, j.token); setOrder(j);
+    box.current.scrollTop = 0;
+  };
+  // hỏi trước để báo lỗi ngay trong hộp, được thì mới gửi form tải
+  const get = async (e) => {
+    e.preventDefault();
+    const f = e.currentTarget;
+    setBusy(true);
+    const body = new FormData(f);
+    body.set('check', '1');
+    const r = await fetch('/api/key/tai', { method: 'POST', body }).catch(() => null);
+    setBusy(false);
+    if (!r) return setNote(dl.offline);
+    if (r.ok) { f.submit(); setTimeout(() => refresh(token), 2500); } else if (r.status === 429) setNote(dl.fail.limit || dl.server); else refresh(token);
+  };
+  const said = async () => {
+    setBusy(true);
+    const j = await call({ action: 'said', token });
+    setBusy(false);
+    if (j?.code) setOrder(j); else setNote(dl.offline);
+  };
+  const copy = () => {
+    const x = document.createElement('textarea');
+    x.value = `${location.origin}${location.pathname}?lang=${lang}#don-${token}`; x.readOnly = true;
+    box.current.append(x); x.select();
+    const ok = document.execCommand('copy');
+    x.remove(); setNote(ok ? t.copied : t.copyFail);
+  };
+
+  const field = (n, label, props) => (
+    <div className={s.field}>
+      <label htmlFor={`m-${n}`}>{label}</label>
+      <input id={`m-${n}`} name={n} aria-invalid={Boolean(err[n])} aria-describedby={`me-${n}`} {...props} />
+      <small id={`me-${n}`} role="alert">{err[n]}</small>
+    </div>
+  );
+  const help = <a className={m.help} href={zalo} target="_blank" rel="noopener noreferrer">{t.ask}</a>;
+
+  return (
+    <>
+      <div className={s.get}>
+        {ready || order
+          ? <button type="button" className={s.cta} onClick={show}>{order?.status === 'paid' ? t.get : t.open(price)}</button>
+          : <a className={m.zalo} href={zalo} target="_blank" rel="noopener noreferrer">{t.zalo}</a>}
+        <p className={s.small}>{ready || order ? version && t.version(version) : t.soon}</p>
+      </div>
+
+      <dialog ref={box} className={s.dialog} aria-labelledby="m-title" onClick={(e) => e.target === box.current && box.current.close()}>
+        <div className={s.sheet}>
+          <button type="button" className={s.close} aria-label={dl.close} onClick={() => box.current.close()}>
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
+          </button>
+          <h2 id="m-title" tabIndex={-1}>{!order ? t.buy(name) : pending ? t.pay : t.paid}</h2>
+
+          {!order && (
+            <form ref={form} noValidate onSubmit={send}>
+              <p>{t.why}</p>
+              {field('name', dl.name, { maxLength: 50, autoComplete: 'name' })}
+              {field('phone', dl.phone, { type: 'tel', maxLength: 20, autoComplete: 'tel' })}
+              {field('email', dl.email, { type: 'email', maxLength: 100, autoComplete: 'email' })}
+              <p className={s.error} role="alert">{err.all}</p>
+              <button className={s.cta} disabled={busy}>{busy ? dl.checking : t.next}</button>
+              {help}
+            </form>
+          )}
+
+          {pending && (
+            <div className={m.pay}>
+              {order.qr ? (
+                <>
+                  <p>{t.scan}</p>
+                  <svg className={m.qr} viewBox={`0 0 ${order.qr.size} ${order.qr.size}`} role="img" aria-label={t.qr} shapeRendering="crispEdges">
+                    <rect width="100%" height="100%" fill="#fff" /><path d={order.qr.d} fill="#000" />
+                  </svg>
+                  <dl className={m.facts}>
+                    <div><dt>{t.bank}</dt><dd>{order.bank.name}</dd></div>
+                    <div><dt>{t.account}</dt><dd>{order.bank.account}</dd></div>
+                    <div><dt>{t.holder}</dt><dd>{order.bank.holder}</dd></div>
+                    <div><dt>{t.amount}</dt><dd>{String(order.amount).replace(/\B(?=(\d{3})+$)/g, '.')}đ</dd></div>
+                    <div><dt>{t.note}</dt><dd><b>{order.code}</b></dd></div>
+                  </dl>
+                  <p className={s.small}>{t.keep}</p>
+                </>
+              ) : <p>{t.noBank}</p>}
+              {order.status === 'said'
+                ? <div className={m.wait} role="status"><b>{t.wait}</b><p>{t.waitNote}</p></div>
+                : order.qr && <button type="button" className={s.cta} disabled={busy} onClick={said}>{t.said}</button>}
+              <button type="button" className={s.alt} onClick={copy}>{t.link}</button>
+              <p className={s.small} role="status">{note || t.linkNote}</p>
+              {help}
+            </div>
+          )}
+
+          {order?.status === 'paid' && (
+            <div className={m.pay}>
+              {order.canGet && <p>{t.paidNote}</p>}
+              <dl className={m.facts}><div><dt>{t.codeName}</dt><dd><b>{order.code}</b></dd></div></dl>
+              <p className={s.small}>{t.codeNote}</p>
+              {order.down && !order.canGet && <div className={m.wait} role="status"><b>{t.got}</b><p>{t.gotNote}</p></div>}
+              {order.canGet && <form method="post" action="/api/key/tai" encType="multipart/form-data" onSubmit={get}>
+                <input type="hidden" name="kind" value={id} readOnly />
+                <input type="hidden" name="don" value={token} readOnly />
+                <button className={s.cta} disabled={busy}>{t.get}</button>
+              </form>}
+              {order.canGet && order.down && <p className={s.small} role="status">{t.grace}</p>}
+              {order.canGet && <button type="button" className={s.alt} onClick={copy}>{t.link}</button>}
+              <p className={s.small} role="status">{note || (order.canGet && t.linkNote)}</p>
+              <button type="button" className={s.alt} onClick={forget}>{t.fresh}</button>
+              {help}
+            </div>
+          )}
+        </div>
+      </dialog>
+    </>
+  );
+}

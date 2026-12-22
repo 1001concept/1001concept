@@ -9,7 +9,7 @@ export const TEXT = {
     langLabel: 'Ngôn ngữ',
     store: {
       h1: 'Plugin SketchUp',
-      lead: 'Công cụ 1001Concept làm cho chính đội thiết kế của mình. 1001 Door, 1001 Moulding và 1001SMARTLED miễn phí; 1001 AI Render dùng key, mỗi key cho một máy.',
+      lead: 'Công cụ 1001Concept làm cho chính đội thiết kế của mình. 1001 Door và 1001 Moulding đang giảm 100%, 1001SMARTLED mua một lần, 1001 AI Render dùng key theo máy.',
       group: 'Nhóm Zalo',
       detail: 'Xem chi tiết',
       download: 'Tải plugin',
@@ -22,7 +22,8 @@ export const TEXT = {
     detail: {
       all: '← Tất cả plugin', does: 'Tính năng', need: 'Yêu cầu:', needText: 'Đã thử trên SketchUp 2022 · Windows', how: 'Cách cài',
       pre: 'Tải plugin về cài trước', preNote: 'cài xong, nhập key được duyệt là dùng được.',
-      free: 'Miễn phí', freeNote: 'điền thông tin để tải, cài xong là dùng được, không cần key.',
+      sale: 'Mua một lần', saleNote: 'chuyển khoản bằng mã QR, xác nhận xong là tải được. Mỗi đơn tải một lần, dùng trên một máy.',
+      free: 'Giảm 100%', freeNote: 'điền thông tin để tải, cài xong là dùng được.',
     },
     own: {
       door: {
@@ -36,7 +37,7 @@ export const TEXT = {
         steps: [
           ['Tải và cài', 'Bấm Tải miễn phí, điền họ tên, số điện thoại và email. Mở SketchUp, vào Extensions > Extension Manager > Install Extension và chọn file .rbz.'],
           ['Mở plugin', 'Khởi động lại SketchUp, mở 1001 Door từ menu Extensions hoặc thanh công cụ.'],
-          ['Chọn mẫu, bấm vào tường', 'Chọn kiểu cửa trong cửa sổ, rê chuột vào tường rồi bấm. Không cần key.'],
+          ['Chọn mẫu, bấm vào tường', 'Chọn kiểu cửa trong cửa sổ, rê chuột vào tường rồi bấm.'],
         ],
         tag: 'Tạo cửa đi nhanh, tự khoét lỗ tường',
         anchor: 'cua',
@@ -56,7 +57,7 @@ export const TEXT = {
         steps: [
           ['Tải và cài', 'Bấm Tải miễn phí, điền họ tên, số điện thoại và email. Mở SketchUp, vào Extensions > Extension Manager > Install Extension và chọn file .rbz.'],
           ['Mở plugin', 'Khởi động lại SketchUp, mở 1001 Moulding từ menu Extensions hoặc thanh công cụ.'],
-          ['Chọn mẫu, bấm vào cạnh', 'Chọn mẫu phào trong cửa sổ, rồi bấm vào cạnh cần chạy phào. Không cần key.'],
+          ['Chọn mẫu, bấm vào cạnh', 'Chọn mẫu phào trong cửa sổ, rồi bấm vào cạnh cần chạy phào.'],
         ],
         img: '/images/plugin/moulding-vi.gif',
         imgAlt: 'Cửa sổ 1001 Moulding: thư viện mẫu, mặt cắt và công cụ vẽ phào thủ công',
@@ -73,9 +74,9 @@ export const TEXT = {
           ['5 mức nhiệt màu', 'Từ 2700K vàng ấm đến 6500K trắng lạnh. Phím lên xuống để đổi trước khi đặt.'],
         ],
         steps: [
-          ['Tải về', 'Bấm Tải miễn phí, điền họ tên, số điện thoại và email. File .rbz nằm trong thư mục Downloads.'],
+          ['Mua và tải về', 'Bấm Mua và tải, điền thông tin rồi quét mã QR để chuyển khoản. Nhận được tiền, 1001Concept mở nút tải ngay trên trang đó.'],
           ['Cài vào SketchUp', 'Vào Extensions > Extension Manager > Install Extension và chọn file .rbz.'],
-          ['Bấm là có đèn', 'Mở 1001SMARTLED từ thanh công cụ hoặc menu Extensions, bấm vào trần. Không cần key.'],
+          ['Bấm là có đèn', 'Mở 1001SMARTLED từ thanh công cụ, nhập mã đơn hàng một lần để kích hoạt, rồi bấm vào trần.'],
         ],
         tag: 'Đặt đèn LED và LED hắt bằng một lần bấm',
         anchor: 'led',
@@ -137,7 +138,7 @@ export const TEXT = {
       doneRbz: 'File nằm trong thư mục Downloads. Cài đè trong Extension Manager rồi mở lại SketchUp.',
       howTo: 'Xem cách cài',
       why: 'Để lại thông tin để 1001Concept biết ai đang dùng và duyệt key cho bạn.',
-      whyFree: 'Plugin miễn phí, không cần key. Để lại thông tin để 1001Concept biết ai đang dùng và báo khi có bản mới.',
+      whyFree: 'Plugin đang giảm 100%, tải về không mất phí. Để lại thông tin để 1001Concept biết ai đang dùng và báo khi có bản mới.',
       name: 'Họ và tên',
       phone: 'Số điện thoại',
       email: 'Email',
@@ -178,7 +179,7 @@ export const TEXT = {
     langLabel: 'Language',
     store: {
       h1: 'SketchUp plugins',
-      lead: 'Tools 1001Concept builds for its own design team. 1001 Door, 1001 Moulding and 1001SMARTLED are free; 1001 AI Render uses a key, one per computer.',
+      lead: 'Tools 1001Concept builds for its own design team. 1001 Door and 1001 Moulding are 100% off, 1001SMARTLED is a one-time purchase, and 1001 AI Render uses a key per computer.',
       group: 'Zalo group',
       detail: 'See details',
       download: 'Download plugin',
@@ -191,7 +192,8 @@ export const TEXT = {
     detail: {
       all: '← All plugins', does: 'Features', need: 'Requires:', needText: 'Tested on SketchUp 2022 · Windows', how: 'How to install',
       pre: 'Download and install first', preNote: 'once installed, enter your approved key and it works.',
-      free: 'Free', freeNote: 'leave your details to download, install it and start using it. No key needed.',
+      sale: 'One-time purchase', saleNote: 'pay by QR bank transfer, download once confirmed. Each order is one download for one computer.',
+      free: '100% off', freeNote: 'leave your details to download, install it and start using it.',
     },
     own: {
       door: {
@@ -205,7 +207,7 @@ export const TEXT = {
         steps: [
           ['Download and install', 'Press Free download and enter your name, phone number and email. Open SketchUp, go to Extensions > Extension Manager > Install Extension and pick the .rbz file.'],
           ['Open the plugin', 'Restart SketchUp, then open 1001 Door from the Extensions menu or the toolbar.'],
-          ['Pick a style, click a wall', 'Choose a door style in the window, hover a wall and click. No key needed.'],
+          ['Pick a style, click a wall', 'Choose a door style in the window, hover a wall and click.'],
         ],
         tag: 'Make doors fast, wall opening cut for you',
         anchor: 'cua',
@@ -225,7 +227,7 @@ export const TEXT = {
         steps: [
           ['Download and install', 'Press Free download and enter your name, phone number and email. Open SketchUp, go to Extensions > Extension Manager > Install Extension and pick the .rbz file.'],
           ['Open the plugin', 'Restart SketchUp, then open 1001 Moulding from the Extensions menu or the toolbar.'],
-          ['Pick a profile, click an edge', 'Choose a profile in the window, then click the edge it should run along. No key needed.'],
+          ['Pick a profile, click an edge', 'Choose a profile in the window, then click the edge it should run along.'],
         ],
         img: '/images/plugin/moulding-en.gif',
         imgAlt: '1001 Moulding window: profile library, section and the draw-by-hand tool',
@@ -242,9 +244,9 @@ export const TEXT = {
           ['5 colour temperatures', 'From warm 2700K to cool 6500K. Up and down keys change it before you place the light.'],
         ],
         steps: [
-          ['Download', 'Press Free download and enter your name, phone number and email. The .rbz file goes to your Downloads folder.'],
+          ['Buy and download', 'Press Buy and download, enter your details and scan the QR code to pay by bank transfer. Once 1001Concept receives it, the download button opens on the same page.'],
           ['Install in SketchUp', 'Go to Extensions > Extension Manager > Install Extension and pick the .rbz file.'],
-          ['Click to light', 'Open 1001SMARTLED from the toolbar or the Extensions menu and click a ceiling. No key needed.'],
+          ['Click to light', 'Open 1001SMARTLED from the toolbar, enter your order code once to activate it, then click a ceiling.'],
         ],
         tag: 'LED fixtures and cove light in one click',
         anchor: 'led',
@@ -306,7 +308,7 @@ export const TEXT = {
       doneRbz: 'The file is in your Downloads folder. Install it over the old one in Extension Manager, then restart SketchUp.',
       howTo: 'See how to install',
       why: 'Leave your details so 1001Concept knows who is using the plugin and can approve your key.',
-      whyFree: 'This plugin is free and needs no key. Leave your details so 1001Concept knows who is using it and can tell you about new versions.',
+      whyFree: 'This plugin is 100% off, so the download is free. Leave your details so 1001Concept knows who is using it and can tell you about new versions.',
       name: 'Full name',
       phone: 'Phone number',
       email: 'Email',

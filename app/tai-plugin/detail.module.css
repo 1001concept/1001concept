@@ -43,7 +43,7 @@
 
 .dlbar { margin-top: clamp(40px, 6vw, 72px); padding: clamp(22px, 3vw, 32px); border-radius: 8px; background: var(--ink); color: var(--bg); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; }
 .page .dlbar p:not(dialog p) { margin: 0; flex: 1 1 300px; color: rgba(239, 233, 223, 0.8); }
-.dlbar b { color: #fff; font-weight: 500; }
+.dlbar > p b { color: #fff; font-weight: 500; }
 .dl { flex: 0 0 auto; }
 .dl > div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 0; }
 .page .dl > div > button { min-height: 50px; padding: 0 26px; border-radius: 6px; background: #c9a574; color: #262422; font-weight: 500; text-decoration: none; }
@@ -62,3 +62,5 @@
   .logo { width: 160px; }
 }
 .page { min-height: 100svh; }
+
+.plan s, .sticky s { margin-right: 6px; opacity: 0.6; font-weight: 400; }

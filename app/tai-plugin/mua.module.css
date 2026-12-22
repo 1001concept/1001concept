@@ -1,0 +1,15 @@
+/* Hộp mua plugin: mã QR và thông tin chuyển khoản */
+.pay { display: grid; gap: 14px; margin-top: 10px; }
+.pay form { margin: 0; }
+.pay button { width: 100%; }
+.qr { width: min(100%, 260px); height: auto; margin: 0 auto; border: 1px solid var(--line); border-radius: 6px; }
+.facts { display: grid; margin: 0; }
+.facts div { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-top: 1px solid var(--line); }
+.facts dt { color: var(--ink-muted); }
+.facts dd { margin: 0; text-align: right; font-weight: 500; overflow-wrap: anywhere; user-select: all; }
+.facts b { font-weight: 600; letter-spacing: 0.04em; }
+.wait { padding: 14px 16px; border: 1px solid #c9a574; border-radius: 6px; }
+.wait b { font-weight: 600; }
+.wait p { margin-top: 4px; font-size: 0.9375rem; line-height: 1.5; }
+.help { justify-self: center; min-height: 40px; display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: 5px; text-decoration-color: var(--line-strong); }
+.zalo { display: inline-flex; align-items: center; min-height: 50px; padding: 0 26px; border-radius: 6px; background: #c9a574; color: #262422; font-weight: 500; text-decoration: none; }
