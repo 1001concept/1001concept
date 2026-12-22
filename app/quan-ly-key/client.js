@@ -15,7 +15,7 @@ vi:{terms:['3 ngày','7 ngày','30 ngày','90 ngày','6 tháng','1 năm','Không
  done:'Xong',multi:'Chọn nhiều',
  notFound:['Không tìm thấy ai','Thử tên, số điện thoại hoặc mã máy khác.'],
  empty:{wait:['Đã duyệt hết','Gửi link tải để mọi người cài và xin key.'],ok:['Chưa có máy nào','Duyệt người đang chờ để họ bắt đầu dùng.'],off:['Chưa có máy nào bị dừng','Máy bị thu hồi hoặc hết hạn sẽ nằm ở đây.'],dl:['Chưa có ai tải','Gửi link tải để bắt đầu.']},
- copyLink:'Chép link tải',machinesAsked:n=>n+' máy đã xin key',machineState:s=>'Máy '+s,noKeyYet:'Chưa xin key',
+ copyLink:'Chép link tải',machinesAsked:n=>n+' máy đã xin key',machineState:s=>'Máy '+s,noKeyYet:'Chưa xin key',freeUse:'Miễn phí, không cần key',
  lastUsed:t=>'Dùng lần cuối '+t,noKeyGot:'Chưa nhận key',stoppedAt:t=>'Dừng lúc '+t,expiredOn:d=>'Hết hạn '+d,askedAt:t=>'Xin lúc '+t,
  twin:'Trùng tên với máy khác',approve:'Duyệt',approveWho:n=>'Duyệt '+n,unpick:'Bỏ chọn',pickAll:'Chọn hết',
  doN:(d,n)=>d+' '+n+' máy',noPick:'Chưa chọn máy nào',close:'Đóng',
@@ -50,7 +50,7 @@ en:{terms:['3 days','7 days','30 days','90 days','6 months','1 year','No limit']
  done:'Done',multi:'Select',
  notFound:['No one found','Try another name, phone number or machine code.'],
  empty:{wait:['All approved','Send the download link so people can install and ask for a key.'],ok:['No machines yet','Approve people who are waiting so they can start.'],off:['No stopped machines','Revoked or expired machines appear here.'],dl:['No downloads yet','Send the download link to get started.']},
- copyLink:'Copy download link',machinesAsked:n=>n+' machines asked for a key',machineState:s=>'Machine '+s,noKeyYet:'No key requested',
+ copyLink:'Copy download link',machinesAsked:n=>n+' machines asked for a key',machineState:s=>'Machine '+s,noKeyYet:'No key requested',freeUse:'Free, no key needed',
  lastUsed:t=>'Last used '+t,noKeyGot:'Key not received yet',stoppedAt:t=>'Stopped '+t,expiredOn:d=>'Expired '+d,askedAt:t=>'Asked '+t,
  twin:'Same name as another machine',approve:'Approve',approveWho:n=>'Approve '+n,unpick:'Clear',pickAll:'Select all',
  doN:(d,n)=>d+' '+n+(n===1?' machine':' machines'),noPick:'No machine selected',close:'Close',
@@ -132,7 +132,8 @@ async function load(quiet){
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('#app').hidden)load(true)});
 
 // Mỗi plugin một mục riêng: máy xin key Door có mã bắt đầu bằng 'door:', người tải Door có mục 'door'
-const PLUGS=[['air','1001 AI Render'],['door','1001 Door'],['moulding','1001 Moulding']];
+const PLUGS=[['air','1001 AI Render'],['door','1001 Door'],['moulding','1001 Moulding'],['led','1001SMARTLED']];
+const FREE=['led']; // miễn phí: chỉ có danh sách người tải, không có key
 const kindOf=m=>m.machine.includes(':')?m.machine.split(':')[0]:'air';
 const mach=p=>data.filter(m=>kindOf(m)===(p||plug));
 const folks=p=>(p||plug)==='air'?people.filter(x=>x.version):people.filter(x=>x[p||plug]).map(x=>({...x,...x[p||plug]}));
@@ -181,6 +182,8 @@ const state=m=>T.state[group(m)];
 
 function draw(){
   plugBar();
+  if(FREE.includes(plug))tab='dl';
+  $('nav').style.display=$('#addm').style.display=FREE.includes(plug)?'none':'';
   const n={wait:0,ok:0,off:0,dl:folks().length};mach().forEach(m=>n[group(m)]++);
   for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-selected',b.dataset.t===tab);
   $('#badge').textContent=n.wait>99?'99+':n.wait;$('#badge').hidden=!n.wait;
@@ -204,7 +207,7 @@ function row(m){
   const li=el('li'),b=btn(null,'who'),t=el('span');t.append(el('b',m.name));
   if(tab==='dl'){
     const mine=mach().filter(x=>x.phone===m.phone);
-    t.append(el('small',tel(m.phone)),el('small',mine.length?mine.length>1?T.machinesAsked(mine.length):T.machineState(state(mine[0])):T.noKeyYet));
+    t.append(el('small',tel(m.phone)),el('small',mine.length?mine.length>1?T.machinesAsked(mine.length):T.machineState(state(mine[0])):FREE.includes(plug)?T.freeUse:T.noKeyYet));
     b.append(t,el('em',when(m.last).split(' ').slice(-2).join(' ')),icon('go'));b.onclick=()=>person(m);li.append(b);return li;
   }
   t.append(el('small',tab==='wait'?(m.phone?tel(m.phone):m.machine):tab==='ok'?(m.seen?T.lastUsed(when(m.seen)):T.noKeyGot):m.status==='stopped'?T.stoppedAt(when(m.stopped)):T.expiredOn(vn(m.until))));
@@ -294,7 +297,7 @@ function person(p){
     try{people=(await api({action:'forget',phone:p.phone})).people;sheet.close();say(T.forgot(p.name));draw()}catch(e){b.disabled=false;fail(e)}
   }));
   open(p.name,reach(p.phone,p.email),
-    facts([[T.pLast,when(p.last)],[T.pVer,p.version],[T.pTimes,String(p.times)],...(mine.length?mine.map(m=>[T.machineCode(m.machine),state(m)]):[[T.pKey,T.pNoKey]])]),acts);
+    facts([[T.pLast,when(p.last)],[T.pVer,p.version],[T.pTimes,String(p.times)],...(mine.length?mine.map(m=>[T.machineCode(m.machine),state(m)]):[[T.pKey,FREE.includes(plug)?T.freeUse:T.pNoKey]])]),acts);
 }
 // lời báo thường nằm dưới tấm chi tiết, nên lỗi phải hiện ngay trong tấm
 function fail(e){

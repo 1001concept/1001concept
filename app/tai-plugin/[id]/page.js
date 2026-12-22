@@ -10,8 +10,8 @@ import d from '../detail.module.css';
 
 export const dynamic = 'force-dynamic';
 
-// Trang riêng của từng plugin (door, moulding): ảnh, giá, nút nhắn Zalo, điểm nổi bật, bước cài, nút tải
-const OWN = { door: '1001 Door', moulding: '1001 Moulding' };
+// Trang riêng của từng plugin (door, moulding, led): ảnh, giá, nút nhắn Zalo, điểm nổi bật, bước cài, nút tải
+const OWN = { door: '1001 Door', moulding: '1001 Moulding', led: '1001SMARTLED' };
 
 export async function generateMetadata({ params, searchParams }) {
   const { id } = await params;
@@ -26,13 +26,16 @@ export default async function Page({ params, searchParams }) {
   const t = TEXT[lang];
   const o = t.own[id];
   const u = t.detail;
+  const plugin = PLUGINS.find((p) => p.id === id);
+  const card = plugin[lang];
+  const free = plugin.free; // miễn phí: nút chính mở form tải thay cho nút Zalo
   const f = (await newest())[id];
-  const card = PLUGINS.find((p) => p.id === id)[lang];
   const zalo = `https://zalo.me/${site.zalo}`;
   const out = { target: '_blank', rel: 'noopener noreferrer' };
+  const main = free ? { href: `#tai-${o.anchor}` } : { href: zalo, ...out };
 
   return (
-    <main className={`${s.page} ${d.page}`} id={id === 'door' ? 'cua' : 'phao'}>
+    <main className={`${s.page} ${d.page}`} id={o.anchor}>
       <header className={d.head}>
         <div className={d.top}>
           <a href={`/${lang}`} className={d.logo}>
@@ -50,14 +53,16 @@ export default async function Page({ params, searchParams }) {
         <div className={d.wrap}>
           <section className={d.hero}>
             <div className={d.media}>
-              <img src={o.img} alt={o.imgAlt} />
+              {o.video
+                ? <video key={o.video} src={o.video} poster={o.img} aria-label={o.imgAlt} width="1120" height="630" controls playsInline preload="metadata" />
+                : <img src={o.img} alt={o.imgAlt} />}
             </div>
             <div className={d.info}>
               <h1>{OWN[id]}</h1>
               <p className={d.sub}>{o.tag}</p>
               <p className={d.desc}>{o.lead}</p>
-              <div className={d.plan}><span>{u.from}</span><b>{card.plan[1]}</b></div>
-              <a className={d.buy} href={zalo} {...out}>{card.buy}</a>
+              <div className={d.plan}><span>{card.plan[0]}</span><b>{card.plan[1]}</b></div>
+              <a className={d.buy} {...main}>{card.buy}</a>
               {card.trial && <a className={d.trial} href={zalo} {...out}>{card.trial}</a>}
             </div>
           </section>
@@ -88,10 +93,10 @@ export default async function Page({ params, searchParams }) {
             </ol>
           </section>
 
-          <div className={d.dlbar} id={id === 'door' ? 'tai-cua' : 'tai-phao'}>
-            <p><b>{u.pre}</b> – {u.preNote}</p>
+          <div className={d.dlbar} id={`tai-${o.anchor}`}>
+            <p><b>{free ? u.free : u.pre}</b> – {free ? u.freeNote : u.preNote}</p>
             <div className={d.dl}>
-              <Download own={f ? { version: f.version, mb: Math.max(0.1, f.size / 1048576) } : null} lang={lang} mode={id} name={OWN[id]} />
+              <Download own={f ? { version: f.version, mb: Math.max(0.1, f.size / 1048576) } : null} lang={lang} mode={id} name={OWN[id]} anchor={o.anchor} free={free} />
             </div>
           </div>
         </div>
@@ -99,8 +104,8 @@ export default async function Page({ params, searchParams }) {
 
       <div className={d.sticky}>
         <div>
-          <p><b>{OWN[id]}</b>{u.from} · {card.plan[1]}</p>
-          <a className={d.buy} href={zalo} {...out}>{card.buy}</a>
+          <p><b>{OWN[id]}</b>{card.plan[0]} · {card.plan[1]}</p>
+          <a className={d.buy} {...main}>{card.buy}</a>
         </div>
       </div>
     </main>

@@ -57,13 +57,13 @@ export default async function Page({ searchParams }) {
                     <b>{x.plan[1]}</b>
                   </p>
                   <div className={s.pair2}>
-                    <a className={s.cta} href={zalo} {...out}>{x.buy}</a>
+                    <a className={s.cta} {...(x.free ? { href: x.download.replace('#', `?lang=${lang}#`) } : { href: zalo, ...out })}>{x.buy}</a>
                     {x.group && site.zaloGroup && <a className={s.ghost} href={site.zaloGroup} {...out}>{t.store.group}</a>}
                   </div>
                   {x.trial && <a className={s.trial} href={zalo} {...out}>{x.trial}</a>}
                   <div className={s.links}>
                     <a href={x.detail.startsWith('/') ? `${x.detail}?lang=${lang}` : x.detail} {...(x.detail.startsWith('/') ? out : {})}>{t.store.detail}</a>
-                    {x.download && <a href={x.download.startsWith('/') ? `${x.download.replace('#', `?lang=${lang}#`)}` : x.download} {...(x.download.startsWith('/') ? out : {})}>{t.store.download}</a>}
+                    {x.download && !x.free && <a href={x.download.startsWith('/') ? `${x.download.replace('#', `?lang=${lang}#`)}` : x.download} {...(x.download.startsWith('/') ? out : {})}>{t.store.download}</a>}
                   </div>
                 </div>
               </article>

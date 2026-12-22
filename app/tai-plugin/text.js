@@ -9,7 +9,7 @@ export const TEXT = {
     langLabel: 'Ngôn ngữ',
     store: {
       h1: 'Plugin SketchUp',
-      lead: 'Công cụ 1001Concept làm cho chính đội thiết kế của mình. Mỗi key dùng cho một máy.',
+      lead: 'Công cụ 1001Concept làm cho chính đội thiết kế của mình. Có plugin miễn phí, plugin còn lại dùng key, mỗi key cho một máy.',
       group: 'Nhóm Zalo',
       detail: 'Xem chi tiết',
       download: 'Tải plugin',
@@ -21,7 +21,8 @@ export const TEXT = {
     },
     detail: {
       all: '← Tất cả plugin', does: 'Tính năng', need: 'Yêu cầu:', needText: 'Đã thử trên SketchUp 2022 · Windows', how: 'Cách cài',
-      pre: 'Tải plugin về cài trước', preNote: 'cài xong, nhập key được duyệt là dùng được.', from: '1 key cho 1 máy',
+      pre: 'Tải plugin về cài trước', preNote: 'cài xong, nhập key được duyệt là dùng được.',
+      free: 'Miễn phí', freeNote: 'điền thông tin để tải, cài xong là dùng được, không cần key.',
     },
     own: {
       door: {
@@ -61,6 +62,26 @@ export const TEXT = {
         imgAlt: 'Cửa sổ 1001 Moulding: thư viện mẫu, mặt cắt và công cụ vẽ phào thủ công',
         tag: 'Dựng phào chỉ theo cạnh, tự cắt góc',
         anchor: 'phao',
+      },
+      led: {
+        h2: 'Đặt đèn LED trong SketchUp chỉ với một lần bấm',
+        lead: '1001SMARTLED đặt đèn âm trần, đèn ống nổi, panel và đèn LED hắt vào đúng mặt bạn bấm. Thấy trước vị trí, mẫu đèn và nhiệt màu ngay khi rê chuột.',
+        points: [
+          ['8 mẫu đèn', 'Đèn âm trần tròn, vuông, đôi, chỉnh hướng, đèn ống nổi và panel. Phím trái phải để đổi mẫu, gõ số để đổi kích thước.'],
+          ['Tự khoét lỗ', 'Bấm vào trần, đèn âm trần tự khoét lỗ và nằm đúng mặt trần.'],
+          ['LED hắt một lần bấm', 'Đưa chuột gần cạnh nào, đèn hắt chạy hết cạnh đó: hắt trần, hắt dọc vách hay trong hốc tường.'],
+          ['5 mức nhiệt màu', 'Từ 2700K vàng ấm đến 6500K trắng lạnh. Phím lên xuống để đổi trước khi đặt.'],
+        ],
+        steps: [
+          ['Tải về', 'Bấm Tải miễn phí, điền họ tên, số điện thoại và email. File .rbz nằm trong thư mục Downloads.'],
+          ['Cài vào SketchUp', 'Vào Extensions > Extension Manager > Install Extension và chọn file .rbz.'],
+          ['Bấm là có đèn', 'Mở 1001SMARTLED từ thanh công cụ hoặc menu Extensions, bấm vào trần. Không cần key.'],
+        ],
+        tag: 'Đặt đèn LED và LED hắt bằng một lần bấm',
+        anchor: 'led',
+        video: '/images/plugin/smartled-vi.mp4',
+        img: '/images/plugin/smartled-the.webp',
+        imgAlt: 'Clip giới thiệu 1001SMARTLED: đặt đèn âm trần, LED hắt trần, hắt vách và đổi nhiệt màu',
       },
     },
     compare: {
@@ -116,6 +137,7 @@ export const TEXT = {
       doneRbz: 'File nằm trong thư mục Downloads. Cài đè trong Extension Manager rồi mở lại SketchUp.',
       howTo: 'Xem cách cài',
       why: 'Để lại thông tin để 1001Concept biết ai đang dùng và duyệt key cho bạn.',
+      whyFree: 'Plugin miễn phí, không cần key. Để lại thông tin để 1001Concept biết ai đang dùng và báo khi có bản mới.',
       name: 'Họ và tên',
       phone: 'Số điện thoại',
       email: 'Email',
@@ -156,7 +178,7 @@ export const TEXT = {
     langLabel: 'Language',
     store: {
       h1: 'SketchUp plugins',
-      lead: 'Tools 1001Concept builds for its own design team. Each key works on one computer.',
+      lead: 'Tools 1001Concept builds for its own design team. Some are free; the others use a key, one per computer.',
       group: 'Zalo group',
       detail: 'See details',
       download: 'Download plugin',
@@ -168,7 +190,8 @@ export const TEXT = {
     },
     detail: {
       all: '← All plugins', does: 'Features', need: 'Requires:', needText: 'Tested on SketchUp 2022 · Windows', how: 'How to install',
-      pre: 'Download and install first', preNote: 'once installed, enter your approved key and it works.', from: '1 key per computer',
+      pre: 'Download and install first', preNote: 'once installed, enter your approved key and it works.',
+      free: 'Free', freeNote: 'leave your details to download, install it and start using it. No key needed.',
     },
     own: {
       door: {
@@ -208,6 +231,26 @@ export const TEXT = {
         imgAlt: '1001 Moulding window: profile library, section and the draw-by-hand tool',
         tag: 'Run mouldings along edges, corners cut for you',
         anchor: 'phao',
+      },
+      led: {
+        h2: 'Place LED lighting in SketchUp with one click',
+        lead: '1001SMARTLED places downlights, surface cylinders, panels and cove LED on the face you click. Position, fixture and colour temperature are previewed as you hover.',
+        points: [
+          ['8 fixtures', 'Round, square, double and adjustable downlights, a surface cylinder and a panel. Left and right keys switch models, type a number to change the size.'],
+          ['Cuts its own hole', 'Click the ceiling: a recessed light cuts the opening and sits flush.'],
+          ['One-click cove light', 'Move near an edge and the LED runs the whole length: ceiling coves, along panels or inside niches.'],
+          ['5 colour temperatures', 'From warm 2700K to cool 6500K. Up and down keys change it before you place the light.'],
+        ],
+        steps: [
+          ['Download', 'Press Free download and enter your name, phone number and email. The .rbz file goes to your Downloads folder.'],
+          ['Install in SketchUp', 'Go to Extensions > Extension Manager > Install Extension and pick the .rbz file.'],
+          ['Click to light', 'Open 1001SMARTLED from the toolbar or the Extensions menu and click a ceiling. No key needed.'],
+        ],
+        tag: 'LED fixtures and cove light in one click',
+        anchor: 'led',
+        video: '/images/plugin/smartled-en.mp4',
+        img: '/images/plugin/smartled-the.webp',
+        imgAlt: '1001SMARTLED intro clip: placing downlights, cove light and wall wash, and changing colour temperature',
       },
     },
     compare: {
@@ -263,6 +306,7 @@ export const TEXT = {
       doneRbz: 'The file is in your Downloads folder. Install it over the old one in Extension Manager, then restart SketchUp.',
       howTo: 'See how to install',
       why: 'Leave your details so 1001Concept knows who is using the plugin and can approve your key.',
+      whyFree: 'This plugin is free and needs no key. Leave your details so 1001Concept knows who is using it and can tell you about new versions.',
       name: 'Full name',
       phone: 'Phone number',
       email: 'Email',

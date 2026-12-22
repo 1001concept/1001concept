@@ -109,8 +109,9 @@ const KEEP = 'tai1001';
 const size = (mb) => `${mb < 1 ? mb.toFixed(1).replace('.', ',') : Math.round(mb)} MB`;
 
 // mode 'door': bộ cài 1001 Door (một file .rbz); mặc định là bộ cài 1001 AI Render
-export function Download({ zip, rbz, own, lang, mode, name }) {
-  const isDoor = Boolean(mode); // plugin riêng (door, moulding): một file .rbz
+// anchor: mã khu vực của plugin riêng trên trang (cua, phao, led); free: miễn phí, không nhắc tới key
+export function Download({ zip, rbz, own, lang, mode, name, anchor, free }) {
+  const isDoor = Boolean(mode); // plugin riêng (door, moulding, led): một file .rbz
   const t = TEXT[lang].dl;
   useEffect(() => { document.documentElement.lang = lang; }, [lang]);
   const [kind, setKind] = useState(mode || 'zip');
@@ -126,7 +127,7 @@ export function Download({ zip, rbz, own, lang, mode, name }) {
     setPhone(/Android|iPhone|iPad/i.test(navigator.userAgent));
     // nút Tải plugin trên thẻ ở đầu trang trỏ tới #tai-bo-cai: mở luôn hộp tải
     const go = () => {
-      if (location.hash !== (isDoor ? `#tai-${mode === 'door' ? 'cua' : 'phao'}` : '#tai-bo-cai') || !box.current) return;
+      if (location.hash !== (isDoor ? `#tai-${anchor}` : '#tai-bo-cai') || !box.current) return;
       history.replaceState(null, '', location.pathname);
       open(mode || 'zip');
     };
@@ -223,11 +224,11 @@ export function Download({ zip, rbz, own, lang, mode, name }) {
           {done && (
             <div className={s.done}>
               <p>{kind === mode && mode ? t.doneOwn : kind === 'zip' ? t.doneZip : t.doneRbz}</p>
-              <button type="button" className={s.cta} onClick={() => { box.current.close(); document.getElementById(isDoor ? (mode === 'door' ? 'cua' : 'phao') : 'cai-dat').scrollIntoView(); }}>{t.howTo}</button>
+              <button type="button" className={s.cta} onClick={() => { box.current.close(); document.getElementById(isDoor ? anchor : 'cai-dat').scrollIntoView(); }}>{t.howTo}</button>
             </div>
           )}
           <form ref={form} hidden={done} method="post" action="/api/key/tai" encType="multipart/form-data" noValidate onSubmit={send}>
-            <p>{t.why}</p>
+            <p>{free ? t.whyFree : t.why}</p>
             {field('name', t.name, { maxLength: 50, autoComplete: 'name' })}
             {field('phone', t.phone, { type: 'tel', maxLength: 20, autoComplete: 'tel' })}
             {field('email', t.email, { type: 'email', maxLength: 100, autoComplete: 'email' })}

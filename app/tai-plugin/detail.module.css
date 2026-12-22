@@ -14,7 +14,7 @@
 .wrap { max-width: 1120px; margin: 0 auto; }
 .hero { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 28px clamp(32px, 5vw, 80px); align-items: start; }
 .media { border-radius: 8px; overflow: hidden; background: var(--ink); }
-.media img { display: block; width: 100%; height: auto; }
+.media img, .media video { display: block; width: 100%; height: auto; }
 .info { display: flex; flex-direction: column; gap: 16px; }
 .page .info h1 { font-size: clamp(2.4rem, 4vw, 3.6rem); line-height: 1.02; }
 .page .sub { font-family: var(--font-display); font-size: 1.35rem; color: var(--ink-muted); margin-top: -6px; }
@@ -42,7 +42,7 @@
 .steps span { color: var(--ink-muted); font-size: 0.97rem; line-height: 1.6; }
 
 .dlbar { margin-top: clamp(40px, 6vw, 72px); padding: clamp(22px, 3vw, 32px); border-radius: 8px; background: var(--ink); color: var(--bg); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; }
-.page .dlbar p { margin: 0; flex: 1 1 300px; color: rgba(239, 233, 223, 0.8); }
+.page .dlbar p:not(dialog p) { margin: 0; flex: 1 1 300px; color: rgba(239, 233, 223, 0.8); }
 .dlbar b { color: #fff; font-weight: 500; }
 .dl { flex: 0 0 auto; }
 .dl > div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 0; }

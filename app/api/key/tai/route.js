@@ -3,7 +3,7 @@ import { createReadStream } from 'node:fs';
 import { Readable } from 'node:stream';
 import { downloadReady, manifest, newest } from '@/lib/key-download';
 import { notify } from '@/lib/key-notify';
-import { PLUGINS, allow, change, cleanEmail, cleanName, cleanPhone, ipOf, json } from '@/lib/key-server';
+import { FREE, PLUGINS, allow, change, cleanEmail, cleanName, cleanPhone, ipOf, json } from '@/lib/key-server';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -42,7 +42,7 @@ export async function POST(req) {
   const saved = await change((all) => {
     if (!all[phone] && Object.keys(all).length >= 3000) return false;
     const own = String(form.get('kind'));
-    if (Object.hasOwn(PLUGINS, own)) {
+    if (Object.hasOwn(PLUGINS, own) || Object.hasOwn(FREE, own)) {
       // mỗi plugin riêng ghi riêng, không đè lên dòng của 1001 AI Render
       const before = all[phone]?.[own]?.version;
       const d = all[phone]?.[own];

@@ -2,6 +2,7 @@
 // - code: chữ viết tắt ở góc ảnh; img: ảnh 16:10 trong /public; plan: dòng gói và giá.
 // - buy: nút chính (để trống thì dùng Zalo), group: nút nhóm Zalo, trial: nút dùng thử.
 // - Chữ hiển thị có hai bản: vi và en.
+// - free: plugin miễn phí, không cần key nhưng phải điền thông tin mới tải được. File nằm trong bo-cai-mien-phi/, ra bản mới thì thay file.
 // - detail: link xem chi tiết; download: link tải ('#tai-bo-cai' mở hộp tải của 1001 AI Render).
 export const PLUGINS = [
   {
@@ -69,5 +70,26 @@ export const PLUGINS = [
     id: 'moulding',
     detail: '/tai-plugin/moulding',
     download: '/tai-plugin/moulding#tai-phao',
+  },
+  {
+    code: 'LED',
+    name: '1001SMARTLED',
+    img: '/images/plugin/smartled-the.webp',
+    free: true,
+    vi: {
+      text: 'Bấm vào trần là có đèn, tự khoét lỗ. Đèn LED hắt trần, hắt vách chạy hết cạnh chỉ với một lần bấm.',
+      alt: 'Trần giật cấp có LED hắt, đèn âm trần và panel tạo bằng 1001SMARTLED',
+      plan: ['Không cần key', 'Miễn phí'],
+      buy: 'Tải miễn phí',
+    },
+    en: {
+      text: 'Click the ceiling and the light is in, hole cut. Cove and wall-wash LED runs a whole edge in one click.',
+      alt: 'Dropped ceiling with cove light, downlights and a panel made with 1001SMARTLED',
+      plan: ['No key needed', 'Free'],
+      buy: 'Free download',
+    },
+    id: 'led',
+    detail: '/tai-plugin/led',
+    download: '/tai-plugin/led#tai-led',
   },
 ];

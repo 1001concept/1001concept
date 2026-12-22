@@ -65,6 +65,7 @@ export async function POST(req) {
   // Thêm máy bằng tay: dành cho máy chưa gửi được yêu cầu (mạng chặn). Ghi như máy đã được duyệt.
   if (b.action === 'add') {
     const plain = cleanMachine(b.machine);
+    if (b.plugin && !Object.hasOwn(PLUGINS, String(b.plugin))) return json(400, { error: 'bad_request' }); // plugin miễn phí không cấp key
     const kind = b.plugin && Object.hasOwn(PLUGINS, String(b.plugin)) ? `${b.plugin}:` : '';
     const name = cleanName(b.name);
     const phone = b.phone ? cleanPhone(b.phone) : '';
