@@ -3,7 +3,7 @@ import { FREE, PLUGINS, TERMS, allow, change, cleanMachine, cleanName, cleanPhon
 
 import { BANKS, PRO, cleanBank, cleanCode, endHold, grantPro, secondOf, takeBackPro } from '@/lib/don-hang';
 import { boardAdmin, closed, kick, kickAll, rank } from '@/lib/bxh';
-import { give, spend } from '@/lib/qua';
+import { give, onTrial, spend } from '@/lib/qua';
 import { cleanId, listAsks, reply } from '@/lib/cau-hoi';
 import { cleanId as cleanIdeaId, dropImages, listIdeas } from '@/lib/gop-y';
 import { newest } from '@/lib/key-download';
@@ -13,7 +13,7 @@ export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 const list = (all) =>
-  Object.entries(all).map(([machine, m]) => ({ machine, ...m, expired: m.status === 'ok' && expired(m) }));
+  Object.entries(all).map(([machine, m]) => ({ machine, ...m, expired: m.status === 'ok' && expired(m), thu: onTrial(m) }));
 
 const people = (all) => Object.entries(all).map(([phone, p]) => ({ phone, ...p }));
 

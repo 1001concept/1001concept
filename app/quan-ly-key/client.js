@@ -12,6 +12,7 @@ vi:{terms:['3 ngày','7 ngày','30 ngày','90 ngày','6 tháng','1 năm','Không
  state:{wait:'đang chờ duyệt',ok:'đang dùng',off:'đã dừng'},
  title:{wait:n=>n?n+' máy đang chờ duyệt':'Không có ai đang chờ',ok:n=>n+' máy đang dùng',off:n=>n+' máy đã dừng',dl:n=>n+' người đã tải'},
  sub:{wait:n=>n?'Chạm vào tên để xem kỹ trước khi duyệt.':'Khi có người xin key, họ hiện ở đây.',ok:(n,low)=>low?low+' máy sẽ hết hạn trong 3 ngày tới.':n?'Không máy nào sắp hết hạn.':'',off:()=>'Gồm máy bị thu hồi và máy hết hạn.',dl:()=>'Thông tin người dùng để lại khi tải bộ cài.'},
+ trial:'Dùng thử',trialTitle:n=>n+' máy đang dùng thử',trialSub:'Dùng thử Pro 3 ngày. Người sắp hết hạn nằm trên cùng.',fTrial:'Bắt đầu dùng thử',
  endless:n=>n+' máy có key không hạn',endlessSet:'Đặt ngày hết hạn',done:'Xong',multi:'Chọn nhiều',
  notFound:['Không tìm thấy ai','Thử tên, số điện thoại hoặc mã máy khác.'],
  empty:{wait:['Đã duyệt hết','Gửi link tải để mọi người cài và xin key.'],ok:['Chưa có máy nào','Duyệt người đang chờ để họ bắt đầu dùng.'],off:['Chưa có máy nào bị dừng','Máy bị thu hồi hoặc hết hạn sẽ nằm ở đây.'],dl:['Chưa có ai tải','Gửi link tải để bắt đầu.']},
@@ -71,6 +72,7 @@ en:{terms:['3 days','7 days','30 days','90 days','6 months','1 year','No limit']
  state:{wait:'waiting for approval',ok:'in use',off:'stopped'},
  title:{wait:n=>n?n+(n===1?' machine waiting':' machines waiting'):'No one is waiting',ok:n=>n+(n===1?' machine in use':' machines in use'),off:n=>n+(n===1?' machine stopped':' machines stopped'),dl:n=>n+(n===1?' person downloaded':' people downloaded')},
  sub:{wait:n=>n?'Tap a name to check the details before approving.':'When someone asks for a key, they show up here.',ok:(n,low)=>low?low+(low===1?' machine expires':' machines expire')+' in the next 3 days.':n?'No machine is about to expire.':'',off:()=>'Includes revoked and expired machines.',dl:()=>'Details people left when downloading the installer.'},
+ trial:'Trial',trialTitle:n=>n+(n===1?' computer':' computers')+' on trial',trialSub:'3-day Pro trial. Those ending soonest are at the top.',fTrial:'Trial started',
  endless:n=>n+(n===1?' machine has':' machines have')+' no end date',endlessSet:'Set end date',done:'Done',multi:'Select',
  notFound:['No one found','Try another name, phone number or machine code.'],
  empty:{wait:['All approved','Send the download link so people can install and ask for a key.'],ok:['No machines yet','Approve people who are waiting so they can start.'],off:['No stopped machines','Revoked or expired machines appear here.'],dl:['No downloads yet','Send the download link to get started.']},
@@ -235,7 +237,16 @@ function shown(){
   if(hoi())return asks.filter(a=>!!a.done===(tab==='ok')&&(!q||plain(a.q+' '+a.who.map(w=>w.name+' '+w.machine).join(' ')).includes(q)||digits.length>5&&a.who.some(w=>w.phone.includes(digits)))).sort((a,b)=>tab==='ok'?b.done.localeCompare(a.done):b.last.localeCompare(a.last));
   if(sell())return bought(tab).filter(o=>hit(o,o.code)).sort((a,b)=>tab==='ok'?b.paid.localeCompare(a.paid):(b.said||'').localeCompare(a.said||'')||b.at.localeCompare(a.at));
   const order={wait:(a,b)=>(a.asked||'').localeCompare(b.asked||''),ok:(a,b)=>(a.until||'9').localeCompare(b.until||'9')||a.name.localeCompare(b.name,'vi'),off:(a,b)=>(b.stopped||b.until||'').localeCompare(a.stopped||a.until||'')};
-  return mach().filter(m=>group(m)===tab&&hit(m,m.machine)).sort(order[tab]);
+  return (onlyTrial&&tab==='ok'&&plug==='air'?trials():mach()).filter(m=>group(m)===tab&&hit(m,m.machine)).sort(order[tab]);
+}
+// Lọc riêng máy đang dùng thử Pro, chỉ có ở tab Đang dùng của 1001 AI Render
+let onlyTrial=false;
+const trials=()=>plug==='air'&&tab==='ok'?mach().filter(m=>group(m)==='ok'&&m.thu):[];
+function trialBar(){
+  const n=trials().length;let b=$('#trial');
+  if(!n)onlyTrial=false;
+  if(!b){b=el('div',null,'wrap');b.id='trial';b.append(btn(null,'chip',()=>{onlyTrial=!onlyTrial;draw()}));$('.find').after(b)}
+  b.hidden=!n;b.firstChild.setAttribute('aria-pressed',onlyTrial);b.firstChild.replaceChildren(el('span',T.trial),el('i',String(n)));
 }
 const twins=m=>mach().filter(o=>o.machine!==m.machine&&group(o)!=='off'&&plain(o.name)===plain(m.name));
 const state=m=>T.state[group(m)];
@@ -258,6 +269,7 @@ function draw(){
   const W=two()&&tab!=='dl'?S:T;
   $('#title').textContent=W.title[tab](n[tab]);
   $('#sub').textContent=W.sub[tab](n[tab],sell()?due:low);
+  trialBar();if(onlyTrial){$('#title').textContent=T.trialTitle(trials().length);$('#sub').textContent=T.trialSub}
   const rows=shown();
   if(tab==='dl'||two()||!rows.length)multi=false;
   picked=new Set([...picked].filter(k=>multi&&rows.some(m=>m.machine===k)));
@@ -404,7 +416,7 @@ function board(list){
 }
 $('#bxhb').onclick=async()=>{$('#more').close();try{board((await api({action:'bxh'})).bxh)}catch(e){fail(e)}};
 function row(m){
-  const li=el('li'),b=btn(null,'who'),t=el('span');t.append(el('b',m.name));
+  const li=el('li'),b=btn(null,'who'),t=el('span');t.append(el('b',m.name));if(m.thu&&tab!=='dl')t.firstChild.append(' ',el('i',T.trial,'tag'));
   if(tab==='dl'){
     const mine=mach().filter(x=>x.phone===m.phone);
     t.append(el('small',tel(m.phone)),el('small',mine.length?mine.length>1?T.machinesAsked(mine.length):T.machineState(state(mine[0])):sell()?bought('ok').some(o=>o.phone===m.phone)?T.sell.bought:T.sell.before:FREE.includes(plug)?T.freeUse:T.noKeyYet));
@@ -477,6 +489,7 @@ function machine(m){
   if(g==='wait')info.push([T.fAsked,when(m.asked)]);
   else info.push([T.fTerm,m.until?T.toEnd(vn(m.until)):T.noLimit]);
   if(g==='ok'&&m.until)info.push([T.fLeft,daysLeft(m)>0?T.days(daysLeft(m)):T.endsToday]);
+  if(m.thu)info.push([T.fTrial,when(m.trial)]);
   if(g==='ok')info.push([T.fLast,m.seen?when(m.seen):T.noKeyGot]);
   if(m.status==='stopped')info.push([T.fStopped,when(m.stopped)]);
   open(m.name,

@@ -61,6 +61,12 @@ body:has(>#app[hidden]){background:var(--ink)}
 #tip p{font-size:15px}
 #tip button{background:var(--brass);color:#fff;padding:0 18px;flex:none}
 
+#trial{padding-top:6px;padding-bottom:4px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--edge);border-radius:22px;background:var(--card);font-size:15px}
+.chip i{font:600 12px/19px BeVN,sans-serif;min-width:19px;border-radius:10px;background:var(--brass);color:#fff;padding:0 5px;text-align:center}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.tag{display:inline-block;font:600 12px/20px BeVN,sans-serif;padding:0 8px;border-radius:10px;background:#f1e7d8;color:var(--brass);vertical-align:2px;white-space:nowrap}
+
 /* danh sách */
 ul{list-style:none;padding:0}
 #list{padding-bottom:128px}
