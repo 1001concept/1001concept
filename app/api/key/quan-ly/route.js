@@ -5,6 +5,7 @@ import { BANKS, PRO, cleanBank, cleanCode, endHold, grantPro, secondOf, takeBack
 import { boardAdmin, closed, kick, kickAll, rank } from '@/lib/bxh';
 import { give, spend } from '@/lib/qua';
 import { cleanId, listAsks, reply } from '@/lib/cau-hoi';
+import { cleanId as cleanIdeaId, dropImages, listIdeas } from '@/lib/gop-y';
 import { newest } from '@/lib/key-download';
 import { cleanSub, publicKey, push, subscribe, unsubscribe } from '@/lib/key-push';
 
@@ -50,8 +51,8 @@ export async function POST(req) {
   }
   if (!signedIn(req)) return json(401, { error: 'login' });
   if (b.action === 'logout') return json(200, { ok: true }, { 'Set-Cookie': sessionCookie(req, true) });
-  if (b.action === 'backup') return json(200, { at: new Date().toISOString(), may: await readAll(), nguoi: await readAll('nguoi'), don: await readAll('don'), nganHang: await readAll('ngan-hang'), cauHoi: await readAll('cau-hoi'), bxh: await readAll('bxh'), uuDai: await readAll('uu-dai') });
-  if (b.action === 'list') return json(200, { list: list(await readAll()), people: people(await readAll('nguoi')), orders: orders(await readAll('don')), bank: await readAll('ngan-hang'), banks: BANKS, asks: await asks() });
+  if (b.action === 'backup') return json(200, { at: new Date().toISOString(), may: await readAll(), nguoi: await readAll('nguoi'), don: await readAll('don'), nganHang: await readAll('ngan-hang'), cauHoi: await readAll('cau-hoi'), bxh: await readAll('bxh'), uuDai: await readAll('uu-dai'), gopY: await readAll('gop-y') });
+  if (b.action === 'list') return json(200, { list: list(await readAll()), people: people(await readAll('nguoi')), orders: orders(await readAll('don')), bank: await readAll('ngan-hang'), banks: BANKS, asks: await asks(), ideas: listIdeas(await readAll('gop-y')) });
 
   // Bảng xếp hạng Xây tháp: xem tháng này và tháng trước, loại máy có điểm không thật
   if (b.action === 'bxh' || b.action === 'bxh-loai') {
@@ -108,6 +109,21 @@ export async function POST(req) {
       return true;
     }, 'cau-hoi'));
     return ok ? json(200, { asks: await asks() }) : json(400, { error: 'bad_request' });
+  }
+
+  // Góp ý từ trang /gop-y: đánh dấu đã xử lý, mở lại, xóa kèm ảnh
+  if (['idea-done', 'idea-open', 'idea-drop'].includes(b.action)) {
+    const id = cleanIdeaId(b.id);
+    let gone = 0;
+    const ok = id && (await change((all) => {
+      if (!Object.hasOwn(all, id)) return false;
+      if (b.action === 'idea-done') all[id].done = new Date().toISOString();
+      if (b.action === 'idea-open') delete all[id].done;
+      if (b.action === 'idea-drop') { gone = all[id].images || 0; delete all[id]; }
+      return true;
+    }, 'gop-y'));
+    if (gone) await dropImages(id, gone);
+    return ok ? json(200, { ideas: listIdeas(await readAll('gop-y')) }) : json(400, { error: 'bad_request' });
   }
 
   // Đơn mua: xác nhận đã nhận tiền, bỏ xác nhận, xóa đơn chưa trả, cho tải lại, cho đổi máy

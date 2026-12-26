@@ -2,7 +2,7 @@
 // Nằm trong String.raw nên không được dùng dấu nháy ngược hay dấu $ liền ngoặc nhọn ở trong.
 export const JS = String.raw`
 const $=s=>document.querySelector(s);
-let data=[],people=[],orders=[],asks=[],bank={},banks={},plug='air',tab='wait',multi=false,picked=new Set(),last='',timer,msgTimer;
+let data=[],people=[],orders=[],asks=[],ideas=[],bank={},banks={},plug='air',tab='wait',multi=false,picked=new Set(),last='',timer,msgTimer;
 // ── Chữ của app, hai ngôn ngữ. Thêm chữ mới: thêm vào cả vi và en. ──
 const L={
 vi:{terms:['3 ngày','7 ngày','30 ngày','90 ngày','6 tháng','1 năm','Không hạn'],do:{wait:'Duyệt',ok:'Gia hạn',off:'Cấp lại'},
@@ -36,6 +36,12 @@ vi:{terms:['3 ngày','7 ngày','30 ngày','90 ngày','6 tháng','1 năm','Không
  bellOn:'Máy này sẽ báo khi có người tải hoặc xin key',bellOff:'Máy này chưa nhận thông báo',
  blocked:'Máy đang chặn thông báo. Mở cài đặt thông báo của app để cho phép.',pushOk:'Đã bật. Một thông báo thử đang tới máy này.',pushNoTest:'Đã bật nhưng chưa gửi được thông báo thử.',pushFail:'Không bật được thông báo.',
  copied:'Đã chép link tải. Dán vào nhóm chat của công ty.',copyFail:'Không chép được. Thử lại.',backedUp:'Đã tải bản sao lưu. Cất file này ở nơi an toàn.',
+ gop:{tabs:['Chưa xử lý','Đã xử lý'],
+  title:{wait:n=>n?n+' góp ý chưa xử lý':'Không còn góp ý nào chờ',ok:n=>n+' góp ý đã xử lý'},
+  sub:{wait:n=>n?'Gửi từ trang 1001concept.com/gop-y. Chạm vào để đọc và xem ảnh.':'Góp ý gửi từ 1001concept.com/gop-y sẽ hiện ở đây.',ok:()=>'Các góp ý bạn đã xem xong.'},
+  empty:{wait:['Không có góp ý nào','Khi có người gửi, bạn sẽ nhận thông báo.'],ok:['Chưa xử lý góp ý nào','Góp ý đánh dấu đã xử lý sẽ nằm ở đây.']},
+  kind:{loi:'Báo lỗi',them:'Thêm tính năng',khac:'Góp ý khác'},imgs:n=>n+' ảnh',anon:'Không để tên',img:n=>'Mở ảnh '+n,
+  fKind:'Loại',fName:'Người gửi',fContact:'Liên hệ',fAt:'Gửi lúc',copy:'Chép để hỏi Claude',done:'Đánh dấu đã xử lý',okDone:'Đã chuyển sang mục Đã xử lý.',reopen:'Mở lại',sureOpen:'Xác nhận mở lại',okOpen:'Đã mở lại.',drop:'Xóa góp ý',sureDrop:'Xác nhận xóa',okDrop:'Đã xóa góp ý và ảnh.'},
  hoi:{tabs:['Chưa xử lý','Đã xử lý'],
   title:{wait:n=>n?n+' câu chưa có trả lời':'Không còn câu nào chờ',ok:n=>n+' câu đã xử lý'},
   sub:{wait:n=>n?'Trợ lý trong plugin chưa trả lời được. Chạm vào để xem hướng xử lý.':'Câu trợ lý chưa trả lời được sẽ hiện ở đây.',ok:()=>'Câu dùng chung được trợ lý trả lời trên mọi máy.'},
@@ -89,6 +95,12 @@ en:{terms:['3 days','7 days','30 days','90 days','6 months','1 year','No limit']
  bellOn:'This device alerts you when someone downloads or asks for a key',bellOff:'This device does not get notifications',
  blocked:'Notifications are blocked on this device. Allow them in the app\'s notification settings.',pushOk:'Turned on. A test notification is on its way.',pushNoTest:'Turned on, but the test notification could not be sent.',pushFail:'Could not turn on notifications.',
  copied:'Download link copied. Paste it into the team chat.',copyFail:'Could not copy. Try again.',backedUp:'Backup downloaded. Keep this file somewhere safe.',
+ gop:{tabs:['Open','Handled'],
+  title:{wait:n=>n?n+(n===1?' open message':' open messages'):'No open feedback',ok:n=>n+' handled'},
+  sub:{wait:n=>n?'Sent from 1001concept.com/gop-y. Tap one to read it and see the images.':'Feedback sent from 1001concept.com/gop-y appears here.',ok:()=>'Feedback you have finished with.'},
+  empty:{wait:['No feedback','You get a notification when someone sends some.'],ok:['Nothing handled yet','Feedback you mark as handled appears here.']},
+  kind:{loi:'Bug',them:'Feature request',khac:'Other'},imgs:n=>n+(n===1?' image':' images'),anon:'No name left',img:n=>'Open image '+n,
+  fKind:'Type',fName:'From',fContact:'Contact',fAt:'Sent at',copy:'Copy to ask Claude',done:'Mark as handled',okDone:'Moved to Handled.',reopen:'Reopen',sureOpen:'Confirm reopen',okOpen:'Reopened.',drop:'Delete feedback',sureDrop:'Confirm delete',okDrop:'Feedback and images deleted.'},
  hoi:{tabs:['Open','Handled'],
   title:{wait:n=>n?n+(n===1?' question without an answer':' questions without an answer'):'No open questions',ok:n=>n+' handled'},
   sub:{wait:n=>n?'The plugin assistant could not answer. Tap one to see what to do.':'Questions the assistant cannot answer appear here.',ok:()=>'Shared answers are used by the assistant on every machine.'},
@@ -159,7 +171,7 @@ function show(inside){
 async function load(quiet){
   try{
     const j=await api({action:'list'}),first=$('#app').hidden,s=JSON.stringify(j)+now();
-    data=j.list;people=j.people;orders=j.orders||[];asks=j.asks||[];bank=j.bank||{};banks=j.banks||{};
+    data=j.list;people=j.people;orders=j.orders||[];asks=j.asks||[];ideas=j.ideas||[];bank=j.bank||{};banks=j.banks||{};
     if(first){show(true);setup().catch(()=>{})}
     if(first||s!==last)draw(); // không vẽ lại khi không có gì mới, để khỏi mất chỗ đang chạm
     last=s;
@@ -168,14 +180,16 @@ async function load(quiet){
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('#app').hidden)load(true)});
 
 // Mỗi plugin một mục riêng: máy xin key Door có mã bắt đầu bằng 'door:', người tải Door có mục 'door'
-const PLUGS=[['air','1001 AI Render'],['pro','Đơn Pro 1001 AI Render'],['hoi','Khách hỏi trợ lý'],['door','1001 Door'],['moulding','1001 Moulding'],['led','1001SMARTLED'],['ceiling','1001 SmartCeiling']];
+const PLUGS=[['air','1001 AI Render'],['pro','Đơn Pro 1001 AI Render'],['hoi','Khách hỏi trợ lý'],['gopy','Góp ý và báo lỗi'],['door','1001 Door'],['moulding','1001 Moulding'],['led','1001SMARTLED'],['ceiling','1001 SmartCeiling']];
 const FREE=['door','moulding']; // miễn phí: chỉ có danh sách người tải, không có key
 const PAID=['led','ceiling','pro']; // bán trả một lần: có đơn mua và danh sách người tải, không có key
 const sell=()=>PAID.includes(plug);
 const hoi=()=>plug==='hoi'; // câu khách hỏi mà trợ lý trong plugin chưa trả lời được
-const two=()=>sell()||hoi(); // mục chỉ có hai tab: chờ và xong
+const gop=()=>plug==='gopy'; // góp ý gửi từ trang /gop-y
+const note=()=>hoi()||gop();
+const two=()=>sell()||note(); // mục chỉ có hai tab: chờ và xong
 const bought=(t,p)=>orders.filter(o=>o.plugin===(p||plug)&&!!o.paid===(t==='ok'));
-const todo=p=>p==='hoi'?asks.filter(a=>!a.done).length:PAID.includes(p)?bought('wait',p).filter(o=>o.said).length:mach(p).filter(m=>group(m)==='wait').length;
+const todo=p=>p==='hoi'?asks.filter(a=>!a.done).length:p==='gopy'?ideas.filter(a=>!a.done).length:PAID.includes(p)?bought('wait',p).filter(o=>o.said).length:mach(p).filter(m=>group(m)==='wait').length;
 const money=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'.')+'đ';
 const kindOf=m=>m.machine.includes(':')?m.machine.split(':')[0]:'air';
 const mach=p=>FREE.includes(p||plug)?[]:data.filter(m=>kindOf(m)===(p||plug));
@@ -217,6 +231,7 @@ function shown(){
   const q=plain($('#q').value.trim()),digits=q.replace(/\s/g,'');
   const hit=(x,id)=>!q||plain(x.name+' '+id+' '+(x.email||'')).includes(q)||(x.phone||'').includes(digits);
   if(tab==='dl')return folks().filter(p=>hit(p,'')).sort((a,b)=>b.last.localeCompare(a.last));
+  if(gop())return ideas.filter(a=>!!a.done===(tab==='ok')&&(!q||plain(a.text+' '+a.name+' '+a.contact).includes(q))).sort((a,b)=>tab==='ok'?b.done.localeCompare(a.done):b.at.localeCompare(a.at));
   if(hoi())return asks.filter(a=>!!a.done===(tab==='ok')&&(!q||plain(a.q+' '+a.who.map(w=>w.name+' '+w.machine).join(' ')).includes(q)||digits.length>5&&a.who.some(w=>w.phone.includes(digits)))).sort((a,b)=>tab==='ok'?b.done.localeCompare(a.done):b.last.localeCompare(a.last));
   if(sell())return bought(tab).filter(o=>hit(o,o.code)).sort((a,b)=>tab==='ok'?b.paid.localeCompare(a.paid):(b.said||'').localeCompare(a.said||'')||b.at.localeCompare(a.at));
   const order={wait:(a,b)=>(a.asked||'').localeCompare(b.asked||''),ok:(a,b)=>(a.until||'9').localeCompare(b.until||'9')||a.name.localeCompare(b.name,'vi'),off:(a,b)=>(b.stopped||b.until||'').localeCompare(a.stopped||a.until||'')};
@@ -229,14 +244,14 @@ function draw(){
   plugBar();
   if(FREE.includes(plug))tab='dl';
   if(two()&&tab==='off')tab='wait';
-  const S=hoi()?T.hoi:T.sell;
+  const S=hoi()?T.hoi:gop()?T.gop:T.sell;
   $('nav').style.display=FREE.includes(plug)?'none':'';$('#addm').style.display=FREE.includes(plug)||two()?'none':'';
-  $('nav [data-t=off]').style.display=two()?'none':'';$('nav [data-t=dl]').style.display=plug==='pro'||hoi()?'none':'';if((plug==='pro'||hoi())&&tab==='dl')tab='wait';
-  $('nav>div').style.gridTemplateColumns=plug==='pro'||hoi()?'repeat(2,1fr)':sell()?'repeat(3,1fr)':'';
+  $('nav [data-t=off]').style.display=two()?'none':'';$('nav [data-t=dl]').style.display=plug==='pro'||note()?'none':'';if((plug==='pro'||note())&&tab==='dl')tab='wait';
+  $('nav>div').style.gridTemplateColumns=plug==='pro'||note()?'repeat(2,1fr)':sell()?'repeat(3,1fr)':'';
   $('nav [data-t=wait] b').textContent=two()?S.tabs[0]:T.html.tabs[0];$('nav [data-t=ok] b').textContent=two()?S.tabs[1]:T.html.tabs[1];
   const n={wait:0,ok:0,off:0,dl:folks().length};mach().forEach(m=>n[group(m)]++);
   if(sell()){n.wait=bought('wait').length;n.ok=bought('ok').length}
-  if(hoi()){n.wait=todo('hoi');n.ok=asks.length-n.wait}
+  if(note()){n.wait=todo(plug);n.ok=(gop()?ideas:asks).length-n.wait}
   for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-selected',b.dataset.t===tab);
   const due=todo(plug);$('#badge').textContent=due>99?'99+':due;$('#badge').hidden=!due;
   const low=mach().filter(m=>group(m)==='ok'&&soon(m)).length;
@@ -247,7 +262,7 @@ function draw(){
   if(tab==='dl'||two()||!rows.length)multi=false;
   picked=new Set([...picked].filter(k=>multi&&rows.some(m=>m.machine===k)));
   $('#multi').hidden=tab==='dl'||two()||(rows.length<2&&!multi);$('#multi').setAttribute('aria-pressed',multi);$('#multi').textContent=multi?T.done:T.multi;
-  $('#list').replaceChildren(...rows.map(hoi()?askRow:sell()&&tab!=='dl'?orderRow:row));
+  $('#list').replaceChildren(...rows.map(hoi()?askRow:gop()?ideaRow:sell()&&tab!=='dl'?orderRow:row));
   // Pro có thời hạn: gom sẵn các máy còn key không hạn để đặt ngày hết hạn một lượt
   const endless=plug==='air'&&tab==='ok'&&!multi&&!$('#q').value?rows.filter(m=>!m.until):[];
   if(endless.length){const li=el('li'),t=el('span',null,'who');t.append(el('b',T.endless(endless.length)));
@@ -256,7 +271,7 @@ function draw(){
   if(!rows.length){
     const t=q?T.notFound:W.empty[tab];
     none.append(el('b',t[0]),t[1]);
-    if(!q&&!hoi()&&(tab==='wait'||tab==='dl'))none.append(el('br'),btn(T.copyLink,'cta',copyLink));
+    if(!q&&!note()&&(tab==='wait'||tab==='dl'))none.append(el('br'),btn(T.copyLink,'cta',copyLink));
   }
   if(sell()&&!bank.account&&!q){none.hidden=false;none.append(el('p',T.sell.noBank,'alert'),btn(T.sell.setBank,'cta',bankForm))}
   bar();
@@ -292,6 +307,24 @@ function askOpen(a){
   else acts.append(btn(s.done,'ghost',e=>act('ask-done',s.okDone)(e.currentTarget)));
   acts.append(danger(s.drop,s.sureDrop,act('ask-drop',s.okDrop)));
   open(a.q,reach(w.phone,''),facts([[s.fWho,a.who.map(asker).slice(0,5).join(', ')],[T.fMachine,w.machine],[s.fWhy,s.why[a.why]],[s.fPlan,a.plan==='pro'?'Pro':'Classic'],[s.fVer,a.version||'?'],[s.fSu,a.su||'?'],[s.fAt,when(a.last)],...(a.done?[[s.fDone,when(a.done)]]:[])]),el('h3',s.how),ul,f,acts);
+}
+function ideaRow(a){
+  const s=T.gop,li=el('li'),b=btn(null,'who',()=>ideaOpen(a)),t=el('span');
+  t.append(el('b',a.text.length>90?a.text.slice(0,90)+'...':a.text),el('small',(a.name||s.anon)+' · '+when(a.done||a.at)),el('small',s.kind[a.kind]+(a.images?', '+s.imgs(a.images):'')));
+  b.append(t,icon('go'));li.append(b);return li;
+}
+function ideaOpen(a){
+  const s=T.gop,acts=el('div',null,'acts'),pics=a.images?el('div',null,'pics'):null;
+  for(let i=0;i<(a.images||0);i++){const l=el('a'),m=el('img');l.href=m.src='/api/key/gop-y?anh='+a.id+'-'+i;l.target='_blank';l.rel='noopener';m.alt=s.img(i+1);l.append(m);pics.append(l)}
+  const act=(action,done)=>async b=>{b.disabled=true;try{ideas=(await api({action,id:a.id})).ideas;sheet.close();say(done);draw()}catch(e){b.disabled=false;fail(e)}};
+  acts.append(btn(s.copy,'ghost',async()=>{
+    // không kèm tên hay cách liên hệ
+    const t=['Khách góp ý 1001 AI Render ('+s.kind[a.kind]+'):',a.text,'Bản plugin '+(a.version||'?')+', SketchUp '+(a.su||'?')+(a.images?', có '+a.images+' ảnh kèm trong app Duyệt key':'')].join('\n');
+    try{await navigator.clipboard.writeText(t);sheet.close();say(T.hoi.copied)}catch{say(T.copyFail,true)}
+  }));
+  if(a.done)acts.append(danger(s.reopen,s.sureOpen,act('idea-open',s.okOpen)));else acts.append(btn(s.done,'cta',e=>act('idea-done',s.okDone)(e.currentTarget)));
+  acts.append(danger(s.drop,s.sureDrop,act('idea-drop',s.okDrop)));
+  open(s.kind[a.kind],el('p',a.text,'said'),pics,facts([[s.fName,a.name||s.anon],[s.fContact,a.contact||'?'],[T.hoi.fVer,a.version||'?'],[T.hoi.fSu,a.su||'?'],[s.fAt,when(a.at)]]),acts);
 }
 function orderRow(o){
   const li=el('li'),b=btn(null,'who',()=>order(o)),t=el('span');

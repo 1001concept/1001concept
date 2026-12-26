@@ -179,6 +179,8 @@ dialog::backdrop{background:#1a1816a6;animation:fade .2s}
 .traoOk{font-weight:600;margin:4px 0 14px}
 .bad.trao{color:var(--brass);font-weight:600}
 .bxhR{display:grid;gap:4px;justify-items:start;padding:12px 0;border-bottom:1px solid var(--line)}.bxhR .reach{margin-top:4px}.bxhR .meta{margin:0}
+.said{white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0 14px}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:0 0 14px}.pics img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border:1px solid var(--line);border-radius:8px}
 .langrow{cursor:default}
 nav button b{font-weight:inherit}
 
