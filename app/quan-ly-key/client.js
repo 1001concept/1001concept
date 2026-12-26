@@ -2,17 +2,17 @@
 // Nằm trong String.raw nên không được dùng dấu nháy ngược hay dấu $ liền ngoặc nhọn ở trong.
 export const JS = String.raw`
 const $=s=>document.querySelector(s);
-let data=[],people=[],orders=[],bank={},banks={},plug='air',tab='wait',multi=false,picked=new Set(),last='',timer,msgTimer;
+let data=[],people=[],orders=[],asks=[],bank={},banks={},plug='air',tab='wait',multi=false,picked=new Set(),last='',timer,msgTimer;
 // ── Chữ của app, hai ngôn ngữ. Thêm chữ mới: thêm vào cả vi và en. ──
 const L={
 vi:{terms:['3 ngày','7 ngày','30 ngày','90 ngày','6 tháng','1 năm','Không hạn'],do:{wait:'Duyệt',ok:'Gia hạn',off:'Cấp lại'},
  today:' hôm nay',onDay:' ngày ',noLimit:'Không hạn',daysLeft:n=>'Còn '+n+' ngày',endsToday:'Hết hôm nay',
- err:{password:'Mật khẩu không đúng.',limit:'Thử quá nhiều lần. Chờ 10 phút rồi thử lại.',login:'Phiên đã hết. Đăng nhập lại.',no_phone:'Số điện thoại chưa đúng.',bank:'Kiểm tra lại: chọn ngân hàng, số tài khoản và tên chủ tài khoản.'},
+ err:{code:'Mã cần từ 4 đến 16 chữ hoặc số, không dấu.',password:'Mật khẩu không đúng.',limit:'Thử quá nhiều lần. Chờ 10 phút rồi thử lại.',login:'Phiên đã hết. Đăng nhập lại.',no_phone:'Số điện thoại chưa đúng.',given:'Máy này đã nhận món quà đó rồi, hoặc đang bị dừng key.',bank:'Kiểm tra lại: chọn ngân hàng, số tài khoản và tên chủ tài khoản.'},
  offline:'Không kết nối được. Kiểm tra mạng rồi thử lại.',server:'Máy chủ báo lỗi. Thử lại sau.',
  state:{wait:'đang chờ duyệt',ok:'đang dùng',off:'đã dừng'},
  title:{wait:n=>n?n+' máy đang chờ duyệt':'Không có ai đang chờ',ok:n=>n+' máy đang dùng',off:n=>n+' máy đã dừng',dl:n=>n+' người đã tải'},
  sub:{wait:n=>n?'Chạm vào tên để xem kỹ trước khi duyệt.':'Khi có người xin key, họ hiện ở đây.',ok:(n,low)=>low?low+' máy sẽ hết hạn trong 3 ngày tới.':n?'Không máy nào sắp hết hạn.':'',off:()=>'Gồm máy bị thu hồi và máy hết hạn.',dl:()=>'Thông tin người dùng để lại khi tải bộ cài.'},
- done:'Xong',multi:'Chọn nhiều',
+ endless:n=>n+' máy có key không hạn',endlessSet:'Đặt ngày hết hạn',done:'Xong',multi:'Chọn nhiều',
  notFound:['Không tìm thấy ai','Thử tên, số điện thoại hoặc mã máy khác.'],
  empty:{wait:['Đã duyệt hết','Gửi link tải để mọi người cài và xin key.'],ok:['Chưa có máy nào','Duyệt người đang chờ để họ bắt đầu dùng.'],off:['Chưa có máy nào bị dừng','Máy bị thu hồi hoặc hết hạn sẽ nằm ở đây.'],dl:['Chưa có ai tải','Gửi link tải để bắt đầu.']},
  copyLink:'Chép link tải',machinesAsked:n=>n+' máy đã xin key',machineState:s=>'Máy '+s,noKeyYet:'Chưa xin key',freeUse:'Miễn phí, không cần key',
@@ -36,26 +36,36 @@ vi:{terms:['3 ngày','7 ngày','30 ngày','90 ngày','6 tháng','1 năm','Không
  bellOn:'Máy này sẽ báo khi có người tải hoặc xin key',bellOff:'Máy này chưa nhận thông báo',
  blocked:'Máy đang chặn thông báo. Mở cài đặt thông báo của app để cho phép.',pushOk:'Đã bật. Một thông báo thử đang tới máy này.',pushNoTest:'Đã bật nhưng chưa gửi được thông báo thử.',pushFail:'Không bật được thông báo.',
  copied:'Đã chép link tải. Dán vào nhóm chat của công ty.',copyFail:'Không chép được. Thử lại.',backedUp:'Đã tải bản sao lưu. Cất file này ở nơi an toàn.',
+ hoi:{tabs:['Chưa xử lý','Đã xử lý'],
+  title:{wait:n=>n?n+' câu chưa có trả lời':'Không còn câu nào chờ',ok:n=>n+' câu đã xử lý'},
+  sub:{wait:n=>n?'Trợ lý trong plugin chưa trả lời được. Chạm vào để xem hướng xử lý.':'Câu trợ lý chưa trả lời được sẽ hiện ở đây.',ok:()=>'Câu dùng chung được trợ lý trả lời trên mọi máy.'},
+  empty:{wait:['Không có câu nào','Khi khách hỏi câu trợ lý chưa biết, bạn sẽ nhận thông báo.'],ok:['Chưa xử lý câu nào','Câu bạn trả lời sẽ nằm ở đây.']},
+  why:{chua:'Chưa có câu trả lời',lech:'Gợi ý không đúng ý khách',khong:'Làm theo mà chưa được'},many:n=>n+' máy hỏi',shared:'Dùng chung',
+  fWhy:'Lý do',fWho:'Khách',fPlan:'Gói',fVer:'Bản plugin',fSu:'SketchUp',fAt:'Hỏi lúc',fDone:'Xử lý lúc',how:'Hướng xử lý',
+  answer:'Câu trả lời cho khách',ansHint:'Khách thấy trong Hỏi đáp ở lần mở plugin sau.',all:'Dùng câu này cho mọi máy',allTitle:'Câu hỏi hiện cho mọi người (bỏ tên, số điện thoại)',send:'Gửi trả lời',resend:'Sửa trả lời',okSend:'Đã lưu câu trả lời.',
+  copy:'Chép để hỏi Claude',copied:'Đã chép. Dán vào phiên Claude để nhờ tìm cách xử lý.',done:'Đánh dấu đã xử lý',okDone:'Đã chuyển sang mục Đã xử lý.',reopen:'Mở lại',sureOpen:'Xác nhận mở lại',okOpen:'Đã mở lại.',drop:'Xóa câu',sureDrop:'Xác nhận xóa',okDrop:'Đã xóa câu hỏi.',noName:m=>'Máy '+m},
  sell:{tabs:['Chờ tiền','Đã trả'],
   title:{wait:n=>n?n+' đơn chờ tiền':'Không có đơn nào đang chờ',ok:n=>n+' đơn đã trả'},
-  sub:{wait:(n,said)=>said?said+' người báo đã chuyển. Xem tài khoản ngân hàng rồi mới xác nhận.':n?'Chưa ai báo đã chuyển khoản.':'Khi có người đặt mua, đơn hiện ở đây.',ok:()=>'Khách của các đơn này tải được plugin.'},
+  sub:{wait:(n,said)=>said?said+' người báo đã chuyển. Xem tài khoản ngân hàng rồi mới xác nhận.':n?'Chưa ai báo đã chuyển khoản.':'Khi có người đặt mua, đơn hiện ở đây.',ok:()=>'Các đơn bạn đã xác nhận nhận tiền.'},
   empty:{wait:['Không có đơn chờ','Gửi link trang plugin để mọi người mua.'],ok:['Chưa có đơn nào đã trả','Đơn bạn xác nhận đã nhận tiền sẽ nằm ở đây.']},
   said:t=>'Báo đã chuyển lúc '+t,at:t=>'Đặt lúc '+t,notSaid:'Chưa báo chuyển khoản',got:'Đã nhận tiền',sureGot:'Chắc chắn đã nhận tiền',drop:'Xóa đơn',sureDrop:'Chắc chắn xóa',undo:'Bỏ xác nhận',sureUndo:'Chắc chắn bỏ xác nhận',
   fCode:'Nội dung chuyển khoản',fAmount:'Số tiền',fAt:'Đặt lúc',fSaid:'Báo đã chuyển',fPaid:'Xác nhận lúc',check:'Đối chiếu số tiền và nội dung trong tài khoản ngân hàng trước khi xác nhận.',
-  okPaid:n=>'Đã xác nhận. '+n+' tải được plugin ngay.',fDown:'Tải lúc',fMach:'Máy đã kích hoạt',noDown:'Chưa tải',noMach:'Chưa kích hoạt',again:'Cho tải lại',sureAgain:'Chắc chắn cho tải lại',okAgain:'Khách tải lại được một lần nữa.',move:'Cho đổi máy',sureMove:'Chắc chắn đổi máy',okMove:'Đã gỡ máy cũ. Khách tải và kích hoạt trên máy mới được.',okUndo:'Đã bỏ xác nhận.',okDrop:'Đã xóa đơn.',bought:'Đã mua',before:'Tải lúc còn miễn phí',
+  fTermPro:'Gói',hold:'Đã mở tạm Pro đến hết ngày',second:'Máy thứ hai',noSecond:'Chưa nhập mã',moveTwo:'Gỡ máy thứ hai',sureTwo:'Chắc chắn gỡ máy thứ hai',okTwo:'Đã gỡ máy thứ hai. Nhập lại mã đơn trên máy khác là dùng được.',termPro:{doi:'Gói 2 máy (30 ngày)',thang:'Key tháng (30 ngày)',nam:'Key năm (365 ngày)'},okPro:n=>'Đã xác nhận. Máy của '+n+' tự lên Pro trong ít phút.',okPaid:n=>'Đã xác nhận. '+n+' tải được plugin ngay.',fDown:'Tải lúc',fMach:'Máy đã kích hoạt',noDown:'Chưa tải',noMach:'Chưa kích hoạt',again:'Cho tải lại',sureAgain:'Chắc chắn cho tải lại',okAgain:'Khách tải lại được một lần nữa.',move:'Cho đổi máy',sureMove:'Chắc chắn đổi máy',okMove:'Đã gỡ máy cũ. Khách tải và kích hoạt trên máy mới được.',okUndo:'Đã bỏ xác nhận.',okDrop:'Đã xóa đơn.',bought:'Đã mua',before:'Tải lúc còn miễn phí',
   bank:'Tài khoản nhận tiền',bankNote:'Mã QR trên trang mua sẽ chuyển tiền vào tài khoản này. Nhập xong hãy quét thử bằng app ngân hàng.',pickBank:'Chọn ngân hàng',account:'Số tài khoản',holder:'Tên chủ tài khoản',saveBank:'Lưu tài khoản',okBank:'Đã lưu tài khoản nhận tiền.',noBank:'Chưa có tài khoản nhận tiền nên trang mua chưa hiện mã QR.',setBank:'Nhập tài khoản'},
- html:{bank:'Tài khoản nhận tiền',bankNote:'Dùng cho mã QR ở trang mua plugin',title:'Duyệt key',pass:'Mật khẩu quản lý',signin:'Đăng nhập',settings:'Cài đặt',tip:'Bật thông báo để biết ngay khi có người xin key.',tipgo:'Bật',
+ bxh:{title:'Bảng xếp hạng Xây tháp',nay:m=>'Tháng '+m+', đang tính',chot:m=>'Tháng '+m+', đã chốt',cho:m=>'Tháng '+m+', chốt sau ngày 2',none:'Chưa có ai tham gia.',row:(t,k)=>t+' tầng trong một lượt, kỷ lục '+k,chua:'Chưa có tên và số điện thoại. Khách nhắn Zalo thì đối chiếu mã máy.',give:q=>'Trao '+q,sure:q=>'Chắc chắn trao '+q,gave:q=>'Đã trao '+q,ok:(q,n)=>'Đã trao '+q+' cho '+n+'.',off:n=>'voucher giảm '+n,days:n=>n+' ngày Pro',plan:{pro:'Đang dùng Pro',classic:'Đang dùng Classic'},t1:'Quà mốc 1001 tầng',gl:'Gian lận: kích và thu hồi key',sureGl:'Chắc chắn kích và thu hồi key',okGl:n=>'Đã kích '+n+' và thu hồi key.',n1:'Dán mã máy, hoặc cả tin nhắn Zalo của khách. Gói nào cũng được 30 ngày Pro, máy đang dùng Pro thì cộng thêm vào hạn. Mỗi máy một lần.',l1:'Mã máy',g1:'Trao quà 1001 tầng',bad1:'Không thấy mã máy dạng ABCDE-12345.',out:'Loại khỏi bảng',sureOut:'Chắc chắn loại',okOut:'Đã loại khỏi bảng.'},
+ uudai:{title:'Mã ưu đãi nhóm',note:(g,p)=>'Ai nhập mã này trong cửa sổ mua Pro thì tháng đầu còn '+g+' thay vì '+p+'. Mỗi máy một lần, không dùng cho gói 2 máy và key năm.',label:'Mã, từ 4 đến 16 chữ hoặc số không dấu',save:'Lưu mã',ok:m=>'Đang nhận mã '+m+'.',none:'Chưa có mã nào đang bật.',on:m=>'Đang bật: '+m,count:(a,b)=>a+' người đã mua bằng mã này, '+b+' đơn đang chờ tiền.',off:'Tắt mã',sureOff:'Chắc chắn tắt mã',okOff:'Đã tắt mã ưu đãi.'},
+ html:{uudai:'Mã ưu đãi nhóm',uudaiNote:'Giảm giá tháng đầu cho người có mã',bxh:'Bảng xếp hạng Xây tháp',bxhNote:'Top 3 mỗi tháng trong 1001 AI Render',bank:'Tài khoản nhận tiền',bankNote:'Dùng cho mã QR ở trang mua plugin',title:'Duyệt key',pass:'Mật khẩu quản lý',signin:'Đăng nhập',settings:'Cài đặt',tip:'Bật thông báo để biết ngay khi có người xin key.',tipgo:'Bật',
   q:'Tên, số điện thoại',qLabel:'Tìm theo tên, số điện thoại, mã máy',lists:'Danh sách',tabs:['Chờ duyệt','Đang dùng','Đã dừng','Đã tải'],
   bell:'Thông báo',install:'Cài app lên máy này',installNote:'Mở từ màn hình chính như app thường',link:'Chép link tải',linkNote:'Dán vào nhóm chat để họ tự tải và cài',
   addm:'Thêm máy thủ công',addmNote:'Cho máy chưa xin key được qua website',backup:'Tải bản sao lưu',backupNote:'Máy chủ tự sao lưu mỗi ngày, giữ 60 ngày',out:'Đăng xuất',lang:'Ngôn ngữ',langNote:'Tiếng Việt'}},
 en:{terms:['3 days','7 days','30 days','90 days','6 months','1 year','No limit'],do:{wait:'Approve',ok:'Extend',off:'Reissue'},
  today:' today',onDay:' on ',noLimit:'No limit',daysLeft:n=>n+(n===1?' day left':' days left'),endsToday:'Ends today',
- err:{password:'Wrong password.',limit:'Too many tries. Wait 10 minutes and try again.',login:'Your session has ended. Sign in again.',no_phone:'The phone number is wrong.',bank:'Check the bank, account number and account holder.'},
+ err:{code:'The code needs 4 to 16 letters or digits.',password:'Wrong password.',limit:'Too many tries. Wait 10 minutes and try again.',login:'Your session has ended. Sign in again.',no_phone:'The phone number is wrong.',given:'This machine already has that reward, or its key is stopped.',bank:'Check the bank, account number and account holder.'},
  offline:'Cannot connect. Check the network and try again.',server:'The server reported an error. Try again later.',
  state:{wait:'waiting for approval',ok:'in use',off:'stopped'},
  title:{wait:n=>n?n+(n===1?' machine waiting':' machines waiting'):'No one is waiting',ok:n=>n+(n===1?' machine in use':' machines in use'),off:n=>n+(n===1?' machine stopped':' machines stopped'),dl:n=>n+(n===1?' person downloaded':' people downloaded')},
  sub:{wait:n=>n?'Tap a name to check the details before approving.':'When someone asks for a key, they show up here.',ok:(n,low)=>low?low+(low===1?' machine expires':' machines expire')+' in the next 3 days.':n?'No machine is about to expire.':'',off:()=>'Includes revoked and expired machines.',dl:()=>'Details people left when downloading the installer.'},
- done:'Done',multi:'Select',
+ endless:n=>n+(n===1?' machine has':' machines have')+' no end date',endlessSet:'Set end date',done:'Done',multi:'Select',
  notFound:['No one found','Try another name, phone number or machine code.'],
  empty:{wait:['All approved','Send the download link so people can install and ask for a key.'],ok:['No machines yet','Approve people who are waiting so they can start.'],off:['No stopped machines','Revoked or expired machines appear here.'],dl:['No downloads yet','Send the download link to get started.']},
  copyLink:'Copy download link',machinesAsked:n=>n+' machines asked for a key',machineState:s=>'Machine '+s,noKeyYet:'No key requested',freeUse:'Free, no key needed',
@@ -79,15 +89,25 @@ en:{terms:['3 days','7 days','30 days','90 days','6 months','1 year','No limit']
  bellOn:'This device alerts you when someone downloads or asks for a key',bellOff:'This device does not get notifications',
  blocked:'Notifications are blocked on this device. Allow them in the app\'s notification settings.',pushOk:'Turned on. A test notification is on its way.',pushNoTest:'Turned on, but the test notification could not be sent.',pushFail:'Could not turn on notifications.',
  copied:'Download link copied. Paste it into the team chat.',copyFail:'Could not copy. Try again.',backedUp:'Backup downloaded. Keep this file somewhere safe.',
+ hoi:{tabs:['Open','Handled'],
+  title:{wait:n=>n?n+(n===1?' question without an answer':' questions without an answer'):'No open questions',ok:n=>n+' handled'},
+  sub:{wait:n=>n?'The plugin assistant could not answer. Tap one to see what to do.':'Questions the assistant cannot answer appear here.',ok:()=>'Shared answers are used by the assistant on every machine.'},
+  empty:{wait:['No questions','You get a notification when a user asks something new.'],ok:['Nothing handled yet','Questions you answer appear here.']},
+  why:{chua:'No answer available',lech:'Suggestions did not fit',khong:'Tried it, not solved'},many:n=>n+' machines asked',shared:'Shared',
+  fWhy:'Reason',fWho:'User',fPlan:'Plan',fVer:'Plugin version',fSu:'SketchUp',fAt:'Asked at',fDone:'Handled at',how:'What to do',
+  answer:'Answer for the user',ansHint:'The user sees it in Help the next time the plugin opens.',all:'Use this answer on every machine',allTitle:'Question shown to everyone (no names or phone numbers)',send:'Send answer',resend:'Update answer',okSend:'Answer saved.',
+  copy:'Copy to ask Claude',copied:'Copied. Paste it into a Claude session to find a fix.',done:'Mark as handled',okDone:'Moved to Handled.',reopen:'Reopen',sureOpen:'Confirm reopen',okOpen:'Reopened.',drop:'Delete',sureDrop:'Confirm delete',okDrop:'Question deleted.',noName:m=>'Machine '+m},
  sell:{tabs:['Unpaid','Paid'],
   title:{wait:n=>n?n+(n===1?' order waiting for payment':' orders waiting for payment'):'No orders waiting',ok:n=>n+(n===1?' paid order':' paid orders')},
-  sub:{wait:(n,said)=>said?said+' said they have paid. Check your bank account before confirming.':n?'No one has reported a transfer yet.':'New orders show up here.',ok:()=>'These buyers can download the plugin.'},
+  sub:{wait:(n,said)=>said?said+' said they have paid. Check your bank account before confirming.':n?'No one has reported a transfer yet.':'New orders show up here.',ok:()=>'Orders you confirmed as paid.'},
   empty:{wait:['No orders waiting','Send the plugin page link so people can buy.'],ok:['No paid orders yet','Orders you confirm as paid appear here.']},
   said:t=>'Reported paid '+t,at:t=>'Ordered '+t,notSaid:'No transfer reported',got:'Payment received',sureGot:'Confirm payment received',drop:'Delete order',sureDrop:'Confirm delete',undo:'Undo confirmation',sureUndo:'Confirm undo',
   fCode:'Transfer note',fAmount:'Amount',fAt:'Ordered',fSaid:'Reported paid',fPaid:'Confirmed',check:'Match the amount and the note in your bank account before confirming.',
-  okPaid:n=>'Confirmed. '+n+' can download the plugin now.',fDown:'Downloaded',fMach:'Active on',noDown:'Not yet',noMach:'Not activated',again:'Allow another download',sureAgain:'Confirm another download',okAgain:'The buyer can download once more.',move:'Move to another computer',sureMove:'Confirm move',okMove:'Old computer released. The buyer can download and activate on a new one.',okUndo:'Confirmation undone.',okDrop:'Order deleted.',bought:'Purchased',before:'Downloaded while free',
+  fTermPro:'Plan',hold:'Pro open until',second:'Second computer',noSecond:'Code not entered',moveTwo:'Remove second computer',sureTwo:'Confirm removal',okTwo:'Second computer removed. The order code works again on another computer.',termPro:{doi:'2 computers (30 days)',thang:'Monthly key (30 days)',nam:'Yearly key (365 days)'},okPro:n=>'Confirmed. '+n+' switches to Pro within minutes.',okPaid:n=>'Confirmed. '+n+' can download the plugin now.',fDown:'Downloaded',fMach:'Active on',noDown:'Not yet',noMach:'Not activated',again:'Allow another download',sureAgain:'Confirm another download',okAgain:'The buyer can download once more.',move:'Move to another computer',sureMove:'Confirm move',okMove:'Old computer released. The buyer can download and activate on a new one.',okUndo:'Confirmation undone.',okDrop:'Order deleted.',bought:'Purchased',before:'Downloaded while free',
   bank:'Receiving account',bankNote:'The QR code on the purchase page sends money to this account. Scan it with a banking app to check after saving.',pickBank:'Choose a bank',account:'Account number',holder:'Account holder',saveBank:'Save account',okBank:'Receiving account saved.',noBank:'No receiving account yet, so the purchase page shows no QR code.',setBank:'Add account'},
- html:{bank:'Receiving account',bankNote:'Used for the QR code on the purchase page',title:'Key approval',pass:'Admin password',signin:'Sign in',settings:'Settings',tip:'Turn on notifications to know as soon as someone asks for a key.',tipgo:'Turn on',
+ bxh:{title:'1001 Tower leaderboard',nay:m=>'Month '+m+', in progress',chot:m=>'Month '+m+', final',cho:m=>'Month '+m+', final after the 2nd',none:'No one has joined yet.',row:(t,k)=>t+' floors in one round, record '+k,chua:'No name or phone number yet. Match the machine code when they message on Zalo.',give:q=>'Give '+q,sure:q=>'Confirm '+q,gave:q=>'Given: '+q,ok:(q,n)=>'Gave '+q+' to '+n+'.',off:n=>n+' off voucher',days:n=>n+' days of Pro',plan:{pro:'On Pro',classic:'On Classic'},t1:'1001-floor reward',n1:'Paste the machine code or the whole Zalo message. Every plan gets 30 days of Pro; on Pro machines they are added to the end date. Once per machine.',l1:'Machine code',g1:'Give the 1001-floor reward',bad1:'No machine code like ABCDE-12345 found.',out:'Remove from the board',sureOut:'Confirm remove',okOut:'Removed from the board.',gl:'Cheating: remove and revoke key',sureGl:'Confirm remove and revoke',okGl:n=>'Removed '+n+' and revoked the key.'},
+ uudai:{title:'Group discount code',note:(g,p)=>'Anyone who enters this code in the Pro window pays '+g+' instead of '+p+' for the first month. Once per computer, not for the 2-computer or yearly plan.',label:'Code, 4 to 16 letters or digits',save:'Save code',ok:m=>'Code '+m+' is on.',none:'No code is on.',on:m=>'On: '+m,count:(a,b)=>a+' bought with this code, '+b+' orders waiting for payment.',off:'Turn code off',sureOff:'Confirm turning it off',okOff:'Discount code is off.'},
+ html:{uudai:'Group discount code',uudaiNote:'First-month price for people with the code',bxh:'1001 Tower leaderboard',bxhNote:'Top 3 each month in 1001 AI Render',bank:'Receiving account',bankNote:'Used for the QR code on the purchase page',title:'Key approval',pass:'Admin password',signin:'Sign in',settings:'Settings',tip:'Turn on notifications to know as soon as someone asks for a key.',tipgo:'Turn on',
   q:'Name, phone number',qLabel:'Search by name, phone number, machine code',lists:'Lists',tabs:['Waiting','In use','Stopped','Downloads'],
   bell:'Notifications',install:'Install the app on this device',installNote:'Open it from the home screen like any app',link:'Copy download link',linkNote:'Paste into a group chat so people can download and install',
   addm:'Add a machine by hand',addmNote:'For a machine that cannot ask for a key online',backup:'Download a backup',backupNote:'The server backs up daily and keeps 60 days',out:'Sign out',lang:'Language',langNote:'English'}}};
@@ -139,7 +159,7 @@ function show(inside){
 async function load(quiet){
   try{
     const j=await api({action:'list'}),first=$('#app').hidden,s=JSON.stringify(j)+now();
-    data=j.list;people=j.people;orders=j.orders||[];bank=j.bank||{};banks=j.banks||{};
+    data=j.list;people=j.people;orders=j.orders||[];asks=j.asks||[];bank=j.bank||{};banks=j.banks||{};
     if(first){show(true);setup().catch(()=>{})}
     if(first||s!==last)draw(); // không vẽ lại khi không có gì mới, để khỏi mất chỗ đang chạm
     last=s;
@@ -148,12 +168,14 @@ async function load(quiet){
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('#app').hidden)load(true)});
 
 // Mỗi plugin một mục riêng: máy xin key Door có mã bắt đầu bằng 'door:', người tải Door có mục 'door'
-const PLUGS=[['air','1001 AI Render'],['door','1001 Door'],['moulding','1001 Moulding'],['led','1001SMARTLED']];
+const PLUGS=[['air','1001 AI Render'],['pro','Đơn Pro 1001 AI Render'],['hoi','Khách hỏi trợ lý'],['door','1001 Door'],['moulding','1001 Moulding'],['led','1001SMARTLED'],['ceiling','1001 SmartCeiling']];
 const FREE=['door','moulding']; // miễn phí: chỉ có danh sách người tải, không có key
-const PAID=['led']; // bán trả một lần: có đơn mua và danh sách người tải, không có key
+const PAID=['led','ceiling','pro']; // bán trả một lần: có đơn mua và danh sách người tải, không có key
 const sell=()=>PAID.includes(plug);
+const hoi=()=>plug==='hoi'; // câu khách hỏi mà trợ lý trong plugin chưa trả lời được
+const two=()=>sell()||hoi(); // mục chỉ có hai tab: chờ và xong
 const bought=(t,p)=>orders.filter(o=>o.plugin===(p||plug)&&!!o.paid===(t==='ok'));
-const todo=p=>PAID.includes(p)?bought('wait',p).filter(o=>o.said).length:mach(p).filter(m=>group(m)==='wait').length;
+const todo=p=>p==='hoi'?asks.filter(a=>!a.done).length:PAID.includes(p)?bought('wait',p).filter(o=>o.said).length:mach(p).filter(m=>group(m)==='wait').length;
 const money=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'.')+'đ';
 const kindOf=m=>m.machine.includes(':')?m.machine.split(':')[0]:'air';
 const mach=p=>FREE.includes(p||plug)?[]:data.filter(m=>kindOf(m)===(p||plug));
@@ -195,6 +217,7 @@ function shown(){
   const q=plain($('#q').value.trim()),digits=q.replace(/\s/g,'');
   const hit=(x,id)=>!q||plain(x.name+' '+id+' '+(x.email||'')).includes(q)||(x.phone||'').includes(digits);
   if(tab==='dl')return folks().filter(p=>hit(p,'')).sort((a,b)=>b.last.localeCompare(a.last));
+  if(hoi())return asks.filter(a=>!!a.done===(tab==='ok')&&(!q||plain(a.q+' '+a.who.map(w=>w.name+' '+w.machine).join(' ')).includes(q)||digits.length>5&&a.who.some(w=>w.phone.includes(digits)))).sort((a,b)=>tab==='ok'?b.done.localeCompare(a.done):b.last.localeCompare(a.last));
   if(sell())return bought(tab).filter(o=>hit(o,o.code)).sort((a,b)=>tab==='ok'?b.paid.localeCompare(a.paid):(b.said||'').localeCompare(a.said||'')||b.at.localeCompare(a.at));
   const order={wait:(a,b)=>(a.asked||'').localeCompare(b.asked||''),ok:(a,b)=>(a.until||'9').localeCompare(b.until||'9')||a.name.localeCompare(b.name,'vi'),off:(a,b)=>(b.stopped||b.until||'').localeCompare(a.stopped||a.until||'')};
   return mach().filter(m=>group(m)===tab&&hit(m,m.machine)).sort(order[tab]);
@@ -205,31 +228,70 @@ const state=m=>T.state[group(m)];
 function draw(){
   plugBar();
   if(FREE.includes(plug))tab='dl';
-  if(sell()&&tab==='off')tab='wait';
-  $('nav').style.display=FREE.includes(plug)?'none':'';$('#addm').style.display=FREE.includes(plug)||sell()?'none':'';
-  $('nav [data-t=off]').style.display=sell()?'none':'';$('nav>div').style.gridTemplateColumns=sell()?'repeat(3,1fr)':'';
-  $('nav [data-t=wait] b').textContent=sell()?T.sell.tabs[0]:T.html.tabs[0];$('nav [data-t=ok] b').textContent=sell()?T.sell.tabs[1]:T.html.tabs[1];
+  if(two()&&tab==='off')tab='wait';
+  const S=hoi()?T.hoi:T.sell;
+  $('nav').style.display=FREE.includes(plug)?'none':'';$('#addm').style.display=FREE.includes(plug)||two()?'none':'';
+  $('nav [data-t=off]').style.display=two()?'none':'';$('nav [data-t=dl]').style.display=plug==='pro'||hoi()?'none':'';if((plug==='pro'||hoi())&&tab==='dl')tab='wait';
+  $('nav>div').style.gridTemplateColumns=plug==='pro'||hoi()?'repeat(2,1fr)':sell()?'repeat(3,1fr)':'';
+  $('nav [data-t=wait] b').textContent=two()?S.tabs[0]:T.html.tabs[0];$('nav [data-t=ok] b').textContent=two()?S.tabs[1]:T.html.tabs[1];
   const n={wait:0,ok:0,off:0,dl:folks().length};mach().forEach(m=>n[group(m)]++);
   if(sell()){n.wait=bought('wait').length;n.ok=bought('ok').length}
+  if(hoi()){n.wait=todo('hoi');n.ok=asks.length-n.wait}
   for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-selected',b.dataset.t===tab);
   const due=todo(plug);$('#badge').textContent=due>99?'99+':due;$('#badge').hidden=!due;
   const low=mach().filter(m=>group(m)==='ok'&&soon(m)).length;
-  const W=sell()&&tab!=='dl'?T.sell:T;
+  const W=two()&&tab!=='dl'?S:T;
   $('#title').textContent=W.title[tab](n[tab]);
   $('#sub').textContent=W.sub[tab](n[tab],sell()?due:low);
   const rows=shown();
-  if(tab==='dl'||sell()||!rows.length)multi=false;
+  if(tab==='dl'||two()||!rows.length)multi=false;
   picked=new Set([...picked].filter(k=>multi&&rows.some(m=>m.machine===k)));
-  $('#multi').hidden=tab==='dl'||sell()||(rows.length<2&&!multi);$('#multi').setAttribute('aria-pressed',multi);$('#multi').textContent=multi?T.done:T.multi;
-  $('#list').replaceChildren(...rows.map(sell()&&tab!=='dl'?orderRow:row));
+  $('#multi').hidden=tab==='dl'||two()||(rows.length<2&&!multi);$('#multi').setAttribute('aria-pressed',multi);$('#multi').textContent=multi?T.done:T.multi;
+  $('#list').replaceChildren(...rows.map(hoi()?askRow:sell()&&tab!=='dl'?orderRow:row));
+  // Pro có thời hạn: gom sẵn các máy còn key không hạn để đặt ngày hết hạn một lượt
+  const endless=plug==='air'&&tab==='ok'&&!multi&&!$('#q').value?rows.filter(m=>!m.until):[];
+  if(endless.length){const li=el('li'),t=el('span',null,'who');t.append(el('b',T.endless(endless.length)));
+    li.append(t,btn(T.endlessSet,'cta',()=>{multi=true;picked=new Set(endless.map(m=>m.machine));draw();$('#do').click()}));$('#list').prepend(li)}
   const q=$('#q').value,none=$('#none');none.hidden=rows.length>0;none.replaceChildren();
   if(!rows.length){
     const t=q?T.notFound:W.empty[tab];
     none.append(el('b',t[0]),t[1]);
-    if(!q&&(tab==='wait'||tab==='dl'))none.append(el('br'),btn(T.copyLink,'cta',copyLink));
+    if(!q&&!hoi()&&(tab==='wait'||tab==='dl'))none.append(el('br'),btn(T.copyLink,'cta',copyLink));
   }
   if(sell()&&!bank.account&&!q){none.hidden=false;none.append(el('p',T.sell.noBank,'alert'),btn(T.sell.setBank,'cta',bankForm))}
   bar();
+}
+const asker=w=>w.name||T.hoi.noName(w.machine);
+function askRow(a){
+  const s=T.hoi,li=el('li'),b=btn(null,'who',()=>askOpen(a)),t=el('span');
+  t.append(el('b',a.q),el('small',(a.who.length>1?s.many(a.who.length):asker(a.who[0]))+' · '+when(a.done||a.last)),el('small',a.done&&a.all?s.shared:s.why[a.why]));
+  b.append(t,icon('go'));li.append(b);return li;
+}
+function askOpen(a){
+  const s=T.hoi,w=a.who[0],f=el('form',null,'edit'),ans=el('textarea'),all=el('input'),name=el('input'),go=el('button',a.answer?s.resend:s.send,'cta');
+  const act=(action,done,more)=>async b=>{
+    b.disabled=true;
+    try{asks=(await api({action,id:a.id,...more})).asks;sheet.close();say(done);draw()}catch(e){b.disabled=false;fail(e)}
+  };
+  const lab=(i,id,text)=>{const l=el('label',text);l.htmlFor=i.id=id;return l};
+  ans.rows=5;ans.maxLength=1500;ans.required=true;ans.value=a.answer||'';
+  all.type='checkbox';all.checked=!!a.all;name.maxLength=160;name.value=a.all||a.q;name.autocomplete='off';
+  const pick=lab(all,'aall',s.all);pick.className='pickall';pick.prepend(all);
+  const more=el('div');more.append(lab(name,'aname',s.allTitle),name);
+  const sync=()=>{more.hidden=!all.checked;name.required=all.checked};all.onchange=sync;sync();
+  f.append(lab(ans,'aans',s.answer),ans,el('p',s.ansHint,'meta'),pick,more,go);
+  f.onsubmit=e=>{e.preventDefault();act('ask-reply',s.okSend,{answer:ans.value,forAll:all.checked,title:name.value})(go)};
+  const ul=el('ul',null,'how');for(const h of a.hints)ul.append(el('li',h));
+  const acts=el('div',null,'acts');
+  acts.append(btn(s.copy,'ghost',async()=>{
+    // không kèm tên, số điện thoại hay mã máy
+    const t=['Khách hỏi trợ lý 1001 AI Render: '+a.q,s.why[a.why]+(a.seen?' (đã xem: '+a.seen+')':''),'Bản plugin '+(a.version||'?')+', SketchUp '+(a.su||'?')+', gói '+a.plan,...a.hints.map(h=>'- '+h),'Tìm cách xử lý và viết câu trả lời ngắn cho khách.'].join('\n');
+    try{await navigator.clipboard.writeText(t);sheet.close();say(s.copied)}catch{say(T.copyFail,true)}
+  }));
+  if(a.done)acts.append(danger(s.reopen,s.sureOpen,act('ask-open',s.okOpen)));
+  else acts.append(btn(s.done,'ghost',e=>act('ask-done',s.okDone)(e.currentTarget)));
+  acts.append(danger(s.drop,s.sureDrop,act('ask-drop',s.okDrop)));
+  open(a.q,reach(w.phone,''),facts([[s.fWho,a.who.map(asker).slice(0,5).join(', ')],[T.fMachine,w.machine],[s.fWhy,s.why[a.why]],[s.fPlan,a.plan==='pro'?'Pro':'Classic'],[s.fVer,a.version||'?'],[s.fSu,a.su||'?'],[s.fAt,when(a.last)],...(a.done?[[s.fDone,when(a.done)]]:[])]),el('h3',s.how),ul,f,acts);
 }
 function orderRow(o){
   const li=el('li'),b=btn(null,'who',()=>order(o)),t=el('span');
@@ -240,16 +302,22 @@ function order(o){
   const s=T.sell,acts=el('div',null,'acts');
   const go=(action,done)=>async b=>{
     b.disabled=true;
-    try{orders=(await api({action,code:o.code})).orders;sheet.close();say(done);draw()}catch(e){b.disabled=false;fail(e)}
+    try{const r=await api({action,code:o.code});orders=r.orders;if(r.list)data=r.list;sheet.close();say(done);draw()}catch(e){b.disabled=false;fail(e)}
   };
-  if(o.paid&&o.machine)acts.append(danger(s.move,s.sureMove,go('move',s.okMove)));
+  const pro=o.plugin==='pro';
+  if(pro){if(o.paid&&o.second)acts.append(danger(s.moveTwo,s.sureTwo,go('move',s.okTwo)))}
+  else if(o.paid&&o.machine)acts.append(danger(s.move,s.sureMove,go('move',s.okMove)));
   else if(o.down)acts.append(danger(s.again,s.sureAgain,go('again',s.okAgain)));
   if(o.paid)acts.append(danger(s.undo,s.sureUndo,go('unpaid',s.okUndo)));
   else acts.append(danger(s.drop,s.sureDrop,go('drop',s.okDrop)));
   const info=[[s.fCode,o.code],[s.fAmount,money(o.amount)],[s.fAt,when(o.at)],[s.fSaid,o.said?when(o.said):s.notSaid]];
-  if(o.paid)info.push([s.fPaid,when(o.paid)],[s.fDown,o.down?when(o.down):s.noDown],[s.fMach,o.machine||s.noMach]);
+  if(pro)info.push([s.fTermPro,s.termPro[o.term]],[T.fMachine,o.machine],...(o.term==='doi'?[[s.second,o.second||s.noSecond]]:[]));
+  const giu=pro&&!o.paid&&data.find(m=>m.machine===o.machine)?.hold;
+  if(giu?.code===o.code)info.push([s.hold,giu.end.split('-').reverse().join('/')]);
+  if(o.paid&&pro)info.push([s.fPaid,when(o.paid)]);
+  else if(o.paid)info.push([s.fPaid,when(o.paid)],[s.fDown,o.down?when(o.down):s.noDown],[s.fMach,o.machine||s.noMach]);
   const yes=btn(s.got,'cta go',()=>{ // bấm hai lần để khỏi lỡ tay
-    if(yes.dataset.sure)return go('paid',s.okPaid(o.name))(yes);
+    if(yes.dataset.sure)return go('paid',(pro?s.okPro:s.okPaid)(o.name))(yes);
     yes.dataset.sure='1';yes.textContent=s.sureGot;setTimeout(()=>{delete yes.dataset.sure;yes.textContent=s.got},5000);
   });
   open(o.name,reach(o.phone,o.email),facts(info),o.paid?null:el('p',s.check,'meta'),o.paid?null:yes,acts);
@@ -269,6 +337,39 @@ function bankForm(){
   open(s.bank,el('p',s.bankNote,'meta'),f);
 }
 $('#bankb').onclick=bankForm;
+// Mã ưu đãi đăng trong nhóm: đặt, đổi, tắt và xem bao nhiêu người đã dùng
+function uuDai(r,done){
+  const s=T.uudai,f=el('form',null,'edit'),l=el('label',s.label),i=el('input'),g=el('button',s.save,'cta');
+  i.id='uuma';l.htmlFor=i.id;i.required=true;i.maxLength=16;i.autocomplete='off';i.autocapitalize='characters';i.value=r.ma;f.append(l,i,g);
+  const run=async(x,body,text)=>{x.disabled=true;try{const n=await api(body);uuDai(n,text(n));say(text(n))}catch(e){x.disabled=false;fail(e)}};
+  f.onsubmit=e=>{e.preventDefault();run(g,{action:'uu-dai-dat',ma:i.value},n=>s.ok(n.ma))};
+  if(r.ma)f.append(danger(s.off,s.sureOff,x=>run(x,{action:'uu-dai-tat'},()=>s.okOff)));
+  open(s.title,done?el('p',done,'traoOk'):null,el('p',r.ma?s.on(r.ma):s.none,'ask'),r.ma?el('p',s.count(r.mua,r.cho),'meta'):null,el('p',s.note(money(r.gia),money(r.goc)),'meta'),f);
+}
+$('#uudaib').onclick=async()=>{$('#more').close();try{uuDai(await api({action:'uu-dai'}))}catch(e){fail(e)}};
+// Bảng xếp hạng Xây tháp: 3 người đầu có đủ thông tin để trao quà, còn lại chỉ hiện tên và số tầng
+function board(list){
+  const s=T.bxh,parts=[],quaT=q=>q.giam?s.off(money(q.giam)):s.days(q.ngay);
+  for(const b of list){
+    parts.push(el('p',(b.chot?s.chot:b===list[0]?s.nay:s.cho)(b.thang.split('-').reverse().join('/')),'ask'));
+    if(!b.top.length)parts.push(el('p',s.none,'meta'));
+    b.top.forEach((p,i)=>{
+      const o=el('div',null,'bxhR');o.append(el('b',(i+1)+'. '+p.ten),el('span',s.row(p.tang,p.ky),'meta'));
+      if(i<3)o.append(el('span',(p.name?p.name+', ':'')+T.machineCode(p.machine),'meta'),p.phone?reach(p.phone):el('span',s.chua,'meta'),el('span',s.plan[p.goi],'meta'));
+      if(i<3&&b.chot){const q=quaT(p.qua||(p.goi==='pro'?{giam:p.muc.giam}:{ngay:p.muc.ngay}));if(p.qua)o.append(el('b',s.gave(q)));else{const g=danger(s.give(q),s.sure(q),x=>trao(x,{action:'bxh-qua',thang:b.thang,machine:p.machine}));g.classList.add('trao');o.append(g)}}
+      o.append(danger(s.out,s.sureOut,async x=>{x.disabled=true;try{board((await api({action:'bxh-loai',thang:b.thang,machine:p.machine})).bxh);say(s.okOut)}catch(e){x.disabled=false;fail(e)}}),danger(s.gl,s.sureGl,x=>kich(x,p.machine)));
+      parts.push(o)});
+  }
+  const trao=async(x,body)=>{x.disabled=true;try{const r=await api(body);data=r.list;board(r.bxh);say(s.ok(quaT(r.qua),r.name));sheet.querySelector('.hd').after(el('p',s.ok(quaT(r.qua),r.name),'traoOk'));draw()}catch(e){x.disabled=false;fail(e)}};
+  const kich=async(x,machine)=>{x.disabled=true;try{const r=await api({action:'bxh-gian-lan',machine});data=r.list;board(r.bxh);say(s.okGl(r.name));sheet.querySelector('.hd').after(el('p',s.okGl(r.name),'traoOk'));draw()}catch(e){x.disabled=false;fail(e)}};
+  const f=el('form',null,'edit'),l=el('label',s.l1),i=el('textarea'),g=el('button',s.g1,'cta');
+  i.id='ma1001';l.htmlFor=i.id;i.rows=2;i.required=true;f.append(l,i,g);
+  f.onsubmit=e=>{e.preventDefault();const m=/[0-9a-f]{5}-[0-9a-f]{5}/i.exec(i.value);if(!m)return fail(Error(s.bad1));trao(g,{action:'qua-thap',machine:m[0]})};
+  f.append(danger(s.gl,s.sureGl,x=>{const m=/[0-9a-f]{5}-[0-9a-f]{5}/i.exec(i.value);if(!m)return fail(Error(s.bad1));kich(x,m[0])}));
+  parts.push(el('p',s.t1,'ask'),el('p',s.n1,'meta'),f);
+  open(s.title,...parts);
+}
+$('#bxhb').onclick=async()=>{$('#more').close();try{board((await api({action:'bxh'})).bxh)}catch(e){fail(e)}};
 function row(m){
   const li=el('li'),b=btn(null,'who'),t=el('span');t.append(el('b',m.name));
   if(tab==='dl'){
@@ -317,8 +418,8 @@ function danger(text,sure,fn){
   let t,armed=false;
   const b=btn(text,'bad',()=>{
     if(armed){clearTimeout(t);return fn(b)}
-    armed=true;b.className='bad sure';b.textContent=sure;
-    t=setTimeout(()=>{armed=false;b.className='bad';b.textContent=text},5000);
+    armed=true;b.classList.add('sure');b.textContent=sure;
+    t=setTimeout(()=>{armed=false;b.classList.remove('sure');b.textContent=text},5000);
   });
   return b;
 }

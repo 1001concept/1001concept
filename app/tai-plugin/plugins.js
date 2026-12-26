@@ -3,7 +3,9 @@
 // - buy: nút chính (để trống thì dùng Zalo), group: nút nhóm Zalo, trial: nút dùng thử.
 // - Chữ hiển thị có hai bản: vi và en.
 // - free: plugin miễn phí, không cần key nhưng phải điền thông tin mới tải được. File nằm trong bo-cai-mien-phi/, ra bản mới thì thay file. was: giá gốc gạch ngang, giá hiện tại là 0đ.
+// - first: dòng gói khi còn giá cho những lượt mua đầu (first, slots trong PAID).
 // - sale: plugin bán trả một lần, không cần key; giá lấy từ PAID trong lib/don-hang.js, nút chính mở trang mua.
+// - pro: có bản Classic miễn phí và Pro trả phí; trang không ghi giá Pro, khách xem trong plugin.
 // - detail: link xem chi tiết; download: link tải ('#tai-bo-cai' mở hộp tải của 1001 AI Render).
 export const PLUGINS = [
   {
@@ -11,19 +13,18 @@ export const PLUGINS = [
     name: '1001 AI Render',
     img: '/images/plugin/ho-boi-anh.webp',
     group: true,
+    pro: true,
     vi: {
-      text: 'Góc nhìn đang mở trong SketchUp thành ảnh phối cảnh 2K, 4K.',
+      text: 'Góc nhìn đang mở trong SketchUp thành ảnh phối cảnh. Classic miễn phí 30 ảnh mỗi ngày.',
       alt: 'Biệt thự có hồ bơi render bằng 1001 AI Render',
-      plan: ['1 key cho 1 máy', 'Liên hệ'],
-      buy: 'Nhắn Zalo',
-      trial: 'Đăng ký dùng thử 3 ngày',
+      plan: ['Classic miễn phí', ''],
+      buy: 'Tải miễn phí',
     },
     en: {
-      text: 'Turns the view open in SketchUp into a 2K or 4K visual.',
+      text: 'Turns the view open in SketchUp into a photorealistic visual. Classic is free, 30 images a day.',
       alt: 'Villa with a pool rendered with 1001 AI Render',
-      plan: ['1 key per computer', 'Contact us'],
-      buy: 'Message on Zalo',
-      trial: 'Ask for a 3-day trial',
+      plan: ['Classic is free', ''],
+      buy: 'Download',
     },
     detail: '#tai',
     download: '#tai-bo-cai',
@@ -92,5 +93,28 @@ export const PLUGINS = [
     id: 'led',
     detail: '/tai-plugin/led',
     download: '/tai-plugin/led#tai-led',
+  },
+  {
+    code: 'CLG',
+    name: '1001 SmartCeiling',
+    img: '/images/plugin/smartceiling-the.webp',
+    sale: true,
+    vi: {
+      text: 'Bấm vào phòng là có trần giật cấp kèm khe hắt sáng. 12 mẫu trần, bấm vào trần có sẵn là đổi sang mẫu khác.',
+      alt: 'Phòng khách với trần giật cấp và khe hắt sáng dựng bằng 1001 SmartCeiling',
+      plan: ['Cho 1 máy', ''],
+      first: '30 lượt mua đầu tiên',
+      buy: 'Mua và tải',
+    },
+    en: {
+      text: 'Click a room and get a tray ceiling with cove lighting. 12 designs, and one click swaps a ceiling you already placed.',
+      alt: 'Living room with a tray ceiling and cove light made with 1001 SmartCeiling',
+      plan: ['1 computer', ''],
+      first: 'First 30 buyers',
+      buy: 'Buy and download',
+    },
+    id: 'ceiling',
+    detail: '/tai-plugin/ceiling',
+    download: '/tai-plugin/ceiling#tai-tran',
   },
 ];

@@ -16,6 +16,8 @@ const ICON = {
   bell: 'M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15zM10 20.5h4',
   install: 'M7 3.5h10v17H7zM12 7.5v6m-2.5-2.5 2.5 2.5 2.5-2.5',
   bank: 'M3.5 9.5 12 4l8.5 5.5zM5.5 9.5V17m4.3-7.5V17m4.4-7.5V17m4.3-7.5V17M3.5 20h17M4.5 17h15',
+  tag: 'M4 12.2V4.5h7.7l8 8-7.7 7.7zM8.2 8.7h.01',
+  cup: 'M7 4.5h10v5a5 5 0 0 1-10 0zM7 6H4v1.5A3 3 0 0 0 7 10.5M17 6h3v1.5a3 3 0 0 1-3 3M12 14.5V18M8.5 19.5h7',
   link: 'M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.7-5.7L12 7m2 3a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.7 5.7L12 17',
   save: 'M12 4v11m-4.5-4.5L12 15l4.5-4.5M4.5 19.5h15',
   out: 'M14 4.5H5v15h9M10 12h10m-3.5-3.5L20 12l-3.5 3.5',
@@ -57,6 +59,8 @@ const page = (nonce) => `<!DOCTYPE html>
 <button id="link" type="button" class="opt">${svg(ICON.link)}<span><b data-i="link">Chép link tải</b><small data-i="linkNote">Dán vào nhóm chat để họ tự tải và cài</small></span></button>
 <button id="addm" type="button" class="opt">${svg(ICON.link)}<span><b data-i="addm">Thêm máy thủ công</b><small data-i="addmNote">Cho máy chưa xin key được qua website</small></span></button>
 <button id="bankb" type="button" class="opt">${svg(ICON.bank)}<span><b data-i="bank">Tài khoản nhận tiền</b><small data-i="bankNote">Dùng cho mã QR ở trang mua plugin</small></span></button>
+<button id="uudaib" type="button" class="opt">${svg(ICON.tag)}<span><b data-i="uudai">Mã ưu đãi nhóm</b><small data-i="uudaiNote">Giảm giá tháng đầu cho người có mã</small></span></button>
+<button id="bxhb" type="button" class="opt">${svg(ICON.cup)}<span><b data-i="bxh">Bảng xếp hạng Xây tháp</b><small data-i="bxhNote">Top 3 mỗi tháng trong 1001 AI Render</small></span></button>
 <button id="backup" type="button" class="opt">${svg(ICON.save)}<span><b data-i="backup">Tải bản sao lưu</b><small id="backupnote" data-i="backupNote">Máy chủ tự sao lưu mỗi ngày, giữ 60 ngày</small></span></button>
 <div class="opt langrow">${svg(ICON.globe)}<span><b data-i="lang">Ngôn ngữ</b><small data-i="langNote">Tiếng Việt</small></span>${LANGS}</div>
 <button id="out" type="button" class="opt">${svg(ICON.out)}<span><b data-i="out">Đăng xuất</b></span></button></div></dialog>

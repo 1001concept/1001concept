@@ -159,6 +159,16 @@ dialog::backdrop{background:#1a1816a6;animation:fade .2s}
 @media(min-width:760px){dialog{margin:auto;border-radius:12px}#title{font-size:56px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after,dialog::backdrop{animation:none!important;transition:none!important}}
 
+/* câu khách hỏi */
+.edit textarea{font:inherit;color:inherit;border-radius:8px;width:100%;border:1px solid var(--edge);background:#fff;padding:12px 14px;resize:vertical}
+.edit .pickall{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.edit .pickall input{width:22px;min-height:22px;height:22px;flex:none;accent-color:var(--ink)}
+.sheet h3{font-size:15px;font-weight:600;margin-top:18px}
+.how{margin:6px 0 0;padding-left:20px;list-style:disc;display:grid;gap:6px;font-size:15px}
+.how li{display:list-item;border:0;padding:0;min-height:0}
+.ghost{border:1px solid var(--edge);border-radius:8px}
+.acts{flex-wrap:wrap}
+
 /* đổi ngôn ngữ */
 .langs{display:inline-flex;gap:2px;padding:3px;border-radius:10px;background:#e8e0d3;flex:none}
 .langs button{min-height:40px;min-width:48px;padding:0 10px;border-radius:7px;color:var(--mute);font-size:14px;letter-spacing:.04em}
@@ -166,6 +176,9 @@ dialog::backdrop{background:#1a1816a6;animation:fade .2s}
 #login .langs{justify-self:end;background:#37332f;margin-bottom:8px}
 #login .langs button{color:#cfc7ba;background:none;min-height:40px}
 #login .langs button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+.traoOk{font-weight:600;margin:4px 0 14px}
+.bad.trao{color:var(--brass);font-weight:600}
+.bxhR{display:grid;gap:4px;justify-items:start;padding:12px 0;border-bottom:1px solid var(--line)}.bxhR .reach{margin-top:4px}.bxhR .meta{margin:0}
 .langrow{cursor:default}
 nav button b{font-weight:inherit}
 

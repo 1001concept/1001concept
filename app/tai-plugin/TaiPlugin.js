@@ -73,7 +73,26 @@ export function Compare({ lang }) {
   );
 }
 
-const VIEWS = ['cua-so-render-143', 'cua-so-chinh-143']; // ảnh cửa sổ plugin, chữ trong text.js. Đổi ảnh thì đổi cả tên file: máy khách giữ ảnh cũ 7 ngày
+// Kéo vạch so hai ảnh cùng cỡ. files: tên file trong /images/plugin, w h: tỉ lệ ảnh
+export function Slide({ files, alts, tags, w, h, drag, start = 50, top }) {
+  const [at, setAt] = useState(start);
+  return (
+    <div className={`${s.frame} ${s.slide} ${top ? s.top2 : ''}`} style={{ '--at': `${at}%`, aspectRatio: `${w} / ${h}` }}>
+      <div className={s.pair} data-on="true">
+        <img src={`${IMG}${files[1]}.webp`} alt={alts[1]} width={w} height={h} loading="lazy" />
+        <img className={s.before} src={`${IMG}${files[0]}.webp`} alt={alts[0]} width={w} height={h} loading="lazy" />
+      </div>
+      <span className={s.line} aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="m9 7-5 5 5 5M15 7l5 5-5 5" /></svg>
+      </span>
+      <span className={s.tagL} data-off={at < 24}>{tags[0]}</span>
+      <span className={s.tagR} data-off={at > 76}>{tags[1]}</span>
+      <input type="range" min="0" max="100" step="0.5" value={at} aria-label={`${drag}: ${alts[1]}`} onChange={(e) => setAt(+e.target.value)} />
+    </div>
+  );
+}
+
+const VIEWS = ['cua-so-render-144', 'cua-so-chinh-144']; // ảnh cửa sổ plugin, chữ trong text.js. Đổi ảnh thì đổi cả tên file: máy khách giữ ảnh cũ 7 ngày
 
 export function Tool({ lang }) {
   const t = TEXT[lang].tool;
@@ -97,8 +116,8 @@ export function Tool({ lang }) {
         ))}
       </div>
       <dl className={s.more}>
-        {t.more.map(([h, d]) => (
-          <div key={h}><dt>{h}</dt><dd>{d}</dd></div>
+        {t.more.map(([h, d, pro]) => (
+          <div key={h}><dt>{h}{pro ? <span>Pro</span> : null}</dt><dd>{d}</dd></div>
         ))}
       </dl>
     </section>

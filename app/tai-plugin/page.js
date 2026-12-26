@@ -1,15 +1,24 @@
 import { notFound } from 'next/navigation';
 import { downloadReady, newest } from '@/lib/key-download';
-import { PAID, money } from '@/lib/don-hang';
+import { money, priceNow } from '@/lib/don-hang';
 import Logo from '@/components/Logo';
 import { site } from '@/content/site';
-import { Compare, Download, Tool } from './TaiPlugin';
+import { Compare, Download, Slide, Tool } from './TaiPlugin';
 import { Dock } from './Dock';
 import { PLUGINS } from './plugins';
 import { TEXT, pickLang } from './text';
 import s from './tai.module.css';
 
 export const dynamic = 'force-dynamic';
+
+const Tick = ({ label }) => <svg viewBox="0 0 24 24" width="20" height="20" role="img" aria-label={label} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>;
+
+const Say = ({ x: [name, text], pro }) => (
+  <div className={s.say}>
+    <h3>{name}{pro ? <span>Pro</span> : null}</h3>
+    <p>{text}</p>
+  </div>
+);
 
 export async function generateMetadata({ searchParams }) {
   const lang = pickLang((await searchParams)?.lang);
@@ -43,7 +52,7 @@ export default async function Page({ searchParams }) {
           <p>{t.store.lead}</p>
         </div>
         <ul className={s.grid}>
-          {PLUGINS.map((p) => ({ ...p, ...p[lang] })).map((x) => (
+          {PLUGINS.map((p) => ({ ...p, ...p[lang], now: p.sale && priceNow(orders, p.id) })).map((x) => (
             <li key={x.code}>
               <article className={s.card}>
                 <div className={s.shot}>
@@ -54,17 +63,16 @@ export default async function Page({ searchParams }) {
                   <h2>{x.name}</h2>
                   <p>{x.text}</p>
                   <p className={s.plan}>
-                    <span>{x.plan[0]}</span>
-                    <b>{x.sale ? <><s>{money(PAID[x.id].was)}</s> {money(PAID[x.id].price)}</> : x.was ? <><s>{money(x.was)}</s> {money(0)}</> : x.plan[1]}</b>
+                    <span>{x.now?.left ? x.first : x.plan[0]}</span>
+                    {!x.pro && <b>{x.sale ? <>{x.now.was && <><s>{money(x.now.was)}</s> </>}{money(x.now.price)}</> : x.was ? <><s>{money(x.was)}</s> {money(0)}</> : x.plan[1]}</b>}
                   </p>
                   <div className={s.pair2}>
-                    <a className={s.cta} {...(x.free || x.sale ? { href: x.download.replace('#', `?lang=${lang}#`) } : { href: zalo, ...out })}>{x.buy}</a>
+                    <a className={s.cta} {...(x.pro ? { href: x.download } : x.free || x.sale ? { href: x.download.replace('#', `?lang=${lang}#`) } : { href: zalo, ...out })}>{x.buy}</a>
                     {x.group && site.zaloGroup && <a className={s.ghost} href={site.zaloGroup} {...out}>{t.store.group}</a>}
                   </div>
                   {x.trial && <a className={s.trial} href={zalo} {...out}>{x.trial}</a>}
                   <div className={s.links}>
                     <a href={x.detail.startsWith('/') ? `${x.detail}?lang=${lang}` : x.detail} {...(x.detail.startsWith('/') ? out : {})}>{t.store.detail}</a>
-                    {x.download && !x.free && !x.sale && <a href={x.download.startsWith('/') ? `${x.download.replace('#', `?lang=${lang}#`)}` : x.download} {...(x.download.startsWith('/') ? out : {})}>{t.store.download}</a>}
                   </div>
                 </div>
               </article>
@@ -81,13 +89,85 @@ export default async function Page({ searchParams }) {
             <Download zip={info(files.zip)} rbz={info(files.rbz)} lang={lang} />
           </div>
           <p className={s.small}>
-            {t.hero.small[0]}<a href="#lien-he">{t.hero.small[1]}</a>{t.hero.small[2]}
+            {t.hero.small[0]}<a href="#goi">{t.hero.small[1]}</a>{t.hero.small[2]}
           </p>
         </div>
         <Compare lang={lang} />
       </section>
 
+      <section className={s.show} id="tinh-nang">
+        <div className={s.showHead}>
+          <h2>{t.show.h2}</h2>
+          <p>{t.show.lead}</p>
+        </div>
+
+        <div className={s.row}>
+          <Say x={t.show.match} />
+          <Slide files={['tn-bam-khung', 'tn-bam-anh']} tags={t.show.matchTags} alts={t.show.matchTags} w={1400} h={1045} drag={t.show.drag} />
+        </div>
+
+        <div className={s.sync}>
+          <Say x={t.show.sync} pro />
+          {t.show.syncTags.map((tag, i) => (
+            <figure key={tag}>
+              <img src={`/images/plugin/tn-dong-bo-${i + 1}.webp`} alt={tag} width={i ? 900 : 1200} height={i ? 672 : 896} loading="lazy" />
+              <figcaption>{tag}</figcaption>
+            </figure>
+          ))}
+        </div>
+
+        <div className={s.duo}>
+          <div>
+            <Slide files={['tn-doi-truoc', 'tn-doi-sau']} tags={[t.show.before, t.show.after]} alts={t.show.swapAlt} w={1376} h={768} drag={t.show.drag} start={29.5} top />
+            <Say x={t.show.swap} pro />
+          </div>
+          <div>
+            <Slide files={['tn-xoa-truoc', 'tn-xoa-sau']} tags={[t.show.before, t.show.after]} alts={t.show.eraseAlt} w={800} h={1000} drag={t.show.drag} start={42} top />
+            <Say x={t.show.erase} pro />
+          </div>
+        </div>
+
+        <div className={`${s.row} ${s.flip}`}>
+          <Say x={t.show.big} pro />
+          <Slide files={['tn-phong-truoc', 'tn-phong-sau']} tags={t.show.bigTags} alts={t.show.bigTags} w={1280} h={960} drag={t.show.drag} />
+        </div>
+
+        <p className={s.go}>
+          <a className={s.cta} href="#tai-bo-cai">{t.show.get}</a>
+          <a href="#goi">{t.show.compare}</a>
+        </p>
+      </section>
+
       <Tool lang={lang} />
+
+      <section className={s.plans} id="goi">
+        <div>
+          <h2>{t.plans.h2}</h2>
+          <p>{t.plans.lead}</p>
+        </div>
+        <table>
+          <thead>
+            <tr>{t.plans.cols.map((x) => <th key={x} scope="col">{x}</th>)}</tr>
+          </thead>
+          <tbody>
+            {t.plans.rows.map(([name, ...has]) => (
+              <tr key={name}>
+                <th scope="row">{name}</th>
+                {has.map((v, i) => <td key={i}>{typeof v === 'string' ? v : v ? <Tick label={t.plans.yes} /> : <span className={s.none} role="img" aria-label={t.plans.no}>–</span>}</td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <div className={s.prices}>
+          <h3>{t.plans.priceH}</h3>
+          <dl>
+            {t.plans.prices.map(([name, note]) => (
+              <div key={name}><dt>{name}</dt><dd>{note}</dd></div>
+            ))}
+          </dl>
+          <ul>{t.plans.notes.map((x) => <li key={x}>{x}</li>)}</ul>
+        </div>
+      </section>
 
       <section className={s.setup} id="cai-dat">
         <div>
