@@ -14,7 +14,7 @@ import d from '../detail.module.css';
 export const dynamic = 'force-dynamic';
 
 // Trang riêng của từng plugin (door, moulding, led, ceiling): ảnh, giá, nút nhắn Zalo, điểm nổi bật, bước cài, nút tải
-const OWN = { door: '1001 Door', moulding: '1001 Moulding', led: '1001SMARTLED', ceiling: '1001 SmartCeiling' };
+const OWN = { door: '1001 Door', moulding: '1001 Moulding', led: '1001SMARTLED' };
 
 export async function generateMetadata({ params, searchParams }) {
   const { id } = await params;

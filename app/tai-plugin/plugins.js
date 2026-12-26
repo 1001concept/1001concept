@@ -94,27 +94,4 @@ export const PLUGINS = [
     detail: '/tai-plugin/led',
     download: '/tai-plugin/led#tai-led',
   },
-  {
-    code: 'CLG',
-    name: '1001 SmartCeiling',
-    img: '/images/plugin/smartceiling-the.webp',
-    sale: true,
-    vi: {
-      text: 'Bấm vào phòng là có trần giật cấp kèm khe hắt sáng. 12 mẫu trần, bấm vào trần có sẵn là đổi sang mẫu khác.',
-      alt: 'Phòng khách với trần giật cấp và khe hắt sáng dựng bằng 1001 SmartCeiling',
-      plan: ['Cho 1 máy', ''],
-      first: '30 lượt mua đầu tiên',
-      buy: 'Mua và tải',
-    },
-    en: {
-      text: 'Click a room and get a tray ceiling with cove lighting. 12 designs, and one click swaps a ceiling you already placed.',
-      alt: 'Living room with a tray ceiling and cove light made with 1001 SmartCeiling',
-      plan: ['1 computer', ''],
-      first: 'First 30 buyers',
-      buy: 'Buy and download',
-    },
-    id: 'ceiling',
-    detail: '/tai-plugin/ceiling',
-    download: '/tai-plugin/ceiling#tai-tran',
-  },
 ];

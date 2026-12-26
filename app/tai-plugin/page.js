@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import { downloadReady, newest } from '@/lib/key-download';
 import { money, priceNow } from '@/lib/don-hang';
+import { readAll } from '@/lib/key-server';
 import Logo from '@/components/Logo';
 import { site } from '@/content/site';
 import { Compare, Download, Slide, Tool } from './TaiPlugin';
@@ -30,6 +31,7 @@ export default async function Page({ searchParams }) {
   const lang = pickLang((await searchParams)?.lang);
   const t = TEXT[lang];
   const files = await newest();
+  const orders = await readAll('don');
   const zalo = `https://zalo.me/${site.zalo}`;
   const phone = site.phone.replace('+84 ', '0');
   const info = (f) => (f ? { version: f.version, mb: Math.max(0.1, f.size / 1048576) } : null);
