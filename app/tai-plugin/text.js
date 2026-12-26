@@ -9,7 +9,7 @@ export const TEXT = {
     langLabel: 'Ngôn ngữ',
     store: {
       h1: 'Plugin SketchUp',
-      lead: 'Công cụ 1001Concept làm cho chính đội thiết kế của mình. 1001 Door và 1001 Moulding đang giảm 100%, 1001SMARTLED mua một lần, 1001 AI Render có bản Classic miễn phí và bản Pro.',
+      lead: 'Công cụ 1001Concept làm cho chính đội thiết kế của mình. 1001 Door và 1001 Moulding đang giảm 100%, 1001SMARTLED và 1001 SmartCeiling mua một lần, 1001 AI Render có bản Classic miễn phí và bản Pro.',
       group: 'Nhóm Zalo',
       detail: 'Xem chi tiết',
     },
@@ -240,7 +240,7 @@ export const TEXT = {
     langLabel: 'Language',
     store: {
       h1: 'SketchUp plugins',
-      lead: 'Tools 1001Concept builds for its own design team. 1001 Door and 1001 Moulding are 100% off, 1001SMARTLED is a one-time purchase, and 1001 AI Render comes as free Classic or paid Pro.',
+      lead: 'Tools 1001Concept builds for its own design team. 1001 Door and 1001 Moulding are 100% off, 1001SMARTLED and 1001 SmartCeiling are one-time purchases, and 1001 AI Render comes as free Classic or paid Pro.',
       group: 'Zalo group',
       detail: 'See details',
     },
