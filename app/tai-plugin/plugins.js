@@ -74,6 +74,27 @@ export const PLUGINS = [
     download: '/tai-plugin/led#tai-led',
   },
   {
+    code: 'CAD',
+    name: '1001CAD2SU',
+    img: '/images/plugin/cad2su-the.webp',
+    free: true,
+    vi: {
+      text: 'Mở DWG, DXF trong SketchUp, không cần AutoCAD. Chọn nét rồi xóa, làm sạch, đưa vào.',
+      alt: 'Mặt bằng CAD còn nét thừa bên trái và mặt bằng sạch trong SketchUp bên phải',
+      plan: ['Miễn phí', '0đ'],
+      buy: 'Tải miễn phí',
+    },
+    en: {
+      text: 'Open DWG and DXF in SketchUp, no AutoCAD needed. Delete stray lines, clean up, import.',
+      alt: 'CAD plan with stray lines on the left and the clean plan in SketchUp on the right',
+      plan: ['Free', '0đ'],
+      buy: 'Free download',
+    },
+    id: 'cad',
+    detail: '/tai-plugin/cad',
+    download: '/tai-plugin/cad#tai-cad',
+  },
+  {
     code: 'DOR',
     name: '1001 Door',
     img: '/images/plugin/door-the.webp',

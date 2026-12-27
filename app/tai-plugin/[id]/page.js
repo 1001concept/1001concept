@@ -13,8 +13,8 @@ import d from '../detail.module.css';
 
 export const dynamic = 'force-dynamic';
 
-// Trang riêng của từng plugin (door, moulding, led, ceiling): ảnh, giá, nút nhắn Zalo, điểm nổi bật, bước cài, nút tải
-const OWN = { door: '1001 Door', moulding: '1001 Moulding', led: '1001SMARTLED', ceiling: '1001 SmartCeiling' };
+// Trang riêng của từng plugin (door, moulding, led, ceiling, cad): ảnh, giá, nút nhắn Zalo, điểm nổi bật, bước cài, nút tải
+const OWN = { door: '1001 Door', moulding: '1001 Moulding', led: '1001SMARTLED', ceiling: '1001 SmartCeiling', cad: '1001CAD2SU' };
 
 export async function generateMetadata({ params, searchParams }) {
   const { id } = await params;
@@ -100,9 +100,9 @@ export default async function Page({ params, searchParams }) {
           </section>
 
           <div className={d.dlbar} id={`tai-${o.anchor}`}>
-            <p><b>{sale ? u.sale : free ? u.free : u.pre}</b> – {sale ? u.saleNote : free ? u.freeNote : u.preNote}</p>
+            <p><b>{sale ? u.sale : free ? (plugin.was ? u.free : card.plan[0]) : u.pre}</b> – {sale ? u.saleNote : free ? u.freeNote : u.preNote}</p>
             <div className={d.dl}>
-              {sale ? <Buy id={id} name={OWN[id]} anchor={o.anchor} lang={lang} open={canPay} price={money(sale.price)} zalo={zalo} version={f?.version} /> : <Download own={f ? { version: f.version, mb: Math.max(0.1, f.size / 1048576) } : null} lang={lang} mode={id} name={OWN[id]} anchor={o.anchor} free={free} />}
+              {sale ? <Buy id={id} name={OWN[id]} anchor={o.anchor} lang={lang} open={canPay} price={money(sale.price)} zalo={zalo} version={f?.version} /> : <Download own={f ? { version: f.version, mb: Math.max(0.1, f.size / 1048576) } : null} lang={lang} mode={id} name={OWN[id]} anchor={o.anchor} free={free} gift={free && !plugin.was} />}
             </div>
           </div>
         </div>
