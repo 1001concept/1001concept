@@ -9,7 +9,7 @@ export const TEXT = {
     langLabel: 'Ngôn ngữ',
     store: {
       h1: 'Plugin SketchUp',
-      lead: 'Công cụ 1001Concept làm cho chính đội thiết kế của mình. 1001 Door và 1001 Moulding đang giảm 100%, 1001SMARTLED và 1001 SmartCeiling mua một lần, 1001CAD2SU miễn phí, 1001 AI Render có bản Classic miễn phí và bản Pro.',
+      lead: 'Công cụ 1001Concept làm cho chính đội thiết kế của mình. 1001 Door, 1001 Moulding và 1001CAD2SU đang giảm 100%, 1001SMARTLED và 1001 SmartCeiling mua một lần, 1001 AI Render có bản Classic miễn phí và bản Pro.',
       group: 'Nhóm Zalo',
       detail: 'Xem chi tiết',
     },
@@ -193,7 +193,6 @@ export const TEXT = {
       doneRbz: 'File nằm trong thư mục Downloads. Cài đè trong Extension Manager rồi mở lại SketchUp.',
       howTo: 'Xem cách cài',
       why: 'Bản Classic miễn phí. Để lại thông tin để 1001Concept biết ai đang dùng và báo khi có bản mới.',
-      whyGift: 'Tải về không mất phí. Để lại thông tin để 1001Concept biết ai đang dùng và báo khi có bản mới.',
       whyFree: 'Plugin đang giảm 100%, tải về không mất phí. Để lại thông tin để 1001Concept biết ai đang dùng và báo khi có bản mới.',
       name: 'Họ và tên',
       phone: 'Số điện thoại',
@@ -261,7 +260,7 @@ export const TEXT = {
     langLabel: 'Language',
     store: {
       h1: 'SketchUp plugins',
-      lead: 'Tools 1001Concept builds for its own design team. 1001 Door and 1001 Moulding are 100% off, 1001SMARTLED and 1001 SmartCeiling are one-time purchases, 1001CAD2SU is free, and 1001 AI Render comes as free Classic or paid Pro.',
+      lead: 'Tools 1001Concept builds for its own design team. 1001 Door, 1001 Moulding and 1001CAD2SU are 100% off, 1001SMARTLED and 1001 SmartCeiling are one-time purchases, and 1001 AI Render comes as free Classic or paid Pro.',
       group: 'Zalo group',
       detail: 'See details',
     },
@@ -445,7 +444,6 @@ export const TEXT = {
       doneRbz: 'The file is in your Downloads folder. Install it over the old one in Extension Manager, then restart SketchUp.',
       howTo: 'See how to install',
       why: 'Classic is free. Leave your details so 1001Concept knows who is using the plugin and can tell you about new versions.',
-      whyGift: 'The download is free. Leave your details so 1001Concept knows who is using it and can tell you about new versions.',
       whyFree: 'This plugin is 100% off, so the download is free. Leave your details so 1001Concept knows who is using it and can tell you about new versions.',
       name: 'Full name',
       phone: 'Phone number',

@@ -128,8 +128,8 @@ const KEEP = 'tai1001';
 const size = (mb) => `${mb < 1 ? mb.toFixed(1).replace('.', ',') : Math.round(mb)} MB`;
 
 // mode 'door': bộ cài 1001 Door (một file .rbz); mặc định là bộ cài 1001 AI Render
-// anchor: mã khu vực của plugin riêng trên trang (cua, phao, led); free: miễn phí, không nhắc tới key; gift: miễn phí hẳn, không có giá gốc
-export function Download({ zip, rbz, own, lang, mode, name, anchor, free, gift }) {
+// anchor: mã khu vực của plugin riêng trên trang (cua, phao, led); free: miễn phí, không nhắc tới key
+export function Download({ zip, rbz, own, lang, mode, name, anchor, free }) {
   const isDoor = Boolean(mode); // plugin riêng (door, moulding, led): một file .rbz
   const t = TEXT[lang].dl;
   useEffect(() => { document.documentElement.lang = lang; }, [lang]);
@@ -247,7 +247,7 @@ export function Download({ zip, rbz, own, lang, mode, name, anchor, free, gift }
             </div>
           )}
           <form ref={form} hidden={done} method="post" action="/api/key/tai" encType="multipart/form-data" noValidate onSubmit={send}>
-            <p>{gift ? t.whyGift : free ? t.whyFree : t.why}</p>
+            <p>{free ? t.whyFree : t.why}</p>
             {field('name', t.name, { maxLength: 50, autoComplete: 'name' })}
             {field('phone', t.phone, { type: 'tel', maxLength: 20, autoComplete: 'tel' })}
             {field('email', t.email, { type: 'email', maxLength: 100, autoComplete: 'email' })}
