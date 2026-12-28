@@ -1,7 +1,7 @@
 // Trang quản lý gọi vào đây. Mọi việc trừ đăng nhập đều cần phiên đã đăng nhập.
 import { FREE, PLUGINS, TERMS, allow, change, cleanEmail, cleanMachine, cleanName, cleanPhone, expired, ipOf, json, passwordOk, plusDays, readAll, ready, sessionCookie, signedIn, today } from '@/lib/key-server';
 
-import { BANKS, PAID, PP_FEE, PRO, priceNow, cleanBank, cleanCode, cleanPaypal, endHold, grantPro, mailLink, secondOf, takeBackPro } from '@/lib/don-hang';
+import { BANKS, PAID, PP_FEE, PRO, usdOf, cleanBank, cleanCode, cleanPaypal, endHold, grantPro, mailLink, secondOf, takeBackPro } from '@/lib/don-hang';
 import { letter } from '@/lib/key-thu';
 import { boardAdmin, closed, kick, kickAll, rank } from '@/lib/bxh';
 import { give, onTrial, spend } from '@/lib/qua';
@@ -53,7 +53,7 @@ export async function POST(req) {
   if (!signedIn(req)) return json(401, { error: 'login' });
   if (b.action === 'logout') return json(200, { ok: true }, { 'Set-Cookie': sessionCookie(req, true) });
   if (b.action === 'backup') return json(200, { at: new Date().toISOString(), may: await readAll(), nguoi: await readAll('nguoi'), don: await readAll('don'), nganHang: await readAll('ngan-hang'), cauHoi: await readAll('cau-hoi'), bxh: await readAll('bxh'), uuDai: await readAll('uu-dai'), gopY: await readAll('gop-y') });
-  if (b.action === 'list') { const all = await readAll('don'); return json(200, { list: list(await readAll()), people: people(await readAll('nguoi')), orders: orders(all), bank: await readAll('ngan-hang'), banks: BANKS, ppFee: PP_FEE, prices: Object.keys(PAID).map((id) => [FREE[id] || PLUGINS[id] || id, priceNow(all, id).price]), asks: await asks(), ideas: listIdeas(await readAll('gop-y')) }); }
+  if (b.action === 'list') { const bank = await readAll('ngan-hang'); return json(200, { list: list(await readAll()), people: people(await readAll('nguoi')), orders: orders(await readAll('don')), bank, banks: BANKS, ppFee: PP_FEE, prices: Object.keys(PAID).map((id) => [id, FREE[id] || PLUGINS[id] || id, usdOf(bank.paypal, id)]), asks: await asks(), ideas: listIdeas(await readAll('gop-y')) }); }
 
   // Bảng xếp hạng Xây tháp: xem tháng này và tháng trước, loại máy có điểm không thật
   if (b.action === 'bxh' || b.action === 'bxh-loai') {
