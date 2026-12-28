@@ -175,8 +175,9 @@ dialog::backdrop{background:#1a1816a6;animation:fade .2s}
 .ghost{border:1px solid var(--edge);border-radius:8px}
 .acts{flex-wrap:wrap}
 
+a.ghost{border:1px solid var(--edge)}
 .mailgo{display:grid;place-items:center;min-height:54px;margin-top:14px;border-radius:8px;font-weight:600}
-.thu{font-size:15px;max-height:36vh;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-top:14px}
+.thu{font-size:15px;max-height:26vh;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-top:14px}
 .acts .mailbtn{flex:1 0 100%}
 
 /* đổi ngôn ngữ */

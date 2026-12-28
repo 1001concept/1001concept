@@ -1,5 +1,5 @@
 // Trang quản lý gọi vào đây. Mọi việc trừ đăng nhập đều cần phiên đã đăng nhập.
-import { FREE, PLUGINS, TERMS, allow, change, cleanMachine, cleanName, cleanPhone, expired, ipOf, json, passwordOk, plusDays, readAll, ready, sessionCookie, signedIn, today } from '@/lib/key-server';
+import { FREE, PLUGINS, TERMS, allow, change, cleanEmail, cleanMachine, cleanName, cleanPhone, expired, ipOf, json, passwordOk, plusDays, readAll, ready, sessionCookie, signedIn, today } from '@/lib/key-server';
 
 import { BANKS, PAID, PP_FEE, PRO, priceNow, cleanBank, cleanCode, cleanPaypal, endHold, grantPro, mailLink, secondOf, takeBackPro } from '@/lib/don-hang';
 import { letter } from '@/lib/key-thu';
@@ -165,6 +165,12 @@ export async function POST(req) {
       return o?.paid && o.email && o.plugin !== 'pro' ? { thu: letter(o, code, mailLink(o, code)), all: x } : null;
     }, 'don');
     return r ? json(200, { thu: r.thu, orders: orders(r.all) }) : json(400, { error: 'bad_request' });
+  }
+  // Gmail chủ dùng để gửi key: chỉ lưu trên máy chủ, không để trong mã nguồn
+  if (b.action === 'mail-from') {
+    const from = cleanEmail(b.email);
+    if (!from) return json(400, { error: 'email' });
+    return json(200, { bank: await change((x) => { x.mailFrom = from; return { ...x }; }, 'ngan-hang') });
   }
   if (b.action === 'bank') {
     const bank = cleanBank(b);
