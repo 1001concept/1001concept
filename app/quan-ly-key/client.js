@@ -170,6 +170,14 @@ function show(inside){
   if(inside)timer=setInterval(()=>{if(!document.hidden)load(true)},20000);
   else for(const d of document.querySelectorAll('dialog[open]'))d.close();
 }
+// Trên web có bản mới thì tự tải lại, chỉ khi không ai đang làm dở. Mỗi bản tải lại một lần, để không lặp mãi.
+function fresh(ban){
+  if(!ban||ban===document.documentElement.dataset.ban)return;
+  const a=document.activeElement;
+  if(document.querySelector('dialog[open]')||multi||$('#q').value||$('#msg').textContent||(a&&a.tagName==='INPUT'))return;
+  try{if(sessionStorage.getItem('ban1001')===ban)return;sessionStorage.setItem('ban1001',ban);sessionStorage.setItem('tab1001',tab)}catch{return}
+  location.reload();
+}
 async function load(quiet){
   try{
     const j=await api({action:'list'}),first=$('#app').hidden,s=JSON.stringify(j)+now();
@@ -177,6 +185,7 @@ async function load(quiet){
     if(first){show(true);setup().catch(()=>{})}
     if(first||s!==last)draw(); // không vẽ lại khi không có gì mới, để khỏi mất chỗ đang chạm
     last=s;
+    if(quiet&&!first)fresh(j.ban);
   }catch(e){if(!quiet)throw e;if(!$('#app').hidden)say(e.message,true)}
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('#app').hidden)load(true)});
@@ -650,5 +659,6 @@ $('#backup').onclick=async()=>{
   }catch(e){$('#more').close();say(e.message,true)}
 };
 $('#out').onclick=async()=>{try{await api({action:'logout'})}catch{}data=[];people=[];last='';tab='wait';$('#list').replaceChildren();show(false)};
+try{const t=sessionStorage.getItem('tab1001');sessionStorage.removeItem('tab1001');if(['wait','ok','off','dl'].includes(t))tab=t}catch{}
 load(true).then(()=>{if($('#app').hidden)show(false)});
 `;

@@ -3,6 +3,7 @@ import { randomBytes } from 'node:crypto';
 import { ready } from '@/lib/key-server';
 import { JS } from './client';
 import { CSS } from './css';
+import { BAN } from './ban';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -33,7 +34,7 @@ const TABS = [
 ];
 
 const page = (nonce) => `<!DOCTYPE html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="vi" data-ban="${BAN}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#262422"><title>Duyệt key 1001</title>
 <link rel="manifest" href="/quan-ly-key/manifest.webmanifest" crossorigin="use-credentials"><link rel="apple-touch-icon" href="/images/app/key-180.png"><link rel="icon" href="/images/app/key-192.png">
 <meta name="apple-mobile-web-app-title" content="Duyệt key"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
