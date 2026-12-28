@@ -1,9 +1,9 @@
 // Bản Pro của 1001 AI Render, gọi từ cửa sổ Pro trong plugin.
 // 'info' giá và còn dùng thử được không, 'trial' dùng thử 3 ngày (mỗi máy một lần),
 // 'info' và 'order' kèm ma (mã ưu đãi của nhóm) thì key tháng đầu có giá riêng.
-// 'order' tạo đơn key tháng, năm hoặc gói 2 máy cho đúng máy này, 'join' máy thứ hai nhập mã đơn gói 2 máy, 'said' báo đã chuyển khoản (máy được mở tạm đến hết ngày mai, một lần), 'status' hỏi đơn.
+// 'order' tạo đơn key tháng, năm hoặc gói 2 máy cho đúng máy này, 'join' máy thứ hai nhập mã đơn gói 2 máy, 'said' báo đã chuyển khoản hoặc đã trả qua PayPal (máy được mở tạm đến hết ngày mai, một lần), 'status' hỏi đơn.
 // Chủ bấm Đã nhận tiền trong app Duyệt key thì máy được cộng ngày, plugin tự lấy key qua /api/key.
-import { BANKS, PRO, TRIAL_DAYS, addProOrder, canTry, findOrder, firstPrice, grantPro, holding, joinPro, newBuyer, payload, qr, secondOf, startHold, startTrial, tryCode } from '@/lib/don-hang';
+import { BANKS, PRO, TRIAL_DAYS, addProOrder, canTry, findOrder, firstPrice, grantPro, holding, isPair, joinPro, newBuyer, payload, paypalOf, qr, secondOf, startHold, startTrial, tryCode, usdOf, usdPro } from '@/lib/don-hang';
 import { notify } from '@/lib/key-notify';
 import { cheated } from '@/lib/bxh';
 import { voucherOf } from '@/lib/qua';
@@ -14,7 +14,9 @@ export const dynamic = 'force-dynamic';
 
 function view(token, [code, o], bank, m) {
   const out = { token, code, term: o.term, days: o.days, amount: o.amount, second: Boolean(o.second), status: o.paid ? 'paid' : o.said ? 'said' : 'wait', hold: o.paid ? null : holding(m, code) };
-  if (o.paid || !bank.account) return out;
+  if (o.paid) return out;
+  Object.assign(out, { via: o.via, paypal: paypalOf(bank, o) });
+  if (!bank.account || !o.amount) return out;
   return { ...out, bank: { name: BANKS[bank.bin], account: bank.account, holder: bank.holder }, qr: qr(payload(bank, o.amount, code)) };
 }
 
@@ -38,12 +40,19 @@ export async function POST(req) {
     // máy đã mua gói 2 máy: đưa lại mã đơn để nhập ở máy thứ hai
     const [don, may] = [await readAll('don'), await readAll()];
     const deal = b.token ? findOrder(don, b.token) : null;
-    const pair = deal && deal[1].term === 'doi' && deal[1].paid && deal[1].machine === machine ? { code: deal[0], second: Boolean(deal[1].second) } : null;
+    const pair = deal && isPair(deal[1]) && deal[1].paid && deal[1].machine === machine ? { code: deal[0], second: Boolean(deal[1].second) } : null;
     const v = voucherOf(may[machine], don, machine);
     const old = firstPrice(may[machine], don, machine);
     const uuDai = old || !typed ? undefined : tryCode(may[machine], don, machine, b.ma, ma);
+    const first = old || (uuDai === 'ok' ? PRO.thang.first : null);
+    // giá PayPal từng gói: [giá phải trả, giá thường, giá gạch đi]. Chưa bật PayPal thì không gửi, cửa sổ Pro chỉ hiện chuyển khoản.
+    const pp = bank.paypal;
+    const usd = pp && Object.fromEntries(Object.entries(PRO).map(([t, { price, days, usdWas }]) => {
+      const now = t === 'thang' && first ? first : v && days < 365 ? price - v.giam : null;
+      return [t, [now ? usdPro(pp, t, now, price) : usdOf(pp, t), usdOf(pp, t), usdWas].map(Number)];
+    }));
     // coMa: hiện ô nhập mã trong cửa sổ Pro
-    return json(200, { uuDai, coMa: Boolean(ma) && !old && newBuyer(may[machine], don, machine), pair, voucher: v && { giam: v.giam, han: v.han }, doi: PRO.doi.price, thang: PRO.thang.price, first: old || (uuDai === 'ok' ? PRO.thang.first : null), nam: PRO.nam.price, trialDays: TRIAL_DAYS, trial: canTry(may[machine]), sell: Boolean(bank.account) });
+    return json(200, { uuDai, coMa: Boolean(ma) && !old && newBuyer(may[machine], don, machine), pair, voucher: v && { giam: v.giam, han: v.han }, doi: PRO.doi.price, thang: PRO.thang.price, first, usd, nam: PRO.nam.price, trialDays: TRIAL_DAYS, trial: canTry(may[machine]), sell: Boolean(bank.account) });
   }
 
   if (b.action === 'trial' || b.action === 'order') {
@@ -59,18 +68,19 @@ export async function POST(req) {
     }
     if (!Object.hasOwn(PRO, String(b.term))) return json(400, { error: 'bad_request' });
     const bank = await readAll('ngan-hang');
-    if (!bank.account) return json(409, { error: 'no_bank' });
+    // gói chưa có giá chuyển khoản thì chỉ mua qua PayPal
+    if (b.via === 'paypal' ? !bank.paypal : !bank.account || !PRO[b.term].price) return json(409, { error: 'no_bank' });
     const m = (await readAll())[machine];
     if (cheated(m)) return json(403, { error: 'stopped' });
     let wrong = null; // mã ưu đãi không dùng được: báo khách, không tạo đơn với giá khác giá đang hiện
     const made = await change((all) => {
-      // giá tháng đầu và voucher không cộng dồn: voucher để dành cho lần sau. Key năm không dùng voucher.
+      // giá tháng đầu và voucher không cộng dồn: voucher để dành cho lần sau. Key năm không dùng voucher. goc: giá trước khi giảm.
       const old = b.term === 'thang' && firstPrice(m, all, machine);
       const code = b.term === 'thang' && typed && !old && tryCode(m, all, machine, b.ma, ma);
       if (code && code !== 'ok') { wrong = code; return null; }
       const first = old || (code && PRO.thang.first);
-      const v = !first && b.term !== 'nam' && voucherOf(m, all, machine);
-      const token = addProOrder(all, b.term, { name, phone, machine, ...(v && { voucher: v.id }), ...(code && { uuDai: ma }) }, first || (v ? PRO[b.term].price - v.giam : undefined));
+      const v = !first && PRO[b.term].days < 365 && voucherOf(m, all, machine);
+      const token = addProOrder(all, b.term, { name, phone, machine, ...(v && { voucher: v.id }), ...(code && { uuDai: ma }), ...((first || v) && { goc: PRO[b.term].price }) }, first || (v ? PRO[b.term].price - v.giam : undefined));
       return token && { token, order: findOrder(all, token) };
     }, 'don');
     if (wrong) return json(409, { error: wrong === 'het' ? 'code_used' : 'code' });
@@ -96,17 +106,19 @@ export async function POST(req) {
     return found ? json(200, view(b.token, found, await readAll('ngan-hang'), (await readAll())[machine])) : json(404, { error: 'no_order' });
   }
   if (b.action === 'said') {
+    const bank = await readAll('ngan-hang');
     const r = await change((all) => {
       const found = mine(all);
       if (!found) return null;
       const fresh = !found[1].said && !found[1].paid;
       if (fresh) found[1].said = new Date().toISOString();
+      if (fresh && bank.paypal && (b.via === 'paypal' || !found[1].amount)) Object.assign(found[1], { via: 'paypal', usd: paypalOf(bank, found[1]).usd });
       return { found, fresh };
     }, 'don');
     if (!r) return json(404, { error: 'no_order' });
     if (r.fresh) await change((all) => startHold(all, r.found[1], r.found[0]));
-    if (r.fresh) notify('mua-pro', `${r.found[1].name} (${r.found[0]})`);
-    return json(200, view(b.token, r.found, await readAll('ngan-hang'), (await readAll())[machine]));
+    if (r.fresh) notify('mua-pro', `${r.found[1].name} (${r.found[0]}${r.found[1].via ? `, PayPal ${r.found[1].usd} USD` : ''})`);
+    return json(200, view(b.token, r.found, bank, (await readAll())[machine]));
   }
   return json(400, { error: 'bad_request' });
 }
