@@ -2,12 +2,12 @@
 // Nằm trong String.raw nên không được dùng dấu nháy ngược hay dấu $ liền ngoặc nhọn ở trong.
 export const JS = String.raw`
 const $=s=>document.querySelector(s);
-let data=[],people=[],orders=[],asks=[],ideas=[],bank={},banks={},plug='air',tab='wait',multi=false,picked=new Set(),last='',timer,msgTimer;
+let data=[],people=[],orders=[],asks=[],ideas=[],bank={},banks={},ppFee={},prices=[],plug='air',tab='wait',multi=false,picked=new Set(),last='',timer,msgTimer;
 // ── Chữ của app, hai ngôn ngữ. Thêm chữ mới: thêm vào cả vi và en. ──
 const L={
 vi:{terms:['3 ngày','7 ngày','30 ngày','90 ngày','6 tháng','1 năm','Không hạn'],do:{wait:'Duyệt',ok:'Gia hạn',off:'Cấp lại'},
  today:' hôm nay',onDay:' ngày ',noLimit:'Không hạn',daysLeft:n=>'Còn '+n+' ngày',endsToday:'Hết hôm nay',
- err:{code:'Mã cần từ 4 đến 16 chữ hoặc số, không dấu.',password:'Mật khẩu không đúng.',limit:'Thử quá nhiều lần. Chờ 10 phút rồi thử lại.',login:'Phiên đã hết. Đăng nhập lại.',no_phone:'Số điện thoại chưa đúng.',given:'Máy này đã nhận món quà đó rồi, hoặc đang bị dừng key.',bank:'Kiểm tra lại: chọn ngân hàng, số tài khoản và tên chủ tài khoản.'},
+ err:{code:'Mã cần từ 4 đến 16 chữ hoặc số, không dấu.',password:'Mật khẩu không đúng.',limit:'Thử quá nhiều lần. Chờ 10 phút rồi thử lại.',login:'Phiên đã hết. Đăng nhập lại.',no_phone:'Số điện thoại chưa đúng.',given:'Máy này đã nhận món quà đó rồi, hoặc đang bị dừng key.',bank:'Kiểm tra lại: chọn ngân hàng, số tài khoản và tên chủ tài khoản.',paypal:'Kiểm tra lại: link dạng paypal.me/ten, tỷ giá từ 15.000 đến 50.000, thuế từ 0 đến 30, số đơn từ 1 đến 500, giá thấp nhất từ 0 đến 100 USD.'},
  offline:'Không kết nối được. Kiểm tra mạng rồi thử lại.',server:'Máy chủ báo lỗi. Thử lại sau.',
  state:{wait:'đang chờ duyệt',ok:'đang dùng',off:'đã dừng'},
  title:{wait:n=>n?n+' máy đang chờ duyệt':'Không có ai đang chờ',ok:n=>n+' máy đang dùng',off:n=>n+' máy đã dừng',dl:n=>n+' người đã tải'},
@@ -58,16 +58,16 @@ vi:{terms:['3 ngày','7 ngày','30 ngày','90 ngày','6 tháng','1 năm','Không
   said:t=>'Báo đã chuyển lúc '+t,at:t=>'Đặt lúc '+t,notSaid:'Chưa báo chuyển khoản',got:'Đã nhận tiền',sureGot:'Chắc chắn đã nhận tiền',drop:'Xóa đơn',sureDrop:'Chắc chắn xóa',undo:'Bỏ xác nhận',sureUndo:'Chắc chắn bỏ xác nhận',
   fCode:'Nội dung chuyển khoản',fAmount:'Số tiền',fAt:'Đặt lúc',fSaid:'Báo đã chuyển',fPaid:'Xác nhận lúc',check:'Đối chiếu số tiền và nội dung trong tài khoản ngân hàng trước khi xác nhận.',
   fTermPro:'Gói',hold:'Đã mở tạm Pro đến hết ngày',second:'Máy thứ hai',noSecond:'Chưa nhập mã',moveTwo:'Gỡ máy thứ hai',sureTwo:'Chắc chắn gỡ máy thứ hai',okTwo:'Đã gỡ máy thứ hai. Nhập lại mã đơn trên máy khác là dùng được.',termPro:{doi:'Gói 2 máy (30 ngày)',thang:'Key tháng (30 ngày)',nam:'Key năm (365 ngày)'},okPro:n=>'Đã xác nhận. Máy của '+n+' tự lên Pro trong ít phút.',okPaid:n=>'Đã xác nhận. '+n+' tải được plugin ngay.',fDown:'Tải lúc',fMach:'Máy đã kích hoạt',noDown:'Chưa tải',noMach:'Chưa kích hoạt',again:'Cho tải lại',sureAgain:'Chắc chắn cho tải lại',okAgain:'Khách tải lại được một lần nữa.',move:'Cho đổi máy',sureMove:'Chắc chắn đổi máy',okMove:'Đã gỡ máy cũ. Khách tải và kích hoạt trên máy mới được.',okUndo:'Đã bỏ xác nhận.',okDrop:'Đã xóa đơn.',bought:'Đã mua',before:'Tải lúc còn miễn phí',
-  bank:'Tài khoản nhận tiền',bankNote:'Mã QR trên trang mua sẽ chuyển tiền vào tài khoản này. Nhập xong hãy quét thử bằng app ngân hàng.',pickBank:'Chọn ngân hàng',account:'Số tài khoản',holder:'Tên chủ tài khoản',saveBank:'Lưu tài khoản',okBank:'Đã lưu tài khoản nhận tiền.',noBank:'Chưa có tài khoản nhận tiền nên trang mua chưa hiện mã QR.',setBank:'Nhập tài khoản'},
+  bank:'Tài khoản nhận tiền',bankNote:'Mã QR trên trang mua sẽ chuyển tiền vào tài khoản này. Nhập xong hãy quét thử bằng app ngân hàng.',pickBank:'Chọn ngân hàng',account:'Số tài khoản',holder:'Tên chủ tài khoản',saveBank:'Lưu tài khoản',okBank:'Đã lưu tài khoản nhận tiền.',noBank:'Chưa có tài khoản nhận tiền nên trang mua chưa hiện mã QR.',setBank:'Nhập tài khoản',mailKey:'Gửi key qua email',mailAgain:'Gửi lại key',mailTitle:'Gửi key cho khách',mailTo:'Gửi tới',mailSub:'Tiêu đề',mailGo:'Mở app email để gửi',mailCopy:'Chép nội dung thư',mailCopied:'Đã chép nội dung thư.',mailNote:'Thư đã điền sẵn, bạn xem lại rồi bấm gửi trong app email. Khách tải bộ cài từ link trong thư.',fMail:'Soạn email lúc',noMail:'Chưa gửi',pp:'PayPal',ppNote:'Giá USD đã cộng phí PayPal, phí rút tiền và thuế để tiền về tay vẫn đủ giá gốc, làm tròn lên 0,5 USD. Đơn vẫn do bạn xác nhận. Để trống ô link là tắt.',ppTax:'Thuế trên doanh thu (%)',ppGet:(n,v,u,g)=>n+': giá '+v+', khách trả '+u+' USD, bạn còn khoảng '+g,ppFoot:'Đã trừ phí nhận 4,4% + 0,30 USD, đổi sang tiền Việt 4%, thuế và phí rút 60.000đ chia cho số đơn ở trên. Rút khi gom chưa đủ số đơn đó thì tiền về tay ít hơn.',ppGom:'Gom bao nhiêu đơn rồi rút một lần',ppMin:'Giá thấp nhất một plugin (USD)',ppLink:'Link PayPal.Me',ppRate:'1 USD tính bằng bao nhiêu đồng',ppSave:'Lưu PayPal',ppOk:'Đã bật PayPal. Hãy mở thử link trên trang mua.',ppOff:'Đã tắt PayPal.',ppCheck:'Mở PayPal, đối chiếu số USD, giờ trả và mã đơn trong ghi chú trước khi xác nhận. Khách có thể quên ghi mã.',fVia:'Trả qua'},
  bxh:{title:'Bảng xếp hạng Xây tháp',nay:m=>'Tháng '+m+', đang tính',chot:m=>'Tháng '+m+', đã chốt',cho:m=>'Tháng '+m+', chốt sau ngày 2',none:'Chưa có ai tham gia.',row:(t,k)=>t+' tầng trong một lượt, kỷ lục '+k,chua:'Chưa có tên và số điện thoại. Khách nhắn Zalo thì đối chiếu mã máy.',give:q=>'Trao '+q,sure:q=>'Chắc chắn trao '+q,gave:q=>'Đã trao '+q,ok:(q,n)=>'Đã trao '+q+' cho '+n+'.',off:n=>'voucher giảm '+n,days:n=>n+' ngày Pro',plan:{pro:'Đang dùng Pro',classic:'Đang dùng Classic'},t1:'Quà mốc 1001 tầng',gl:'Gian lận: kích và thu hồi key',sureGl:'Chắc chắn kích và thu hồi key',okGl:n=>'Đã kích '+n+' và thu hồi key.',n1:'Dán mã máy, hoặc cả tin nhắn Zalo của khách. Gói nào cũng được 30 ngày Pro, máy đang dùng Pro thì cộng thêm vào hạn. Mỗi máy một lần.',l1:'Mã máy',g1:'Trao quà 1001 tầng',bad1:'Không thấy mã máy dạng ABCDE-12345.',out:'Loại khỏi bảng',sureOut:'Chắc chắn loại',okOut:'Đã loại khỏi bảng.'},
  uudai:{title:'Mã ưu đãi nhóm',note:(g,p)=>'Ai nhập mã này trong cửa sổ mua Pro thì tháng đầu còn '+g+' thay vì '+p+'. Mỗi máy một lần, không dùng cho gói 2 máy và key năm.',label:'Mã, từ 4 đến 16 chữ hoặc số không dấu',save:'Lưu mã',ok:m=>'Đang nhận mã '+m+'.',none:'Chưa có mã nào đang bật.',on:m=>'Đang bật: '+m,count:(a,b)=>a+' người đã mua bằng mã này, '+b+' đơn đang chờ tiền.',off:'Tắt mã',sureOff:'Chắc chắn tắt mã',okOff:'Đã tắt mã ưu đãi.'},
- html:{uudai:'Mã ưu đãi nhóm',uudaiNote:'Giảm giá tháng đầu cho người có mã',bxh:'Bảng xếp hạng Xây tháp',bxhNote:'Top 3 mỗi tháng trong 1001 AI Render',bank:'Tài khoản nhận tiền',bankNote:'Dùng cho mã QR ở trang mua plugin',title:'Duyệt key',pass:'Mật khẩu quản lý',signin:'Đăng nhập',settings:'Cài đặt',tip:'Bật thông báo để biết ngay khi có người xin key.',tipgo:'Bật',
+ html:{uudai:'Mã ưu đãi nhóm',uudaiNote:'Giảm giá tháng đầu cho người có mã',bxh:'Bảng xếp hạng Xây tháp',bxhNote:'Top 3 mỗi tháng trong 1001 AI Render',bank:'Tài khoản nhận tiền',bankNote:'Dùng cho mã QR ở trang mua plugin',pp:'PayPal',ppNote:'Cho khách nước ngoài mua plugin trên web',title:'Duyệt key',pass:'Mật khẩu quản lý',signin:'Đăng nhập',settings:'Cài đặt',tip:'Bật thông báo để biết ngay khi có người xin key.',tipgo:'Bật',
   q:'Tên, số điện thoại',qLabel:'Tìm theo tên, số điện thoại, mã máy',lists:'Danh sách',tabs:['Chờ duyệt','Đang dùng','Đã dừng','Đã tải'],
   bell:'Thông báo',install:'Cài app lên máy này',installNote:'Mở từ màn hình chính như app thường',link:'Chép link tải',linkNote:'Dán vào nhóm chat để họ tự tải và cài',
   addm:'Thêm máy thủ công',addmNote:'Cho máy chưa xin key được qua website',backup:'Tải bản sao lưu',backupNote:'Máy chủ tự sao lưu mỗi ngày, giữ 60 ngày',out:'Đăng xuất',lang:'Ngôn ngữ',langNote:'Tiếng Việt'}},
 en:{terms:['3 days','7 days','30 days','90 days','6 months','1 year','No limit'],do:{wait:'Approve',ok:'Extend',off:'Reissue'},
  today:' today',onDay:' on ',noLimit:'No limit',daysLeft:n=>n+(n===1?' day left':' days left'),endsToday:'Ends today',
- err:{code:'The code needs 4 to 16 letters or digits.',password:'Wrong password.',limit:'Too many tries. Wait 10 minutes and try again.',login:'Your session has ended. Sign in again.',no_phone:'The phone number is wrong.',given:'This machine already has that reward, or its key is stopped.',bank:'Check the bank, account number and account holder.'},
+ err:{code:'The code needs 4 to 16 letters or digits.',password:'Wrong password.',limit:'Too many tries. Wait 10 minutes and try again.',login:'Your session has ended. Sign in again.',no_phone:'The phone number is wrong.',given:'This machine already has that reward, or its key is stopped.',bank:'Check the bank, account number and account holder.',paypal:'Check the link (paypal.me/name) and a rate from 15,000 to 50,000, tax from 0 to 30, 1 to 500 orders, lowest price from 0 to 100 USD.'},
  offline:'Cannot connect. Check the network and try again.',server:'The server reported an error. Try again later.',
  state:{wait:'waiting for approval',ok:'in use',off:'stopped'},
  title:{wait:n=>n?n+(n===1?' machine waiting':' machines waiting'):'No one is waiting',ok:n=>n+(n===1?' machine in use':' machines in use'),off:n=>n+(n===1?' machine stopped':' machines stopped'),dl:n=>n+(n===1?' person downloaded':' people downloaded')},
@@ -118,10 +118,10 @@ en:{terms:['3 days','7 days','30 days','90 days','6 months','1 year','No limit']
   said:t=>'Reported paid '+t,at:t=>'Ordered '+t,notSaid:'No transfer reported',got:'Payment received',sureGot:'Confirm payment received',drop:'Delete order',sureDrop:'Confirm delete',undo:'Undo confirmation',sureUndo:'Confirm undo',
   fCode:'Transfer note',fAmount:'Amount',fAt:'Ordered',fSaid:'Reported paid',fPaid:'Confirmed',check:'Match the amount and the note in your bank account before confirming.',
   fTermPro:'Plan',hold:'Pro open until',second:'Second computer',noSecond:'Code not entered',moveTwo:'Remove second computer',sureTwo:'Confirm removal',okTwo:'Second computer removed. The order code works again on another computer.',termPro:{doi:'2 computers (30 days)',thang:'Monthly key (30 days)',nam:'Yearly key (365 days)'},okPro:n=>'Confirmed. '+n+' switches to Pro within minutes.',okPaid:n=>'Confirmed. '+n+' can download the plugin now.',fDown:'Downloaded',fMach:'Active on',noDown:'Not yet',noMach:'Not activated',again:'Allow another download',sureAgain:'Confirm another download',okAgain:'The buyer can download once more.',move:'Move to another computer',sureMove:'Confirm move',okMove:'Old computer released. The buyer can download and activate on a new one.',okUndo:'Confirmation undone.',okDrop:'Order deleted.',bought:'Purchased',before:'Downloaded while free',
-  bank:'Receiving account',bankNote:'The QR code on the purchase page sends money to this account. Scan it with a banking app to check after saving.',pickBank:'Choose a bank',account:'Account number',holder:'Account holder',saveBank:'Save account',okBank:'Receiving account saved.',noBank:'No receiving account yet, so the purchase page shows no QR code.',setBank:'Add account'},
+  bank:'Receiving account',bankNote:'The QR code on the purchase page sends money to this account. Scan it with a banking app to check after saving.',pickBank:'Choose a bank',account:'Account number',holder:'Account holder',saveBank:'Save account',okBank:'Receiving account saved.',noBank:'No receiving account yet, so the purchase page shows no QR code.',setBank:'Add account',mailKey:'Email the key',mailAgain:'Email the key again',mailTitle:'Send the key',mailTo:'To',mailSub:'Subject',mailGo:'Open email app to send',mailCopy:'Copy the message',mailCopied:'Message copied.',mailNote:'The message is filled in. Check it, then press send in your email app. The buyer downloads the installer from the link.',fMail:'Email prepared',noMail:'Not sent',pp:'PayPal',ppNote:'The USD price includes PayPal fees, withdrawal fee and tax so you still receive the full price, rounded up to 0.5 USD. You still confirm each order. Leave the link empty to turn it off.',ppTax:'Tax on revenue (%)',ppGet:(n,v,u,g)=>n+': price '+v+', buyer pays '+u+' USD, you keep about '+g,ppFoot:'After the 4.4% + 0.30 USD receiving fee, 4% conversion to VND, tax and the 60,000 VND withdrawal fee split across the orders above. Withdrawing sooner leaves you less.',ppGom:'Orders per withdrawal',ppMin:'Lowest price per plugin (USD)',ppLink:'PayPal.Me link',ppRate:'VND per 1 USD',ppSave:'Save PayPal',ppOk:'PayPal is on. Try the link on the purchase page.',ppOff:'PayPal is off.',ppCheck:'Open PayPal and match the USD amount, time and order code in the note before confirming. The buyer may forget the code.',fVia:'Paid with'},
  bxh:{title:'1001 Tower leaderboard',nay:m=>'Month '+m+', in progress',chot:m=>'Month '+m+', final',cho:m=>'Month '+m+', final after the 2nd',none:'No one has joined yet.',row:(t,k)=>t+' floors in one round, record '+k,chua:'No name or phone number yet. Match the machine code when they message on Zalo.',give:q=>'Give '+q,sure:q=>'Confirm '+q,gave:q=>'Given: '+q,ok:(q,n)=>'Gave '+q+' to '+n+'.',off:n=>n+' off voucher',days:n=>n+' days of Pro',plan:{pro:'On Pro',classic:'On Classic'},t1:'1001-floor reward',n1:'Paste the machine code or the whole Zalo message. Every plan gets 30 days of Pro; on Pro machines they are added to the end date. Once per machine.',l1:'Machine code',g1:'Give the 1001-floor reward',bad1:'No machine code like ABCDE-12345 found.',out:'Remove from the board',sureOut:'Confirm remove',okOut:'Removed from the board.',gl:'Cheating: remove and revoke key',sureGl:'Confirm remove and revoke',okGl:n=>'Removed '+n+' and revoked the key.'},
  uudai:{title:'Group discount code',note:(g,p)=>'Anyone who enters this code in the Pro window pays '+g+' instead of '+p+' for the first month. Once per computer, not for the 2-computer or yearly plan.',label:'Code, 4 to 16 letters or digits',save:'Save code',ok:m=>'Code '+m+' is on.',none:'No code is on.',on:m=>'On: '+m,count:(a,b)=>a+' bought with this code, '+b+' orders waiting for payment.',off:'Turn code off',sureOff:'Confirm turning it off',okOff:'Discount code is off.'},
- html:{uudai:'Group discount code',uudaiNote:'First-month price for people with the code',bxh:'1001 Tower leaderboard',bxhNote:'Top 3 each month in 1001 AI Render',bank:'Receiving account',bankNote:'Used for the QR code on the purchase page',title:'Key approval',pass:'Admin password',signin:'Sign in',settings:'Settings',tip:'Turn on notifications to know as soon as someone asks for a key.',tipgo:'Turn on',
+ html:{uudai:'Group discount code',uudaiNote:'First-month price for people with the code',bxh:'1001 Tower leaderboard',bxhNote:'Top 3 each month in 1001 AI Render',bank:'Receiving account',bankNote:'Used for the QR code on the purchase page',pp:'PayPal',ppNote:'For buyers outside Vietnam on the website',title:'Key approval',pass:'Admin password',signin:'Sign in',settings:'Settings',tip:'Turn on notifications to know as soon as someone asks for a key.',tipgo:'Turn on',
   q:'Name, phone number',qLabel:'Search by name, phone number, machine code',lists:'Lists',tabs:['Waiting','In use','Stopped','Downloads'],
   bell:'Notifications',install:'Install the app on this device',installNote:'Open it from the home screen like any app',link:'Copy download link',linkNote:'Paste into a group chat so people can download and install',
   addm:'Add a machine by hand',addmNote:'For a machine that cannot ask for a key online',backup:'Download a backup',backupNote:'The server backs up daily and keeps 60 days',out:'Sign out',lang:'Language',langNote:'English'}}};
@@ -173,7 +173,7 @@ function show(inside){
 async function load(quiet){
   try{
     const j=await api({action:'list'}),first=$('#app').hidden,s=JSON.stringify(j)+now();
-    data=j.list;people=j.people;orders=j.orders||[];asks=j.asks||[];ideas=j.ideas||[];bank=j.bank||{};banks=j.banks||{};
+    data=j.list;people=j.people;orders=j.orders||[];asks=j.asks||[];ideas=j.ideas||[];bank=j.bank||{};banks=j.banks||{};ppFee=j.ppFee||{};prices=j.prices||[];
     if(first){show(true);setup().catch(()=>{})}
     if(first||s!==last)draw(); // không vẽ lại khi không có gì mới, để khỏi mất chỗ đang chạm
     last=s;
@@ -340,32 +340,43 @@ function ideaOpen(a){
 }
 function orderRow(o){
   const li=el('li'),b=btn(null,'who',()=>order(o)),t=el('span');
-  t.append(el('b',o.name),el('small',o.code+' · '+money(o.amount)),el('small',o.paid?T.sell.fPaid+' '+when(o.paid):o.said?T.sell.said(when(o.said)):T.sell.at(when(o.at))+'. '+T.sell.notSaid));
+  t.append(el('b',o.name),el('small',o.code+' · '+(o.via?'PayPal '+o.usd+' USD':money(o.amount))),el('small',o.paid?T.sell.fPaid+' '+when(o.paid):o.said?T.sell.said(when(o.said)):T.sell.at(when(o.at))+'. '+T.sell.notSaid));
   b.append(t,icon('go'));li.append(b);return li;
 }
 function order(o){
   const s=T.sell,acts=el('div',null,'acts');
   const go=(action,done)=>async b=>{
     b.disabled=true;
-    try{const r=await api({action,code:o.code});orders=r.orders;if(r.list)data=r.list;sheet.close();say(done);draw()}catch(e){b.disabled=false;fail(e)}
+    try{const r=await api({action,code:o.code});orders=r.orders;if(r.list)data=r.list;sheet.close();say(done);draw();if(action==='paid'&&o.email&&o.plugin!=='pro')await mailKey(o)}catch(e){b.disabled=false;fail(e)}
   };
   const pro=o.plugin==='pro';
   if(pro){if(o.paid&&o.second)acts.append(danger(s.moveTwo,s.sureTwo,go('move',s.okTwo)))}
   else if(o.paid&&o.machine)acts.append(danger(s.move,s.sureMove,go('move',s.okMove)));
   else if(o.down)acts.append(danger(s.again,s.sureAgain,go('again',s.okAgain)));
+  if(o.paid&&!pro&&o.email)acts.append(btn(o.mail?s.mailAgain:s.mailKey,'cta mailbtn',e=>{const b=e.currentTarget;b.disabled=true;mailKey(o).catch(x=>{b.disabled=false;fail(x)})}));
   if(o.paid)acts.append(danger(s.undo,s.sureUndo,go('unpaid',s.okUndo)));
   else acts.append(danger(s.drop,s.sureDrop,go('drop',s.okDrop)));
   const info=[[s.fCode,o.code],[s.fAmount,money(o.amount)],[s.fAt,when(o.at)],[s.fSaid,o.said?when(o.said):s.notSaid]];
+  if(o.via)info.splice(2,0,[s.fVia,'PayPal, '+o.usd+' USD']);
   if(pro)info.push([s.fTermPro,s.termPro[o.term]],[T.fMachine,o.machine],...(o.term==='doi'?[[s.second,o.second||s.noSecond]]:[]));
   const giu=pro&&!o.paid&&data.find(m=>m.machine===o.machine)?.hold;
   if(giu?.code===o.code)info.push([s.hold,giu.end.split('-').reverse().join('/')]);
   if(o.paid&&pro)info.push([s.fPaid,when(o.paid)]);
-  else if(o.paid)info.push([s.fPaid,when(o.paid)],[s.fDown,o.down?when(o.down):s.noDown],[s.fMach,o.machine||s.noMach]);
+  else if(o.paid)info.push([s.fPaid,when(o.paid)],[s.fMail,o.mail?when(o.mail):s.noMail],[s.fDown,o.down?when(o.down):s.noDown],[s.fMach,o.machine||s.noMach]);
   const yes=btn(s.got,'cta go',()=>{ // bấm hai lần để khỏi lỡ tay
     if(yes.dataset.sure)return go('paid',(pro?s.okPro:s.okPaid)(o.name))(yes);
     yes.dataset.sure='1';yes.textContent=s.sureGot;setTimeout(()=>{delete yes.dataset.sure;yes.textContent=s.got},5000);
   });
-  open(o.name,reach(o.phone,o.email),facts(info),o.paid?null:el('p',s.check,'meta'),o.paid?null:yes,acts);
+  open(o.name,reach(o.phone,o.email),facts(info),o.paid?null:el('p',o.via?s.ppCheck:s.check,'meta'),o.paid?null:yes,acts);
+}
+// Thư có key và link tải: xem trước, bấm một nút là mở app email với nội dung điền sẵn
+async function mailKey(o){
+  const s=T.sell,r=await api({action:'mail',code:o.code}),t=r.thu,a=el('a',s.mailGo,'cta mailgo');
+  orders=r.orders;draw();
+  a.href='mailto:'+encodeURIComponent(t.to)+'?subject='+encodeURIComponent(t.subject)+'&body='+encodeURIComponent(t.text.replace(/\n/g,'\r\n'));
+  const acts=el('div',null,'acts');
+  acts.append(btn(s.mailCopy,'ghost',async()=>{try{await navigator.clipboard.writeText(t.text);say(s.mailCopied)}catch{say(T.copyFail,true)}}));
+  open(s.mailTitle,facts([[s.mailTo,t.to],[s.mailSub,t.subject]]),el('p',t.text,'said thu'),el('p',s.mailNote,'meta'),a,acts);
 }
 function bankForm(){
   $('#more').close();
@@ -382,6 +393,23 @@ function bankForm(){
   open(s.bank,el('p',s.bankNote,'meta'),f);
 }
 $('#bankb').onclick=bankForm;
+$('#ppb').onclick=()=>{
+  $('#more').close();
+  const s=T.sell,p=bank.paypal||{},f=el('form',null,'edit'),link=el('input'),rate=el('input'),tax=el('input'),gom=el('input'),min=el('input'),sum=el('div'),go=el('button',s.ppSave,'cta');
+  const field=(i,id,text)=>{const l=el('label',text);l.htmlFor=i.id=id;i.autocomplete='off';f.append(l,i)};
+  link.value=p.name?'paypal.me/'+p.name:'';link.placeholder='paypal.me/ten';link.autocapitalize='none';link.maxLength=80;
+  rate.value=p.rate||26000;rate.inputMode='numeric';rate.maxLength=8;tax.value=p.tax??7;tax.inputMode='decimal';tax.maxLength=5;gom.value=p.gom||10;gom.inputMode='numeric';gom.maxLength=3;min.value=p.min??8;min.inputMode='decimal';min.maxLength=6;
+  // cùng công thức với usd() trong lib/don-hang.js
+  const show=()=>{const r=+rate.value.replace(/[^0-9]/g,''),t=+tax.value.replace(',','.')/100,k=1-ppFee.fx,w=ppFee.out/+gom.value,ok=r>=15000&&t>=0&&t<=.3&&+gom.value>=1;
+    sum.replaceChildren(...(ok?prices.map(([n,v])=>{const u=Math.max(+min.value.replace(',','.')||0,Math.ceil(((v+w)/r+ppFee.fixed*k)/((1-ppFee.pct)*k-t)*2)/2);return el('p',s.ppGet(n,money(v),u.toFixed(2),money(Math.floor((((u*(1-ppFee.pct)-ppFee.fixed)*k-u*t)*r-w)/1000)*1000)),'meta')}):[]),el('p',s.ppFoot,'meta'))};
+  rate.oninput=tax.oninput=gom.oninput=min.oninput=show;show();
+  field(link,'pplink',s.ppLink);field(rate,'pprate',s.ppRate);field(tax,'pptax',s.ppTax);field(gom,'ppgom',s.ppGom);field(min,'ppmin',s.ppMin);f.append(sum,go);
+  f.onsubmit=async e=>{
+    e.preventDefault();go.disabled=true;
+    try{bank=(await api({action:'paypal',link:link.value,rate:rate.value,tax:tax.value,gom:gom.value,min:min.value})).bank;sheet.close();say(bank.paypal?s.ppOk:s.ppOff);draw()}catch(x){go.disabled=false;fail(x)}
+  };
+  open(s.pp,el('p',s.ppNote,'meta'),f);
+};
 // Mã ưu đãi đăng trong nhóm: đặt, đổi, tắt và xem bao nhiêu người đã dùng
 function uuDai(r,done){
   const s=T.uudai,f=el('form',null,'edit'),l=el('label',s.label),i=el('input'),g=el('button',s.save,'cta');

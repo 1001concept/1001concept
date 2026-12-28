@@ -59,6 +59,7 @@ const page = (nonce) => `<!DOCTYPE html>
 <button id="link" type="button" class="opt">${svg(ICON.link)}<span><b data-i="link">Chép link tải</b><small data-i="linkNote">Dán vào nhóm chat để họ tự tải và cài</small></span></button>
 <button id="addm" type="button" class="opt">${svg(ICON.link)}<span><b data-i="addm">Thêm máy thủ công</b><small data-i="addmNote">Cho máy chưa xin key được qua website</small></span></button>
 <button id="bankb" type="button" class="opt">${svg(ICON.bank)}<span><b data-i="bank">Tài khoản nhận tiền</b><small data-i="bankNote">Dùng cho mã QR ở trang mua plugin</small></span></button>
+<button id="ppb" type="button" class="opt">${svg(ICON.bank)}<span><b data-i="pp">PayPal</b><small data-i="ppNote">Cho khách nước ngoài mua plugin trên web</small></span></button>
 <button id="uudaib" type="button" class="opt">${svg(ICON.tag)}<span><b data-i="uudai">Mã ưu đãi nhóm</b><small data-i="uudaiNote">Giảm giá tháng đầu cho người có mã</small></span></button>
 <button id="bxhb" type="button" class="opt">${svg(ICON.cup)}<span><b data-i="bxh">Bảng xếp hạng Xây tháp</b><small data-i="bxhNote">Top 3 mỗi tháng trong 1001 AI Render</small></span></button>
 <button id="backup" type="button" class="opt">${svg(ICON.save)}<span><b data-i="backup">Tải bản sao lưu</b><small id="backupnote" data-i="backupNote">Máy chủ tự sao lưu mỗi ngày, giữ 60 ngày</small></span></button>

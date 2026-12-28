@@ -1,6 +1,6 @@
 // Mua plugin: 'order' tạo đơn, 'status' hỏi đơn đã được xác nhận chưa, 'said' khách báo đã chuyển khoản.
 // Plugin gọi: 'activate' gắn đơn với một máy và nhận key, 'still' hỏi đơn còn thuộc máy này không.
-import { BANKS, PAID, activate, addOrder, canDownload, findOrder, payload, qr } from '@/lib/don-hang';
+import { BANKS, PAID, activate, addOrder, canDownload, findOrder, payload, paypalOf, qr } from '@/lib/don-hang';
 import { notify } from '@/lib/key-notify';
 import { allow, boughtKey, change, cleanEmail, cleanMachine, cleanName, cleanPhone, ipOf, json, readAll, ready } from '@/lib/key-server';
 
@@ -11,7 +11,7 @@ function view(token, [code, o], bank) {
   const out = { token, code, plugin: o.plugin, amount: o.amount, status: o.paid ? 'paid' : o.said ? 'said' : 'wait' };
   if (o.paid) return { ...out, canGet: canDownload(o), down: o.down || '', active: Boolean(o.machine) };
   if (!bank.account) return out;
-  return { ...out, bank: { name: BANKS[bank.bin], account: bank.account, holder: bank.holder }, qr: qr(payload(bank, o.amount, code)) };
+  return { ...out, bank: { name: BANKS[bank.bin], account: bank.account, holder: bank.holder }, via: o.via, paypal: paypalOf(bank, o), qr: qr(payload(bank, o.amount, code)) };
 }
 
 export async function POST(req) {
@@ -51,7 +51,7 @@ export async function POST(req) {
     if (!name || !phone || !email) return json(400, { error: !name ? 'name' : !phone ? 'phone' : 'email' });
     if (!allow(`mua|${ip}`, 40, 36e5)) return json(429, { error: 'limit' });
     const made = await change((all) => {
-      const token = addOrder(all, b.plugin, { name, phone, email });
+      const token = addOrder(all, b.plugin, { name, phone, email, lang: b.lang === 'en' ? 'en' : 'vi' });
       return token && { token, order: findOrder(all, token) };
     }, 'don');
     if (!made) return json(429, { error: 'limit' });
@@ -69,10 +69,11 @@ export async function POST(req) {
       if (!found) return null;
       const fresh = !found[1].said && !found[1].paid;
       if (fresh) found[1].said = new Date().toISOString();
+      if (fresh && b.via === 'paypal' && bank.paypal) Object.assign(found[1], { via: 'paypal', usd: paypalOf(bank, found[1]).usd });
       return { found, fresh };
     }, 'don');
     if (!r) return json(404, { error: 'no_order' });
-    if (r.fresh) notify(`mua-${r.found[1].plugin}`, `${r.found[1].name} (${r.found[0]})`);
+    if (r.fresh) notify(`mua-${r.found[1].plugin}`, `${r.found[1].name} (${r.found[0]}${r.found[1].via ? `, PayPal ${r.found[1].usd} USD` : ''})`);
     return json(200, view(b.token, r.found, bank));
   }
   return json(400, { error: 'bad_request' });

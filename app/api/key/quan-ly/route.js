@@ -1,7 +1,8 @@
 // Trang quản lý gọi vào đây. Mọi việc trừ đăng nhập đều cần phiên đã đăng nhập.
 import { FREE, PLUGINS, TERMS, allow, change, cleanMachine, cleanName, cleanPhone, expired, ipOf, json, passwordOk, plusDays, readAll, ready, sessionCookie, signedIn, today } from '@/lib/key-server';
 
-import { BANKS, PRO, cleanBank, cleanCode, endHold, grantPro, secondOf, takeBackPro } from '@/lib/don-hang';
+import { BANKS, PAID, PP_FEE, PRO, priceNow, cleanBank, cleanCode, cleanPaypal, endHold, grantPro, mailLink, secondOf, takeBackPro } from '@/lib/don-hang';
+import { letter } from '@/lib/key-thu';
 import { boardAdmin, closed, kick, kickAll, rank } from '@/lib/bxh';
 import { give, onTrial, spend } from '@/lib/qua';
 import { cleanId, listAsks, reply } from '@/lib/cau-hoi';
@@ -18,7 +19,7 @@ const list = (all) =>
 const people = (all) => Object.entries(all).map(([phone, p]) => ({ phone, ...p }));
 
 // không gửi mã băm của mã riêng ra ngoài
-const orders = (all) => Object.entries(all).map(([code, { hash, ...o }]) => ({ code, ...o }));
+const orders = (all) => Object.entries(all).map(([code, { hash, links, ...o }]) => ({ code, ...o }));
 
 const asks = async () => listAsks(await readAll('cau-hoi'), await readAll(), (await newest().catch(() => ({}))).zip?.version);
 
@@ -52,7 +53,7 @@ export async function POST(req) {
   if (!signedIn(req)) return json(401, { error: 'login' });
   if (b.action === 'logout') return json(200, { ok: true }, { 'Set-Cookie': sessionCookie(req, true) });
   if (b.action === 'backup') return json(200, { at: new Date().toISOString(), may: await readAll(), nguoi: await readAll('nguoi'), don: await readAll('don'), nganHang: await readAll('ngan-hang'), cauHoi: await readAll('cau-hoi'), bxh: await readAll('bxh'), uuDai: await readAll('uu-dai'), gopY: await readAll('gop-y') });
-  if (b.action === 'list') return json(200, { list: list(await readAll()), people: people(await readAll('nguoi')), orders: orders(await readAll('don')), bank: await readAll('ngan-hang'), banks: BANKS, asks: await asks(), ideas: listIdeas(await readAll('gop-y')) });
+  if (b.action === 'list') { const all = await readAll('don'); return json(200, { list: list(await readAll()), people: people(await readAll('nguoi')), orders: orders(all), bank: await readAll('ngan-hang'), banks: BANKS, ppFee: PP_FEE, prices: Object.keys(PAID).map((id) => [FREE[id] || PLUGINS[id] || id, priceNow(all, id).price]), asks: await asks(), ideas: listIdeas(await readAll('gop-y')) }); }
 
   // Bảng xếp hạng Xây tháp: xem tháng này và tháng trước, loại máy có điểm không thật
   if (b.action === 'bxh' || b.action === 'bxh-loai') {
@@ -156,10 +157,27 @@ export async function POST(req) {
     });
     return json(200, { orders: orders(all), ...((pro || dropped) && { list: list(await readAll()) }) });
   }
+  // Soạn thư gửi key và link tải cho đơn đã trả tiền
+  if (b.action === 'mail') {
+    const code = String(b.code ?? '');
+    const r = await change((x) => {
+      const o = Object.hasOwn(x, code) ? x[code] : null;
+      return o?.paid && o.email && o.plugin !== 'pro' ? { thu: letter(o, code, mailLink(o, code)), all: x } : null;
+    }, 'don');
+    return r ? json(200, { thu: r.thu, orders: orders(r.all) }) : json(400, { error: 'bad_request' });
+  }
   if (b.action === 'bank') {
     const bank = cleanBank(b);
     if (!bank) return json(400, { error: 'bank' });
-    await change((x) => { Object.assign(x, bank); }, 'ngan-hang');
+    return json(200, { bank: await change((x) => ({ ...Object.assign(x, bank) }), 'ngan-hang') });
+  }
+
+  // PayPal: để trống ô link là tắt
+  if (b.action === 'paypal') {
+    const off = !String(b.link ?? '').trim();
+    const paypal = off ? null : cleanPaypal(b);
+    if (!off && !paypal) return json(400, { error: 'paypal' });
+    const bank = await change((x) => { if (paypal) x.paypal = paypal; else delete x.paypal; return { ...x }; }, 'ngan-hang');
     return json(200, { bank });
   }
 

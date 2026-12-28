@@ -39,6 +39,16 @@ export default async function ContactPage({ params }) {
                   </a>
                 </dd>
               </div>
+              {site.whatsapp && (
+                <div>
+                  <dt>WhatsApp</dt>
+                  <dd>
+                    <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer">
+                      {site.phone} (Hieu)
+                    </a>
+                  </dd>
+                </div>
+              )}
               <div>
                 <dt>{t.email}</dt>
                 <dd>

@@ -21,7 +21,7 @@ export const TEXT = {
     detail: {
       all: '← Tất cả plugin', does: 'Tính năng', need: 'Yêu cầu:', needText: 'Đã thử trên SketchUp 2022 · Windows', how: 'Cách cài',
       pre: 'Tải plugin về cài trước', preNote: 'cài xong, nhập key được duyệt là dùng được.',
-      sale: 'Mua một lần', saleNote: 'chuyển khoản bằng mã QR, xác nhận xong là tải được. Mỗi đơn tải một lần, dùng trên một máy.',
+      sale: 'Mua một lần', salePaypal: 'chuyển khoản bằng mã QR hoặc trả qua PayPal, xác nhận xong là tải được. Mỗi đơn tải một lần, dùng trên một máy.', saleNote: 'chuyển khoản bằng mã QR, xác nhận xong là tải được. Mỗi đơn tải một lần, dùng trên một máy.',
       free: 'Giảm 100%', freeNote: 'điền thông tin để tải, cài xong là dùng được.',
     },
     own: {
@@ -272,7 +272,7 @@ export const TEXT = {
     detail: {
       all: '← All plugins', does: 'Features', need: 'Requires:', needText: 'Tested on SketchUp 2022 · Windows', how: 'How to install',
       pre: 'Download and install first', preNote: 'once installed, enter your approved key and it works.',
-      sale: 'One-time purchase', saleNote: 'pay by QR bank transfer, download once confirmed. Each order is one download for one computer.',
+      sale: 'One-time purchase', salePaypal: 'pay with PayPal or by QR bank transfer, download once confirmed. Each order is one download for one computer.', saleNote: 'pay by QR bank transfer, download once confirmed. Each order is one download for one computer.',
       free: '100% off', freeNote: 'leave your details to download, install it and start using it.',
     },
     own: {
@@ -419,7 +419,7 @@ export const TEXT = {
     dl: {
       need: {
         name: 'Enter your full name.',
-        phone: 'That phone number is not valid. Example: 0912 345 678.',
+        phone: 'That phone number is not valid. Example: 0912 345 678, or +1 415 555 0123 outside Vietnam.',
         email: 'That email is not valid. Example: name@gmail.com.',
       },
       fail: { limit: 'Too many tries. Wait 10 minutes and try again.', no_file: 'The installer is not on the server yet. Let 1001Concept know.' },

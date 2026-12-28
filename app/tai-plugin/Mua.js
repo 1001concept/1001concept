@@ -3,6 +3,7 @@
 // Mua plugin: điền thông tin, quét mã QR chuyển khoản, chờ xác nhận rồi tải.
 // Đơn được nhớ trên máy này; link đơn hàng (#don-...) mở lại được trên máy khác.
 import { useEffect, useRef, useState } from 'react';
+import { site } from '@/content/site';
 import s from './tai.module.css';
 import m from './mua.module.css';
 import { TEXT } from './text';
@@ -14,6 +15,7 @@ const T = {
     why: 'Thông tin này để 1001Concept xác nhận đơn và hỗ trợ bạn khi cần. Mỗi đơn tải một lần và dùng trên một máy.', next: 'Tiếp tục thanh toán',
     pay: 'Chuyển khoản để nhận plugin', scan: 'Mở app ngân hàng, quét mã. Số tiền và nội dung đã điền sẵn.', qr: 'Mã QR chuyển khoản',
     bank: 'Ngân hàng', account: 'Số tài khoản', holder: 'Chủ tài khoản', amount: 'Số tiền', note: 'Nội dung', keep: 'Giữ nguyên nội dung để đơn được nhận ra.',
+    both: (p, u) => `Chuyển khoản ${p}. Trả qua PayPal ${u} USD, đã gồm phí.`, ways: 'Cách thanh toán', byBank: 'Chuyển khoản', payPp: 'Thanh toán để nhận plugin', ppScan: 'Bấm nút để mở PayPal, số tiền đã điền sẵn. Dán mã đơn vào ô ghi chú để đơn được nhận ra. Trả xong, quay lại đây báo cho 1001Concept.', ppCode: 'Mã đơn', ppCopy: 'Chép mã đơn', ppCopied: 'Đã chép mã đơn.', ppGo: (u) => `Mở PayPal, trả ${u} USD`, ppSaid: 'Tôi đã trả qua PayPal',
     said: 'Tôi đã chuyển khoản', wait: 'Đang chờ 1001Concept xác nhận', waitNote: 'Xác nhận xong là nút tải hiện tại đây. Bạn đóng trang cũng được, lúc khác mở lại đơn vẫn còn.',
         link: 'Chép link đơn hàng', linkNote: 'Mở link này trên máy có SketchUp để tải.', copied: 'Đã chép link đơn hàng.', copyFail: 'Không chép được.',
     ask: 'Cần hỗ trợ, nhắn Zalo', paid: 'Đã nhận thanh toán', paidNote: 'Cảm ơn bạn. Mỗi đơn chỉ tải một lần, nên hãy tải trên đúng máy có SketchUp.', codeNote: 'Mở plugin lần đầu, nhập mã này để kích hoạt. Mã dùng cho một máy.', codeName: 'Mã đơn hàng',
@@ -26,6 +28,7 @@ const T = {
     why: '1001Concept uses these details to confirm your order and help you when needed. Each order is one download for one computer.', next: 'Continue to payment',
     pay: 'Pay by bank transfer', scan: 'Scan with a Vietnamese banking app. Amount and note are filled in.', qr: 'Bank transfer QR code',
     bank: 'Bank', account: 'Account number', holder: 'Account holder', amount: 'Amount', note: 'Transfer note', keep: 'Keep the note unchanged so we can match your order.',
+    both: (p, u) => `PayPal: ${u} USD, fees included. Vietnamese bank transfer: ${p}.`, ways: 'Payment method', byBank: 'Bank transfer', payPp: 'Pay to get the plugin', ppScan: 'Open PayPal with the amount filled in. Paste the order code into the note so we can match your payment. Then come back here and tell us you have paid.', ppCode: 'Order code', ppCopy: 'Copy order code', ppCopied: 'Order code copied.', ppGo: (u) => `Open PayPal and pay ${u} USD`, ppSaid: 'I have paid with PayPal',
     said: 'I have paid', wait: 'Waiting for 1001Concept to confirm', waitNote: 'The download button appears here once your payment is confirmed. You can close this page; your order will still be here.',
         link: 'Copy order link', linkNote: 'Open this link on the computer with SketchUp to download.', copied: 'Order link copied.', copyFail: 'Could not copy.',
     ask: 'Need help? Message on Zalo', paid: 'Payment received', paidNote: 'Thank you. Each order downloads once, so use the computer that has SketchUp.', codeNote: 'Enter this code the first time you open the plugin. It works on one computer.', codeName: 'Order code',
@@ -37,7 +40,7 @@ const KEEP = 'tai1001';
 const load = (k) => { try { return localStorage.getItem(k) || ''; } catch { return ''; } };
 const save = (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch {} };
 
-export function Buy({ id, name, anchor, lang, open: ready, price, zalo, version }) {
+export function Buy({ id, name, anchor, lang, open: ready, price, usd, zalo, version }) {
   const t = T[lang];
   const dl = TEXT[lang].dl;
   const slot = `don1001-${id}`;
@@ -47,6 +50,7 @@ export function Buy({ id, name, anchor, lang, open: ready, price, zalo, version 
   const [err, setErr] = useState({});
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState('');
+  const [way, setWay] = useState(lang === 'en' ? 'paypal' : 'bank'); // khách xem bản tiếng Anh thường không có app ngân hàng Việt
 
   const call = async (body) => {
     try {
@@ -96,7 +100,7 @@ export function Buy({ id, name, anchor, lang, open: ready, price, zalo, version 
     const f = form.current;
     const who = Object.fromEntries(['name', 'phone', 'email'].map((n) => [n, f.elements[n].value.trim()]));
     setErr({}); setBusy(true);
-    const j = await call({ action: 'order', plugin: id, ...who });
+    const j = await call({ action: 'order', plugin: id, lang, ...who });
     setBusy(false);
     if (!j) return setErr({ all: dl.offline });
     if (dl.need[j.error]) { setErr({ [j.error]: dl.need[j.error] }); return setTimeout(() => f.elements[j.error].focus()); }
@@ -116,18 +120,21 @@ export function Buy({ id, name, anchor, lang, open: ready, price, zalo, version 
     if (!r) return setNote(dl.offline);
     if (r.ok) { f.submit(); setTimeout(() => refresh(token), 2500); } else if (r.status === 429) setNote(dl.fail.limit || dl.server); else refresh(token);
   };
+  // đã báo rồi thì chỉ hiện đúng cách khách đã chọn
+  const pp = order?.paypal && (order.status === 'said' ? order.via === 'paypal' : way === 'paypal');
   const said = async () => {
     setBusy(true);
-    const j = await call({ action: 'said', token });
+    const j = await call({ action: 'said', token, via: pp ? 'paypal' : undefined });
     setBusy(false);
     if (j?.code) setOrder(j); else setNote(dl.offline);
   };
-  const copy = () => {
+  const copy = () => put(`${location.origin}${location.pathname}?lang=${lang}#don-${token}`, t.copied);
+  const put = (text, done) => {
     const x = document.createElement('textarea');
-    x.value = `${location.origin}${location.pathname}?lang=${lang}#don-${token}`; x.readOnly = true;
+    x.value = text; x.readOnly = true;
     box.current.append(x); x.select();
     const ok = document.execCommand('copy');
-    x.remove(); setNote(ok ? t.copied : t.copyFail);
+    x.remove(); setNote(ok ? done : t.copyFail);
   };
 
   const field = (n, label, props) => (
@@ -137,7 +144,12 @@ export function Buy({ id, name, anchor, lang, open: ready, price, zalo, version 
       <small id={`me-${n}`} role="alert">{err[n]}</small>
     </div>
   );
-  const help = <a className={m.help} href={zalo} target="_blank" rel="noopener noreferrer">{t.ask}</a>;
+  const help = (
+    <p className={m.helps}>
+      <a className={m.help} href={zalo} target="_blank" rel="noopener noreferrer">{t.ask}</a>
+      {site.whatsapp && <a className={m.help} href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer">WhatsApp</a>}
+    </p>
+  );
 
   return (
     <>
@@ -145,6 +157,7 @@ export function Buy({ id, name, anchor, lang, open: ready, price, zalo, version 
         {ready || order
           ? <button type="button" className={s.cta} onClick={show}>{order?.status === 'paid' ? t.get : t.open(price)}</button>
           : <a className={m.zalo} href={zalo} target="_blank" rel="noopener noreferrer">{t.zalo}</a>}
+        {ready && usd && !order && <p className={s.small}>{t.both(price, usd)}</p>}
         <p className={s.small}>{ready || order ? version && t.version(version) : t.soon}</p>
       </div>
 
@@ -153,7 +166,7 @@ export function Buy({ id, name, anchor, lang, open: ready, price, zalo, version 
           <button type="button" className={s.close} aria-label={dl.close} onClick={() => box.current.close()}>
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
           </button>
-          <h2 id="m-title" tabIndex={-1}>{!order ? t.buy(name) : pending ? t.pay : t.paid}</h2>
+          <h2 id="m-title" tabIndex={-1}>{!order ? t.buy(name) : pending ? (order.paypal ? t.payPp : t.pay) : t.paid}</h2>
 
           {!order && (
             <form ref={form} noValidate onSubmit={send}>
@@ -169,7 +182,23 @@ export function Buy({ id, name, anchor, lang, open: ready, price, zalo, version 
 
           {pending && (
             <div className={m.pay}>
-              {order.qr ? (
+              {order.paypal && order.status !== 'said' && (
+                <div className={m.ways} role="group" aria-label={t.ways}>
+                  <button type="button" aria-pressed={!pp} onClick={() => { setWay('bank'); setNote(''); }}>{t.byBank}</button>
+                  <button type="button" aria-pressed={Boolean(pp)} onClick={() => { setWay('paypal'); setNote(''); }}>PayPal</button>
+                </div>
+              )}
+              {pp ? (
+                <>
+                  <p>{t.ppScan}</p>
+                  <dl className={m.facts}>
+                    <div><dt>{t.amount}</dt><dd>{order.paypal.usd} USD</dd></div>
+                    <div><dt>{t.ppCode}</dt><dd><b>{order.code}</b></dd></div>
+                  </dl>
+                  <button type="button" className={s.alt} onClick={() => put(order.code, t.ppCopied)}>{t.ppCopy}</button>
+                  {order.status !== 'said' && <a className={m.paypal} href={order.paypal.url} target="_blank" rel="noopener noreferrer">{t.ppGo(order.paypal.usd)}</a>}
+                </>
+              ) : order.qr ? (
                 <>
                   <p>{t.scan}</p>
                   <svg className={m.qr} viewBox={`0 0 ${order.qr.size} ${order.qr.size}`} role="img" aria-label={t.qr} shapeRendering="crispEdges">
@@ -187,7 +216,7 @@ export function Buy({ id, name, anchor, lang, open: ready, price, zalo, version 
               ) : <p>{t.noBank}</p>}
               {order.status === 'said'
                 ? <div className={m.wait} role="status"><b>{t.wait}</b><p>{t.waitNote}</p></div>
-                : order.qr && <button type="button" className={s.cta} disabled={busy} onClick={said}>{t.said}</button>}
+                : order.qr && <button type="button" className={s.cta} disabled={busy} onClick={said}>{pp ? t.ppSaid : t.said}</button>}
               <button type="button" className={s.alt} onClick={copy}>{t.link}</button>
               <p className={s.small} role="status">{note || t.linkNote}</p>
               {help}

@@ -3,6 +3,10 @@
 .pay form { margin: 0; }
 .pay button { width: 100%; }
 .qr { width: min(100%, 260px); height: auto; margin: 0 auto; border: 1px solid var(--line); border-radius: 6px; }
+.pay .ways { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 8px; }
+.pay .ways button { min-height: 44px; border-radius: 5px; font-weight: 500; }
+.pay .ways button[aria-pressed='true'] { background: var(--ink); color: var(--bg); }
+.pay .paypal { display: flex; align-items: center; justify-content: center; min-height: 54px; border-radius: 4px; background: #c9a574; color: #262422; font-weight: 500; text-decoration: none; }
 .facts { display: grid; margin: 0; }
 .facts div { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-top: 1px solid var(--line); }
 .facts dt { color: var(--ink-muted); }
@@ -12,4 +16,5 @@
 .wait b { font-weight: 600; }
 .wait p { margin-top: 4px; font-size: 0.9375rem; line-height: 1.5; }
 .help { justify-self: center; min-height: 40px; display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: 5px; text-decoration-color: var(--line-strong); }
+.helps { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 20px; margin: 0; }
 .zalo { display: inline-flex; align-items: center; min-height: 50px; padding: 0 26px; border-radius: 6px; background: #c9a574; color: #262422; font-weight: 500; text-decoration: none; }

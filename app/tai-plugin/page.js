@@ -205,6 +205,12 @@ export default async function Page({ searchParams }) {
             <dt>{t.contact.zalo}</dt>
             <dd><a href={zalo} {...out}>{phone}</a></dd>
           </div>
+          {site.whatsapp && (
+            <div>
+              <dt>WhatsApp</dt>
+              <dd><a href={`https://wa.me/${site.whatsapp}`} {...out}>{site.phone} (Hieu)</a></dd>
+            </div>
+          )}
           {site.zaloGroup && (
             <div>
               <dt>{t.contact.group}</dt>

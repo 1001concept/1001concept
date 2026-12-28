@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation';
 import { downloadReady, newest } from '@/lib/key-download';
 import Logo from '@/components/Logo';
 import { site } from '@/content/site';
-import { money, priceNow } from '@/lib/don-hang';
+import { money, priceNow, usd } from '@/lib/don-hang';
 import { readAll } from '@/lib/key-server';
 import { Buy } from '../Mua';
 import { Download } from '../TaiPlugin';
@@ -36,7 +36,8 @@ export default async function Page({ params, searchParams }) {
   const zalo = `https://zalo.me/${site.zalo}`;
   const out = { target: '_blank', rel: 'noopener noreferrer' };
   const sale = plugin.sale && priceNow(await readAll('don'), id);
-  const canPay = sale && Boolean((await readAll('ngan-hang')).account); // chưa nhập tài khoản nhận tiền thì mời nhắn Zalo
+  const bank = sale ? await readAll('ngan-hang') : {};
+  const canPay = sale && Boolean(bank.account); // chưa nhập tài khoản nhận tiền thì mời nhắn Zalo
   const cost = sale ? <>{sale.was && <><s>{money(sale.was)}</s> </>}{money(sale.price)}</> : plugin.was ? <><s>{money(plugin.was)}</s> {money(0)}</> : card.plan[1];
   const main = free || canPay ? { href: `#tai-${o.anchor}` } : { href: zalo, ...out };
 
@@ -100,9 +101,9 @@ export default async function Page({ params, searchParams }) {
           </section>
 
           <div className={d.dlbar} id={`tai-${o.anchor}`}>
-            <p><b>{sale ? u.sale : free ? u.free : u.pre}</b> – {sale ? u.saleNote : free ? u.freeNote : u.preNote}</p>
+            <p><b>{sale ? u.sale : free ? u.free : u.pre}</b> – {sale ? (bank.paypal ? u.salePaypal : u.saleNote) : free ? u.freeNote : u.preNote}</p>
             <div className={d.dl}>
-              {sale ? <Buy id={id} name={OWN[id]} anchor={o.anchor} lang={lang} open={canPay} price={money(sale.price)} zalo={zalo} version={f?.version} /> : <Download own={f ? { version: f.version, mb: Math.max(0.1, f.size / 1048576) } : null} lang={lang} mode={id} name={OWN[id]} anchor={o.anchor} free={free} />}
+              {sale ? <Buy id={id} name={OWN[id]} anchor={o.anchor} lang={lang} open={canPay} price={money(sale.price)} usd={bank.paypal && usd(sale.price, bank.paypal)} zalo={zalo} version={f?.version} /> : <Download own={f ? { version: f.version, mb: Math.max(0.1, f.size / 1048576) } : null} lang={lang} mode={id} name={OWN[id]} anchor={o.anchor} free={free} />}
             </div>
           </div>
         </div>
