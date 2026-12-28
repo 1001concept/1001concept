@@ -9,7 +9,7 @@ export const TEXT = {
     langLabel: 'Ngôn ngữ',
     store: {
       h1: 'Plugin SketchUp',
-      lead: 'Công cụ 1001Concept làm cho chính đội thiết kế của mình. 1001 Door, 1001 Moulding và 1001CAD2SU đang giảm 100%, 1001SMARTLED và 1001 SmartCeiling mua một lần, 1001 AI Render có bản Classic miễn phí và bản Pro.',
+      lead: 'Công cụ 1001Concept làm cho chính đội thiết kế của mình. 1001 SmartTile, 1001 Door, 1001 Moulding và 1001CAD2SU đang giảm 100%, 1001SMARTLED và 1001 SmartCeiling mua một lần, 1001 AI Render có bản Classic miễn phí và bản Pro.',
       group: 'Nhóm Zalo',
       detail: 'Xem chi tiết',
     },
@@ -102,6 +102,26 @@ export const TEXT = {
         video: '/images/plugin/cad2su-vi.mp4',
         img: '/images/plugin/cad2su-bia.webp',
         imgAlt: 'Clip giới thiệu 1001CAD2SU: chọn nét rồi xóa, làm sạch và đưa mặt bằng vào SketchUp',
+      },
+      tile: {
+        h2: 'Lát gạch và sàn gỗ trong SketchUp chỉ với một lần bấm',
+        lead: '1001 SmartTile lát kín sàn hoặc tường bạn bấm vào, tự cắt viên ở mép, quanh cột và cửa sổ, rồi cho biết cần mua bao nhiêu viên.',
+        points: [
+          ['6 mẫu lát', 'Lát thẳng, so le 1/2, so le 1/3, xương cá, chevron và sàn gỗ. Rê chuột là thấy mạch gạch trước khi lát.'],
+          ['Viên nguyên từ góc bạn chọn', 'Trỏ gần góc nào thì viên nguyên bắt đầu từ góc đó. Phím trái phải đổi mẫu, lên xuống xoay gạch, gõ số để đổi cỡ viên.'],
+          ['Ảnh gạch của bạn', 'Chọn một ảnh hoặc cả thư mục. Vân được trộn ngẫu nhiên nên sàn không lặp lại một hình.'],
+          ['Có số viên cần mua', 'Diện tích và số viên tính theo từng loại, gồm cả hao hụt, xuất ra file mở bằng Excel.'],
+        ],
+        steps: [
+          ['Tải về', 'Bấm Tải miễn phí, điền họ tên, số điện thoại và email.'],
+          ['Cài vào SketchUp', 'Vào Extensions > Extension Manager > Install Extension và chọn file .rbz.'],
+          ['Bấm là lát xong', 'Mở 1001 SmartTile từ thanh công cụ, chọn mẫu rồi bấm vào sàn hoặc tường. Có bản mới, plugin sẽ báo để bạn cập nhật.'],
+        ],
+        tag: 'Lát gạch, sàn gỗ bằng một lần bấm',
+        anchor: 'gach',
+        video: '/images/plugin/smarttile-vi.mp4',
+        img: '/images/plugin/smarttile-bia.webp',
+        imgAlt: 'Clip giới thiệu 1001 SmartTile: lát sàn, đổi mẫu, dùng ảnh gạch riêng, ốp tường và xem số viên',
       },
       ceiling: {
         h2: 'Làm trần giật cấp trong SketchUp chỉ với một lần bấm',
@@ -260,7 +280,7 @@ export const TEXT = {
     langLabel: 'Language',
     store: {
       h1: 'SketchUp plugins',
-      lead: 'Tools 1001Concept builds for its own design team. 1001 Door, 1001 Moulding and 1001CAD2SU are 100% off, 1001SMARTLED and 1001 SmartCeiling are one-time purchases, and 1001 AI Render comes as free Classic or paid Pro.',
+      lead: 'Tools 1001Concept builds for its own design team. 1001 SmartTile, 1001 Door, 1001 Moulding and 1001CAD2SU are 100% off, 1001SMARTLED and 1001 SmartCeiling are one-time purchases, and 1001 AI Render comes as free Classic or paid Pro.',
       group: 'Zalo group',
       detail: 'See details',
     },
@@ -353,6 +373,26 @@ export const TEXT = {
         video: '/images/plugin/cad2su-en.mp4',
         img: '/images/plugin/cad2su-bia.webp',
         imgAlt: '1001CAD2SU intro clip: selecting and deleting lines, cleaning up and sending the plan to SketchUp',
+      },
+      tile: {
+        h2: 'Lay tiles and timber floors in SketchUp with one click',
+        lead: '1001 SmartTile covers the floor or wall you click, cuts tiles at edges, columns and windows, and tells you how many to buy.',
+        points: [
+          ['6 patterns', 'Grid, half offset, third offset, herringbone, chevron and timber planks. Move the mouse to see the joints before you lay them.'],
+          ['Full tiles where you want', 'Point near a corner and full tiles start there. Left and right change the pattern, up and down rotate it, type numbers to change the tile size.'],
+          ['Your own tile photos', 'Use one photo or a whole folder. The grain is shuffled, so the floor never repeats one image.'],
+          ['Tiles to buy', 'Area and tile count for each type, waste included, exported to a file that opens in Excel.'],
+        ],
+        steps: [
+          ['Download', 'Press Free download and enter your name, phone number and email.'],
+          ['Install in SketchUp', 'Go to Extensions > Extension Manager > Install Extension and pick the .rbz file.'],
+          ['Click to lay', 'Open 1001 SmartTile from the toolbar, pick a pattern and click a floor or wall. The plugin tells you when a new version is ready.'],
+        ],
+        tag: 'Tiles and timber floors in one click',
+        anchor: 'gach',
+        video: '/images/plugin/smarttile-en.mp4',
+        img: '/images/plugin/smarttile-bia.webp',
+        imgAlt: '1001 SmartTile intro clip: tiling a floor, changing the pattern, using your own photos, tiling a wall and reading the tile count',
       },
       ceiling: {
         h2: 'Build tray ceilings in SketchUp with one click',

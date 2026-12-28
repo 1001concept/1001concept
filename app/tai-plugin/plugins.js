@@ -30,6 +30,28 @@ export const PLUGINS = [
     download: '#tai-bo-cai',
   },
   {
+    code: 'TIL',
+    name: '1001 SmartTile',
+    img: '/images/plugin/smarttile-the.webp',
+    free: true,
+    was: 79000,
+    vi: {
+      text: 'Bấm vào sàn hoặc tường là lát xong gạch, sàn gỗ. 6 mẫu lát, dùng được ảnh gạch của bạn, có số viên cần mua.',
+      alt: 'Căn phòng có sàn gỗ xương cá và tường ốp gạch thẻ lát bằng 1001 SmartTile',
+      plan: ['Giảm 100%', ''],
+      buy: 'Tải miễn phí',
+    },
+    en: {
+      text: 'Click a floor or wall and it is tiled. 6 patterns, your own tile photos, and the number of tiles to buy.',
+      alt: 'Room with a herringbone timber floor and a brick-tiled wall laid with 1001 SmartTile',
+      plan: ['100% off', ''],
+      buy: 'Free download',
+    },
+    id: 'tile',
+    detail: '/tai-plugin/tile',
+    download: '/tai-plugin/tile#tai-gach',
+  },
+  {
     code: 'CLG',
     name: '1001 SmartCeiling',
     img: '/images/plugin/smartceiling-the.webp',
