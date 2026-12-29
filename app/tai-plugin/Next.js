@@ -19,7 +19,7 @@ export function source() {
 }
 
 // Plugin nên xem tiếp: món hay dùng cùng trong một bản dựng
-const THEN = { zip: 'tile', rbz: 'tile', tile: 'ceiling', moulding: 'ceiling', ceiling: 'led', led: 'ceiling', door: 'moulding', cad: 'tile' };
+const THEN = { zip: 'tile', rbz: 'tile', tile: 'ceiling', moulding: 'ceiling', ceiling: 'led', led: 'ceiling', uvmap: 'ceiling', door: 'moulding', cad: 'tile' };
 
 export function Next({ id, lang }) {
   const t = TEXT[lang].next;

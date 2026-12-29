@@ -30,6 +30,27 @@ export const PLUGINS = [
     download: '#tai-bo-cai',
   },
   {
+    code: 'UVM',
+    name: '1001 UV Map',
+    img: '/images/plugin/uvmap-the.webp',
+    sale: true,
+    vi: {
+      text: 'Đổ vật liệu không cần vào group. Bấm tới đâu, vân ôm theo tới đó: chăn, gối, tường cong, cột tròn.',
+      alt: 'Giường phủ vải kẻ, vân liền mạch theo nếp chăn, đổ vật liệu bằng 1001 UV Map',
+      plan: ['Cho 1 máy', ''],
+      buy: 'Mua và tải',
+    },
+    en: {
+      text: 'Apply materials without opening groups. Click an object and the texture wraps it: bedding, curved walls, columns.',
+      alt: 'Bed with a plaid blanket whose pattern flows over the folds, textured with 1001 UV Map',
+      plan: ['1 computer', ''],
+      buy: 'Buy and download',
+    },
+    id: 'uvmap',
+    detail: '/tai-plugin/uvmap',
+    download: '/tai-plugin/uvmap#tai-uv',
+  },
+  {
     code: 'TIL',
     name: '1001 SmartTile',
     img: '/images/plugin/smarttile-the.webp',

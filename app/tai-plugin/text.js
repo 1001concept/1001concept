@@ -9,7 +9,7 @@ export const TEXT = {
     langLabel: 'Ngôn ngữ',
     store: {
       h1: 'Plugin SketchUp',
-      lead: 'Công cụ 1001Concept làm cho chính đội thiết kế của mình. 1001 SmartTile, 1001 Door, 1001 Moulding và 1001CAD2SU đang giảm 100%, 1001SMARTLED và 1001 SmartCeiling mua một lần, 1001 AI Render có bản Classic miễn phí và bản Pro.',
+      lead: 'Công cụ 1001Concept làm cho chính đội thiết kế của mình. 1001 SmartTile, 1001 Door, 1001 Moulding và 1001CAD2SU đang giảm 100%, 1001 UV Map, 1001SMARTLED và 1001 SmartCeiling mua một lần, 1001 AI Render có bản Classic miễn phí và bản Pro.',
       group: 'Nhóm Zalo',
       detail: 'Xem chi tiết',
     },
@@ -122,6 +122,26 @@ export const TEXT = {
         video: '/images/plugin/smarttile-vi.mp4',
         img: '/images/plugin/smarttile-bia.webp',
         imgAlt: 'Clip giới thiệu 1001 SmartTile: lát sàn, đổi mẫu, dùng ảnh gạch riêng, ốp tường và xem số viên',
+      },
+      uvmap: {
+        h2: 'Đổ vật liệu trong SketchUp không cần vào group',
+        lead: '1001 UV Map cho bạn bấm thẳng vào vật từ bên ngoài, vân tự ôm theo hình: chăn rủ, đầu giường cong, gối, cột tròn, quả cầu. Mua một lần, bản mới cập nhật miễn phí.',
+        points: [
+          ['Không cần vào group', 'Vật nằm trong nhiều lớp group vẫn bấm được từ bên ngoài. Bản sao của group giữ nguyên, chỉ vật bạn bấm đổi.'],
+          ['Vân tự ôm theo hình', 'Tự nhận mặt cong, trụ, cầu, hộp. Hoạ tiết chạy liền qua mặt cong thay vì gãy từng mảnh.'],
+          ['Kéo là thấy ngay', 'Kéo để đổi cỡ vân, xoay, dịch. Phím ← → xoay 90°, ↑ ↓ to nhỏ vân.'],
+          ['Hết lặp vân', 'Một nút trộn lại ảnh vân cho mảng tường, sàn rộng đỡ lặp. Chưa ưng thì trả lại vân gốc.'],
+        ],
+        steps: [
+          ['Mua và tải về', 'Bấm Mua và tải, điền thông tin rồi quét mã QR để chuyển khoản. Nhận được tiền, 1001Concept mở nút tải ngay trên trang đó.'],
+          ['Cài vào SketchUp', 'Vào Extensions > Extension Manager > Install Extension và chọn file .rbz.'],
+          ['Bấm là vân ôm theo', 'Mở 1001 UV Map từ thanh công cụ, nhập mã đơn hàng một lần để kích hoạt, chọn vật liệu rồi bấm vào vật.'],
+        ],
+        tag: 'Bấm một cái, vân ôm theo vật thể',
+        anchor: 'uv',
+        video: '/images/plugin/uvmap-vi.mp4',
+        img: '/images/plugin/uvmap-bia.webp',
+        imgAlt: 'Clip giới thiệu 1001 UV Map: phủ vải lên giường, đổi cỡ vân, đổi vải và làm vân gỗ hết lặp',
       },
       ceiling: {
         h2: 'Làm trần giật cấp trong SketchUp chỉ với một lần bấm',
@@ -281,7 +301,7 @@ export const TEXT = {
     langLabel: 'Language',
     store: {
       h1: 'SketchUp plugins',
-      lead: 'Tools 1001Concept builds for its own design team. 1001 SmartTile, 1001 Door, 1001 Moulding and 1001CAD2SU are 100% off, 1001SMARTLED and 1001 SmartCeiling are one-time purchases, and 1001 AI Render comes as free Classic or paid Pro.',
+      lead: 'Tools 1001Concept builds for its own design team. 1001 SmartTile, 1001 Door, 1001 Moulding and 1001CAD2SU are 100% off, 1001 UV Map, 1001SMARTLED and 1001 SmartCeiling are one-time purchases, and 1001 AI Render comes as free Classic or paid Pro.',
       group: 'Zalo group',
       detail: 'See details',
     },
@@ -394,6 +414,26 @@ export const TEXT = {
         video: '/images/plugin/smarttile-en.mp4',
         img: '/images/plugin/smarttile-bia.webp',
         imgAlt: '1001 SmartTile intro clip: tiling a floor, changing the pattern, using your own photos, tiling a wall and reading the tile count',
+      },
+      uvmap: {
+        h2: 'Apply materials in SketchUp without opening groups',
+        lead: '1001 UV Map lets you click any object from the outside and the texture wraps around it: draped bedding, curved headboards, cushions, columns, spheres. Buy once, updates are free.',
+        points: [
+          ['No need to open groups', 'Click objects nested inside several groups from the outside. Copies of the group stay as they are; only the one you click changes.'],
+          ['Textures follow the shape', 'Curved surfaces, cylinders, spheres and boxes are recognised for you. Patterns run on across curves instead of breaking at every facet.'],
+          ['See it as you drag', 'Drag to scale, rotate or shift the texture. ← → rotates 90°, ↑ ↓ scales.'],
+          ['Less repetition', 'One button remixes the texture so large walls and floors repeat less. Restore the original mapping any time.'],
+        ],
+        steps: [
+          ['Buy and download', 'Press Buy and download, enter your details and scan the QR code to pay by bank transfer. Once 1001Concept receives it, the download button opens on the same page.'],
+          ['Install in SketchUp', 'Go to Extensions > Extension Manager > Install Extension and pick the .rbz file.'],
+          ['Click to wrap', 'Open 1001 UV Map from the toolbar, enter your order code once to activate it, pick a material and click the object.'],
+        ],
+        tag: 'One click and the texture wraps your model',
+        anchor: 'uv',
+        video: '/images/plugin/uvmap-en.mp4',
+        img: '/images/plugin/uvmap-bia.webp',
+        imgAlt: '1001 UV Map intro clip: covering a bed in fabric, scaling the pattern, changing fabrics and removing wood repetition',
       },
       ceiling: {
         h2: 'Build tray ceilings in SketchUp with one click',
