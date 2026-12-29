@@ -181,6 +181,8 @@ a.ghost{border:1px solid var(--edge)}
 .acts .mailbtn{flex:1 0 100%}
 
 /* phễu bán */
+.goi{margin-top:0}
+.goi [aria-pressed=true]{background:var(--ink);color:var(--paper)}
 #pheu{padding-top:18px}
 #pheu h2{font-size:26px}
 #pheu dl{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:10px;border:1px solid var(--line);border-radius:8px;background:var(--card)}

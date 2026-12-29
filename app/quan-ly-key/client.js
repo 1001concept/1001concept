@@ -339,8 +339,19 @@ function leadOpen(a){
   }
   const f=el('div',null,'edit'),l=el('label',s.msg),i=el('textarea'),wa=a.phone[0]==='+',go=el('a',wa?s.wa:s.zalo,'cta mailgo');
   i.id='tin';l.htmlFor=i.id;i.rows=8;i.value=a.tin;f.append(l,i);
+  if(/anh\/chị/i.test(a.tin)){ // chọn cách gọi khách, giữ phần chủ đã sửa nếu tin còn chữ anh/chị
+    const g=el('div',null,'acts goi');
+    for(const w of ['Anh','Chị']){
+      const b=btn(w,'ghost',()=>{
+        i.value=(/anh\/chị/i.test(i.value)?i.value:a.tin).replace(/anh\/chị/gi,m=>m[0]==='A'?w:w.toLowerCase());
+        for(const x of g.children)x.setAttribute('aria-pressed',x===b);
+      });
+      b.setAttribute('aria-pressed',false);g.append(b);
+    }
+    l.after(g);
+  }
   go.href=wa?'https://wa.me/'+a.phone.slice(1):'https://zalo.me/'+a.phone;go.target='_blank';go.rel='noopener noreferrer';
-  go.onclick=()=>{i.select();if(document.execCommand('copy'))say(s.copied);else fail(Error(T.copyFail))}; // chép ngay lúc bấm, app Zalo mở ra là dán được
+  go.onclick=()=>{i.select();const ok=document.execCommand('copy');i.blur();if(ok)say(s.copied);else fail(Error(T.copyFail))}; // chép ngay lúc bấm, app Zalo mở ra là dán được
   acts.append(btn(s.done,'ghost',e=>act('lead-done',s.okDone(a.name))(e.currentTarget)),danger(s.stop,s.sureStop,act('lead-stop',s.okStop(a.name))));
   open(a.name,reach(a.phone,''),facts([[s.fWhy,s.loai[a.loai]],[s.fPlug,a.ten],...(a.code?[[s.fCode,a.code]]:[])]),f,go,acts);
 }
