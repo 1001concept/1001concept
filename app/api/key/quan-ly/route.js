@@ -1,7 +1,7 @@
 // Trang quản lý gọi vào đây. Mọi việc trừ đăng nhập đều cần phiên đã đăng nhập.
 import { FREE, PLUGINS, TERMS, allow, change, cleanEmail, cleanMachine, cleanName, cleanPhone, expired, ipOf, json, passwordOk, plusDays, readAll, ready, sessionCookie, signedIn, today } from '@/lib/key-server';
 
-import { BANKS, PAID, PP_FEE, PRO, usdOf, cleanBank, cleanCode, cleanPaypal, endHold, grantPro, mailLink, secondOf, takeBackPro } from '@/lib/don-hang';
+import { BANKS, PAID, PP_FEE, PRO, firstNow, usdOf, cleanBank, cleanCode, cleanPaypal, endHold, grantPro, mailLink, secondOf, takeBackPro } from '@/lib/don-hang';
 import { letter } from '@/lib/key-thu';
 import { boardAdmin, closed, kick, kickAll, rank } from '@/lib/bxh';
 import { give, onTrial, spend } from '@/lib/qua';
@@ -87,10 +87,12 @@ export async function POST(req) {
   }
 
   // Trao quà: top 3 của tháng đã chốt, hoặc mốc 1001 tầng khi khách nhắn Zalo
-  if (b.action === 'bxh-qua' || b.action === 'qua-thap') {
+  // hoặc quà sự kiện Khung đầu tiên của năm 2027 (top: 3 khung đẹp nhất)
+  if (['bxh-qua', 'qua-thap', 'qua-khung'].includes(b.action)) {
     const machine = cleanMachine(b.machine);
     if (!machine || machine.includes(':')) return json(400, { error: 'bad_request' });
     let muc = 'thap', id = 'thap', ten = `Người chơi ${machine}`;
+    if (b.action === 'qua-khung') { muc = b.top ? 'khungTop' : 'khung'; id = b.top ? 'khung2027-top' : 'khung2027'; }
     if (b.action === 'bxh-qua') {
       const m = String(b.thang ?? '');
       const list = /^\d{4}-\d\d$/.test(m) && closed(m) ? rank(await readAll('bxh'), m).slice(0, 3) : [];
@@ -212,7 +214,7 @@ export async function POST(req) {
     if (b.action === 'uu-dai-tat') await change((x) => { delete x.ma; delete x.at; }, 'uu-dai');
     const { ma } = await readAll('uu-dai');
     const used = ma ? Object.values(await readAll('don')).filter((o) => o.uuDai === ma) : [];
-    return json(200, { ma: ma || '', gia: PRO.thang.first, goc: PRO.thang.price, mua: used.filter((o) => o.paid).length, cho: used.filter((o) => !o.paid).length });
+    return json(200, { ma: ma || '', gia: firstNow(), goc: PRO.thang.price, mua: used.filter((o) => o.paid).length, cho: used.filter((o) => !o.paid).length });
   }
 
   if (b.action === 'push-key') return json(200, { key: await publicKey() });

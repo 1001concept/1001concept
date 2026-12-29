@@ -3,7 +3,7 @@
 // 'info' và 'order' kèm ma (mã ưu đãi của nhóm) thì key tháng đầu có giá riêng.
 // 'order' tạo đơn key tháng, năm hoặc gói 2 máy cho đúng máy này, 'join' máy thứ hai nhập mã đơn gói 2 máy, 'said' báo đã chuyển khoản hoặc đã trả qua PayPal (máy được mở tạm đến hết ngày mai, một lần), 'status' hỏi đơn.
 // Chủ bấm Đã nhận tiền trong app Duyệt key thì máy được cộng ngày, plugin tự lấy key qua /api/key.
-import { BANKS, PRO, TRIAL_DAYS, addProOrder, canTry, findOrder, firstPrice, grantPro, holding, isPair, joinPro, newBuyer, payload, paypalOf, qr, secondOf, startHold, startTrial, tryCode, usdOf, usdPro } from '@/lib/don-hang';
+import { BANKS, PRO, TRIAL_DAYS, addProOrder, canTry, findOrder, firstNow, firstPrice, grantPro, holding, isPair, joinPro, newBuyer, payload, paypalOf, qr, secondOf, startHold, startTrial, tryCode, usdOf, usdPro } from '@/lib/don-hang';
 import { notify } from '@/lib/key-notify';
 import { cheated } from '@/lib/bxh';
 import { voucherOf } from '@/lib/qua';
@@ -44,7 +44,7 @@ export async function POST(req) {
     const v = voucherOf(may[machine], don, machine);
     const old = firstPrice(may[machine], don, machine);
     const uuDai = old || !typed ? undefined : tryCode(may[machine], don, machine, b.ma, ma);
-    const first = old || (uuDai === 'ok' ? PRO.thang.first : null);
+    const first = old || (uuDai === 'ok' ? firstNow() : null);
     // giá PayPal từng gói: [giá phải trả, giá thường, giá gạch đi]. Chưa bật PayPal thì không gửi, cửa sổ Pro chỉ hiện chuyển khoản.
     const pp = bank.paypal;
     const usd = pp && Object.fromEntries(Object.entries(PRO).map(([t, { price, days, usdWas }]) => {
@@ -78,7 +78,7 @@ export async function POST(req) {
       const old = b.term === 'thang' && firstPrice(m, all, machine);
       const code = b.term === 'thang' && typed && !old && tryCode(m, all, machine, b.ma, ma);
       if (code && code !== 'ok') { wrong = code; return null; }
-      const first = old || (code && PRO.thang.first);
+      const first = old || (code && firstNow());
       const v = !first && PRO[b.term].days < 365 && voucherOf(m, all, machine);
       const token = addProOrder(all, b.term, { name, phone, machine, ...(v && { voucher: v.id }), ...(code && { uuDai: ma }), ...((first || v) && { goc: PRO[b.term].price }) }, first || (v ? PRO[b.term].price - v.giam : undefined));
       return token && { token, order: findOrder(all, token) };
