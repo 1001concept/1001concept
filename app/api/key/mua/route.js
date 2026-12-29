@@ -2,6 +2,7 @@
 // Plugin gọi: 'activate' gắn đơn với một máy và nhận key, 'still' hỏi đơn còn thuộc máy này không.
 import { BANKS, PAID, activate, addOrder, canDownload, findOrder, payload, paypalOf, qr } from '@/lib/don-hang';
 import { notify } from '@/lib/key-notify';
+import { cleanSource } from '@/lib/phieu';
 import { allow, boughtKey, change, cleanEmail, cleanMachine, cleanName, cleanPhone, ipOf, json, readAll, ready } from '@/lib/key-server';
 
 export const runtime = 'nodejs';
@@ -51,7 +52,7 @@ export async function POST(req) {
     if (!name || !phone || !email) return json(400, { error: !name ? 'name' : !phone ? 'phone' : 'email' });
     if (!allow(`mua|${ip}`, 40, 36e5)) return json(429, { error: 'limit' });
     const made = await change((all) => {
-      const token = addOrder(all, b.plugin, { name, phone, email, lang: b.lang === 'en' ? 'en' : 'vi' });
+      const token = addOrder(all, b.plugin, { name, phone, email, lang: b.lang === 'en' ? 'en' : 'vi', nguon: cleanSource(b.nguon) });
       return token && { token, order: findOrder(all, token) };
     }, 'don');
     if (!made) return json(429, { error: 'limit' });

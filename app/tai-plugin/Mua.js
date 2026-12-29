@@ -7,6 +7,7 @@ import { site } from '@/content/site';
 import s from './tai.module.css';
 import m from './mua.module.css';
 import { TEXT } from './text';
+import { Next, source } from './Next';
 
 const T = {
   vi: {
@@ -70,7 +71,7 @@ export function Buy({ id, name, anchor, lang, open: ready, price, usd, zalo, ver
     box.current.querySelector('h2').focus();
   };
 
-  useEffect(() => { document.documentElement.lang = lang; }, [lang]);
+  useEffect(() => { document.documentElement.lang = lang; source(); }, [lang]);
   useEffect(() => {
     const go = () => {
       const link = /^#don-([\w-]+\.[\w-]+)$/.exec(location.hash);
@@ -100,7 +101,7 @@ export function Buy({ id, name, anchor, lang, open: ready, price, usd, zalo, ver
     const f = form.current;
     const who = Object.fromEntries(['name', 'phone', 'email'].map((n) => [n, f.elements[n].value.trim()]));
     setErr({}); setBusy(true);
-    const j = await call({ action: 'order', plugin: id, lang, ...who });
+    const j = await call({ action: 'order', plugin: id, lang, nguon: source(), ...who });
     setBusy(false);
     if (!j) return setErr({ all: dl.offline });
     if (dl.need[j.error]) { setErr({ [j.error]: dl.need[j.error] }); return setTimeout(() => f.elements[j.error].focus()); }
@@ -239,6 +240,7 @@ export function Buy({ id, name, anchor, lang, open: ready, price, usd, zalo, ver
               <p className={s.small} role="status">{note || (order.canGet && t.linkNote)}</p>
               <button type="button" className={s.alt} onClick={forget}>{t.fresh}</button>
               {help}
+              {order.down && <Next id={id} lang={lang} />}
             </div>
           )}
         </div>

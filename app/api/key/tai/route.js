@@ -4,6 +4,7 @@ import { Readable } from 'node:stream';
 import { PAID, canDownload, findOrder } from '@/lib/don-hang';
 import { downloadReady, manifest, newest } from '@/lib/key-download';
 import { notify } from '@/lib/key-notify';
+import { cleanSource } from '@/lib/phieu';
 import { FREE, PLUGINS, allow, change, cleanEmail, cleanName, cleanPhone, ipOf, json, readAll } from '@/lib/key-server';
 
 export const runtime = 'nodejs';
@@ -61,15 +62,17 @@ export async function POST(req) {
   const saved = await change((all) => {
     if (!all[phone] && Object.keys(all).length >= 3000) return false;
     const own = String(form.get('kind'));
+    // nguồn chỉ ghi cho người tải lần đầu; hen: tải khi trang đã nói rõ có giới thiệu plugin khác
+    const from = { nguon: all[phone] ? all[phone].nguon : cleanSource(who.get('nguon')), hen: all[phone]?.hen || (who === form ? at : undefined) };
     if (Object.hasOwn(PLUGINS, own) || Object.hasOwn(FREE, own)) {
       // mỗi plugin riêng ghi riêng, không đè lên dòng của 1001 AI Render
       const before = all[phone]?.[own]?.version;
       const d = all[phone]?.[own];
-      all[phone] = { ...all[phone], name, email, first: all[phone]?.first || at, last: at, [own]: { first: d?.first || at, last: at, times: (d?.times || 0) + 1, version: f.version } };
+      all[phone] = { ...all[phone], ...from, name, email, first: all[phone]?.first || at, last: at, [own]: { first: d?.first || at, last: at, times: (d?.times || 0) + 1, version: f.version } };
       return before === f.version ? 'again' : 'new';
     }
     const before = all[phone]?.version;
-    all[phone] = { ...all[phone], name, email, first: all[phone]?.first || at, last: at, times: (all[phone]?.times || 0) + 1, version: f.version };
+    all[phone] = { ...all[phone], ...from, name, email, first: all[phone]?.first || at, last: at, times: (all[phone]?.times || 0) + 1, version: f.version };
     return before === f.version ? 'again' : 'new'; // tải lại cùng bản thì không báo nữa
   }, 'nguoi');
   if (!saved) return json(429, { error: 'limit' });

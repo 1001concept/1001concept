@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import s from './tai.module.css';
 import { TEXT } from './text';
+import { Next, source } from './Next';
 
 const IMG = '/images/plugin/';
 // from: ảnh bên trái là khung chụp thẳng từ SketchUp hay ảnh đưa vào bằng nút Nhập ảnh
@@ -139,15 +140,17 @@ export function Download({ zip, rbz, own, lang, mode, name, anchor, free }) {
   const [done, setDone] = useState(false);
   const [phone, setPhone] = useState(false);
   const [note, setNote] = useState('');
+  const [from, setFrom] = useState(''); // khách đến từ link nào
   const box = useRef(null);
   const form = useRef(null);
 
   useEffect(() => {
+    setFrom(source());
     setPhone(/Android|iPhone|iPad/i.test(navigator.userAgent));
     // nút Tải plugin trên thẻ ở đầu trang trỏ tới #tai-bo-cai: mở luôn hộp tải
     const go = () => {
       if (location.hash !== (isDoor ? `#tai-${anchor}` : '#tai-bo-cai') || !box.current) return;
-      history.replaceState(null, '', location.pathname);
+      history.replaceState(null, '', location.pathname + location.search);
       open(mode || 'zip');
     };
     go();
@@ -157,7 +160,9 @@ export function Download({ zip, rbz, own, lang, mode, name, anchor, free }) {
 
   // Trên điện thoại: gửi link sang máy tính. Không có bảng chia sẻ thì chép link.
   const pass = async () => {
-    const url = location.origin + location.pathname + location.search;
+    const to = new URL(location.origin + location.pathname + location.search);
+    if (source()) to.searchParams.set('nguon', source()); // máy tính vẫn biết khách đến từ đâu
+    const url = to.href;
     if (navigator.share) {
       try { await navigator.share({ title: t.shareTitle, url }); } catch {}
       return;
@@ -244,6 +249,7 @@ export function Download({ zip, rbz, own, lang, mode, name, anchor, free }) {
             <div className={s.done}>
               <p>{kind === mode && mode ? t.doneOwn : kind === 'zip' ? t.doneZip : t.doneRbz}</p>
               <button type="button" className={s.cta} onClick={() => { box.current.close(); document.getElementById(isDoor ? anchor : 'cai-dat').scrollIntoView(); }}>{t.howTo}</button>
+              <Next id={kind} lang={lang} />
             </div>
           )}
           <form ref={form} hidden={done} method="post" action="/api/key/tai" encType="multipart/form-data" noValidate onSubmit={send}>
@@ -252,6 +258,7 @@ export function Download({ zip, rbz, own, lang, mode, name, anchor, free }) {
             {field('phone', t.phone, { type: 'tel', maxLength: 20, autoComplete: 'tel' })}
             {field('email', t.email, { type: 'email', maxLength: 100, autoComplete: 'email' })}
             <input type="hidden" name="kind" value={kind} readOnly />
+            <input type="hidden" name="nguon" value={from} readOnly />
             <p className={s.error} role="alert">{err.all}</p>
             <button className={s.cta} disabled={busy}>{busy ? t.checking : t.submit}</button>
             <p className={s.small}>{t.privacy}</p>

@@ -219,8 +219,9 @@ export const TEXT = {
       email: 'Email',
       checking: 'Đang kiểm tra',
       submit: 'Tải về',
-      privacy: 'Chỉ dùng để quản lý người dùng plugin và liên hệ khi cần. Muốn xóa thì báo 1001Concept.',
+      privacy: 'Dùng để quản lý người dùng, hỗ trợ và giới thiệu plugin của 1001Studio. Không muốn nhận tin hoặc muốn xóa thì báo 1001Concept.',
     },
+    next: { h3: 'Bước tiếp theo', trial: 'Cài xong, mở cửa sổ Pro trong plugin để dùng thử Pro 3 ngày.', group: 'Vào nhóm Zalo để hỏi cách dùng' },
     plans: {
       h2: 'Classic và Pro',
       lead: 'Một bộ cài cho cả hai. Mở Pro ngay trong plugin, dùng thử 3 ngày trước khi mua.',
@@ -490,8 +491,9 @@ export const TEXT = {
       email: 'Email',
       checking: 'Checking',
       submit: 'Download',
-      privacy: 'Used only to manage plugin users and to contact you when needed. Ask 1001Concept to delete it at any time.',
+      privacy: 'Used to manage users, give support and tell you about 1001Studio plugins. Ask 1001Concept at any time to stop messages or delete your details.',
     },
+    next: { h3: 'What next', trial: 'Once installed, open the Pro window in the plugin to try Pro for 3 days.', group: 'Join the Zalo user group' },
     plans: {
       h2: 'Classic and Pro',
       lead: 'One installer for both. Unlock Pro inside the plugin, with a 3-day trial before you buy.',

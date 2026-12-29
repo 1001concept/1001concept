@@ -8,6 +8,7 @@ import { give, onTrial, spend } from '@/lib/qua';
 import { cleanId, listAsks, reply } from '@/lib/cau-hoi';
 import { cleanId as cleanIdeaId, dropImages, listIdeas } from '@/lib/gop-y';
 import { newest } from '@/lib/key-download';
+import { cleanLead, funnel, leads, mark } from '@/lib/phieu';
 import { BAN } from '@/app/quan-ly-key/ban';
 import { cleanSub, publicKey, push, subscribe, unsubscribe } from '@/lib/key-push';
 
@@ -23,6 +24,11 @@ const people = (all) => Object.entries(all).map(([phone, p]) => ({ phone, ...p }
 const orders = (all) => Object.entries(all).map(([code, { hash, links, ...o }]) => ({ code, ...o }));
 
 const asks = async () => listAsks(await readAll('cau-hoi'), await readAll(), (await newest().catch(() => ({}))).zip?.version);
+
+const sale = async () => {
+  const [may, nguoi, don, cham] = [await readAll(), await readAll('nguoi'), await readAll('don'), await readAll('cham')];
+  return { leads: leads(may, nguoi, don, cham), pheu: funnel(may, nguoi, don) };
+};
 
 const ACTIONS = {
   approve(m, { days }) {
@@ -53,8 +59,8 @@ export async function POST(req) {
   }
   if (!signedIn(req)) return json(401, { error: 'login' });
   if (b.action === 'logout') return json(200, { ok: true }, { 'Set-Cookie': sessionCookie(req, true) });
-  if (b.action === 'backup') return json(200, { at: new Date().toISOString(), may: await readAll(), nguoi: await readAll('nguoi'), don: await readAll('don'), nganHang: await readAll('ngan-hang'), cauHoi: await readAll('cau-hoi'), bxh: await readAll('bxh'), uuDai: await readAll('uu-dai'), gopY: await readAll('gop-y') });
-  if (b.action === 'list') { const bank = await readAll('ngan-hang'); return json(200, { ban: BAN, list: list(await readAll()), people: people(await readAll('nguoi')), orders: orders(await readAll('don')), bank, banks: BANKS, ppFee: PP_FEE, prices: Object.keys({ ...PAID, ...PRO }).map((id) => [id, FREE[id] || PLUGINS[id] || id, usdOf(bank.paypal, id)]), asks: await asks(), ideas: listIdeas(await readAll('gop-y')) }); }
+  if (b.action === 'backup') return json(200, { at: new Date().toISOString(), may: await readAll(), nguoi: await readAll('nguoi'), don: await readAll('don'), nganHang: await readAll('ngan-hang'), cauHoi: await readAll('cau-hoi'), bxh: await readAll('bxh'), uuDai: await readAll('uu-dai'), gopY: await readAll('gop-y'), cham: await readAll('cham') });
+  if (b.action === 'list') { const bank = await readAll('ngan-hang'); return json(200, { ban: BAN, list: list(await readAll()), people: people(await readAll('nguoi')), orders: orders(await readAll('don')), bank, banks: BANKS, ppFee: PP_FEE, prices: Object.keys({ ...PAID, ...PRO }).map((id) => [id, FREE[id] || PLUGINS[id] || id, usdOf(bank.paypal, id)]), asks: await asks(), ideas: listIdeas(await readAll('gop-y')), ...(await sale()) }); }
 
   // Bảng xếp hạng Xây tháp: xem tháng này và tháng trước, loại máy có điểm không thật
   if (b.action === 'bxh' || b.action === 'bxh-loai') {
@@ -111,6 +117,14 @@ export async function POST(req) {
       return true;
     }, 'cau-hoi'));
     return ok ? json(200, { asks: await asks() }) : json(400, { error: 'bad_request' });
+  }
+
+  // Nhắn khách: đánh dấu đã nhắn, bỏ dấu, đừng gợi ý người này nữa
+  if (['lead-done', 'lead-undo', 'lead-stop'].includes(b.action)) {
+    const id = cleanLead(b.id);
+    if (!id) return json(400, { error: 'bad_request' });
+    await change((all) => mark(all, id, b.action.slice(5), cleanName(b.name)), 'cham');
+    return json(200, await sale());
   }
 
   // Góp ý từ trang /gop-y: đánh dấu đã xử lý, mở lại, xóa kèm ảnh

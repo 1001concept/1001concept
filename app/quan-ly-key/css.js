@@ -180,6 +180,20 @@ a.ghost{border:1px solid var(--edge)}
 .thu{font-size:15px;max-height:26vh;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-top:14px}
 .acts .mailbtn{flex:1 0 100%}
 
+/* phễu bán */
+#pheu{padding-top:18px}
+#pheu h2{font-size:26px}
+#pheu dl{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:10px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+#pheu dl div{padding:12px 6px;text-align:center;display:flex;flex-direction:column-reverse}
+#pheu dl div+div{border-left:1px solid var(--line)}
+#pheu dt{font-size:13px;color:var(--mute)}
+#pheu dd{font:500 30px/1.1 Cormorant,Cambria,serif;font-variant-numeric:lining-nums}
+#pheu summary{min-height:44px;display:flex;align-items:center;color:var(--brass);font-weight:600;font-size:15px;cursor:pointer}
+#pheu li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+#pheu li b{overflow-wrap:anywhere}
+#pheu li span{color:var(--mute);text-align:right}
+a.cta{color:var(--paper)}
+
 /* đổi ngôn ngữ */
 .langs{display:inline-flex;gap:2px;padding:3px;border-radius:10px;background:#e8e0d3;flex:none}
 .langs button{min-height:40px;min-width:48px;padding:0 10px;border-radius:7px;color:var(--mute);font-size:14px;letter-spacing:.04em}
