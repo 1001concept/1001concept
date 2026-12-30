@@ -130,6 +130,7 @@ export const TEXT = {
         lead: '1001 UV Map cho bạn bấm thẳng vào vật từ bên ngoài, vân tự ôm theo hình: chăn rủ, đầu giường cong, gối, cột tròn, quả cầu. Mua một lần, bản mới cập nhật miễn phí.',
         points: [
           ['Không cần vào group', 'Vật nằm trong nhiều lớp group vẫn bấm được từ bên ngoài. Bản sao của group giữ nguyên, chỉ vật bạn bấm đổi.'],
+          ['Hút rồi đổ', 'Bấm Hút để lấy vật liệu đang có trong file, lấy cả cỡ vân. Plugin tự chuyển sang Đổ, bấm lần lượt vào các vật cần đổ.'],
           ['Vân tự ôm theo hình', 'Tự nhận mặt cong, trụ, cầu, hộp. Hoạ tiết chạy liền qua mặt cong thay vì gãy từng mảnh.'],
           ['Kéo là thấy ngay', 'Kéo để đổi cỡ vân, xoay, dịch. Phím ← → xoay 90°, ↑ ↓ to nhỏ vân.'],
           ['Hết lặp vân', 'Một nút trộn lại ảnh vân cho mảng tường, sàn rộng đỡ lặp. Chưa ưng thì trả lại vân gốc.'],
@@ -137,7 +138,7 @@ export const TEXT = {
         steps: [
           ['Mua và tải về', 'Bấm Mua và tải, điền thông tin rồi quét mã QR để chuyển khoản. Nhận được tiền, 1001Concept mở nút tải ngay trên trang đó.'],
           ['Cài vào SketchUp', 'Vào Extensions > Extension Manager > Install Extension và chọn file .rbz.'],
-          ['Bấm là vân ôm theo', 'Mở 1001 UV Map từ thanh công cụ, nhập mã đơn hàng một lần để kích hoạt, chọn vật liệu rồi bấm vào vật.'],
+          ['Bấm là vân ôm theo', 'Mở 1001 UV Map từ thanh công cụ, nhập mã đơn hàng một lần để kích hoạt. Hút hoặc chọn một vật liệu rồi bấm vào vật.'],
         ],
         tag: 'Bấm một cái, vân ôm theo vật thể',
         anchor: 'uv',
@@ -438,6 +439,7 @@ export const TEXT = {
         lead: '1001 UV Map lets you click any object from the outside and the texture wraps around it: draped bedding, curved headboards, cushions, columns, spheres. Buy once, updates are free.',
         points: [
           ['No need to open groups', 'Click objects nested inside several groups from the outside. Copies of the group stay as they are; only the one you click changes.'],
+          ['Sample, then paint', 'Press Sample to take a material already in your file, texture size included. The plugin switches to Paint, so just click the objects you want to cover.'],
           ['Textures follow the shape', 'Curved surfaces, cylinders, spheres and boxes are recognised for you. Patterns run on across curves instead of breaking at every facet.'],
           ['See it as you drag', 'Drag to scale, rotate or shift the texture. ← → rotates 90°, ↑ ↓ scales.'],
           ['Less repetition', 'One button remixes the texture so large walls and floors repeat less. Restore the original mapping any time.'],
@@ -445,7 +447,7 @@ export const TEXT = {
         steps: [
           ['Buy and download', 'Press Buy and download, enter your details and scan the QR code to pay by bank transfer. Once 1001Concept receives it, the download button opens on the same page.'],
           ['Install in SketchUp', 'Go to Extensions > Extension Manager > Install Extension and pick the .rbz file.'],
-          ['Click to wrap', 'Open 1001 UV Map from the toolbar, enter your order code once to activate it, pick a material and click the object.'],
+          ['Click to wrap', 'Open 1001 UV Map from the toolbar, enter your order code once to activate it. Sample or pick a material, then click the object.'],
         ],
         tag: 'One click and the texture wraps your model',
         anchor: 'uv',
