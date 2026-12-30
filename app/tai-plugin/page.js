@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import { downloadReady, newest } from '@/lib/key-download';
-import { money, priceNow } from '@/lib/don-hang';
+import { PAID, PRO, money, priceNow, usdOf } from '@/lib/don-hang';
 import { readAll } from '@/lib/key-server';
 import Logo from '@/components/Logo';
 import { site } from '@/content/site';
@@ -32,6 +32,8 @@ export default async function Page({ searchParams }) {
   const t = TEXT[lang];
   const files = await newest();
   const orders = await readAll('don');
+  const { paypal } = await readAll('ngan-hang'); // chưa bật PayPal thì bảng giá chỉ có chuyển khoản
+  const usd = (id) => `${Number(usdOf(paypal, id))} USD`;
   const zalo = `https://zalo.me/${site.zalo}`;
   const phone = site.phone.replace('+84 ', '0');
   const info = (f) => (f ? { version: f.version, mb: Math.max(0.1, f.size / 1048576) } : null);
@@ -66,7 +68,7 @@ export default async function Page({ searchParams }) {
                   <p>{x.text}</p>
                   <p className={s.plan}>
                     <span>{x.now?.left ? x.first : x.plan[0]}</span>
-                    {!x.pro && <b>{x.sale ? <>{x.now.was && <><s>{money(x.now.was)}</s> </>}{money(x.now.price)}</> : x.was ? <><s>{money(x.was)}</s> {money(0)}</> : x.plan[1]}</b>}
+                    {x.pro ? <b>{t.price.from(money(PRO.thang.price))}</b> : <b>{x.sale ? <>{x.now.was && <><s>{money(x.now.was)}</s> </>}{money(x.now.price)}</> : x.was ? <><s>{money(x.was)}</s> {money(0)}</> : x.plan[1]}</b>}
                   </p>
                   <div className={s.pair2}>
                     <a className={s.cta} {...(x.pro ? { href: x.download } : x.free || x.sale ? { href: x.download.replace('#', `?lang=${lang}#`) } : { href: zalo, ...out })}>{x.buy}</a>
@@ -75,6 +77,7 @@ export default async function Page({ searchParams }) {
                   {x.trial && <a className={s.trial} href={zalo} {...out}>{x.trial}</a>}
                   <div className={s.links}>
                     <a href={x.detail.startsWith('/') ? `${x.detail}?lang=${lang}` : x.detail} {...(x.detail.startsWith('/') ? out : {})}>{t.store.detail}</a>
+                    {(x.pro || x.sale) && <a href="#gia">{t.price.link}</a>}
                   </div>
                 </div>
               </article>
@@ -160,15 +163,44 @@ export default async function Page({ searchParams }) {
             ))}
           </tbody>
         </table>
-        <div className={s.prices}>
-          <h3>{t.plans.priceH}</h3>
-          <dl>
-            {t.plans.prices.map(([name, note]) => (
-              <div key={name}><dt>{name}</dt><dd>{note}</dd></div>
-            ))}
-          </dl>
-          <ul>{t.plans.notes.map((x) => <li key={x}>{x}</li>)}</ul>
+      </section>
+
+      <section className={s.price} id="gia">
+        <div className={s.showHead}>
+          <h2>{t.price.h2}</h2>
+          <p>{t.price.lead}</p>
         </div>
+        <div className={s.priceTables}>
+          {[
+            [t.price.proH, Object.entries(PRO).filter(([, x]) => x.price || paypal).map(([id, x]) => [id, ...t.price.pro[id], x])],
+            [t.price.onceH, PLUGINS.filter((x) => PAID[x.id]).map((x) => { const now = priceNow(orders, x.id); return [x.id, x.name, now.left ? t.price.left(now.left) : t.price.once, now]; })],
+          ].map(([name, rows]) => (
+            <table key={name}>
+              <thead>
+                <tr><th scope="col">{name}</th><th scope="col">{t.price.cols[0]}</th>{paypal && <th scope="col">{t.price.cols[1]}</th>}</tr>
+              </thead>
+              <tbody>
+                {rows.map(([id, title, note, x]) => (
+                  <tr key={id}>
+                    <th scope="row">{title}<small>{note}</small></th>
+                    <td>{x.price ? <b>{money(x.price)}</b> : <small>{t.price.onlyPp}</small>}{x.was && <s>{money(x.was)}</s>}</td>
+                    {paypal && <td><b>{usd(id)}</b></td>}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          ))}
+        </div>
+        <h3>{t.price.waysH}</h3>
+        <div className={s.ways}>
+          {t.price.ways.map(([name, steps]) => (
+            <div key={name}>
+              <h4>{name}</h4>
+              <ol>{steps.map((x) => <li key={x}>{x}</li>)}</ol>
+            </div>
+          ))}
+        </div>
+        <ul>{t.price.notes.map((x) => <li key={x}>{x}</li>)}</ul>
       </section>
 
       <section className={s.setup} id="cai-dat">
