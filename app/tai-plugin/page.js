@@ -76,7 +76,12 @@ export default async function Page({ searchParams }) {
                 <div className={s.shot}>
                   <img src={x.img} alt={x.alt} width="960" height="600" />
                   <span>{x.code}</span>
-                  {luot[x.id || 'airender'] > 0 && <b>{t.store.downloads(luot[x.id || 'airender'])}</b>}
+                  {luot[x.id || 'airender'] && (
+                    <b>
+                      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14" /></svg>
+                      {t.store.downloads(luot[x.id || 'airender'])}
+                    </b>
+                  )}
                 </div>
                 <div className={s.body}>
                   <h2>{x.name}</h2>
