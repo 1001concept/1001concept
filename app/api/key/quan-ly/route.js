@@ -168,7 +168,7 @@ export async function POST(req) {
     if (pro) await change((x) => {
       const second = secondOf(pro);
       if (b.action !== 'move') spend(x, pro, code, b.action === 'paid');
-      if (b.action !== 'move') (b.action === 'paid' ? grantPro : takeBackPro)(x, pro);
+      if (b.action !== 'move' && pro.machine) (b.action === 'paid' ? grantPro : takeBackPro)(x, pro); // đơn web chưa nhập mã thì chưa có máy
       if (second && b.action === 'paid' && x[second.machine]?.status !== 'stopped') grantPro(x, second);
       if (second && b.action !== 'paid') takeBackPro(x, second);
     });
@@ -179,7 +179,7 @@ export async function POST(req) {
     const code = String(b.code ?? '');
     const r = await change((x) => {
       const o = Object.hasOwn(x, code) ? x[code] : null;
-      return o?.paid && o.email && o.plugin !== 'pro' ? { thu: letter(o, code, mailLink(o, code)), all: x } : null;
+      return o?.paid && o.email && (o.plugin !== 'pro' || o.web) ? { thu: letter(o, code, mailLink(o, code)), all: x } : null;
     }, 'don');
     return r ? json(200, { thu: r.thu, orders: orders(r.all) }) : json(400, { error: 'bad_request' });
   }

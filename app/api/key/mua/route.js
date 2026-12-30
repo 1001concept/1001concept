@@ -1,6 +1,6 @@
-// Mua plugin: 'order' tạo đơn, 'status' hỏi đơn đã được xác nhận chưa, 'said' khách báo đã chuyển khoản.
+// Mua plugin, cả bản Pro của 1001 AI Render (plugin 'pro' kèm term, nhập mã đơn trong plugin qua /api/key/pro): 'order' tạo đơn, 'status' hỏi đơn đã được xác nhận chưa, 'said' khách báo đã chuyển khoản.
 // Plugin gọi: 'activate' gắn đơn với một máy và nhận key, 'still' hỏi đơn còn thuộc máy này không.
-import { BANKS, PAID, activate, addOrder, canDownload, findOrder, payload, paypalOf, qr } from '@/lib/don-hang';
+import { BANKS, PAID, PRO, activate, addOrder, addWebPro, boughtPro, canDownload, findOrder, payload, paypalOf, qr, webPrice } from '@/lib/don-hang';
 import { notify } from '@/lib/key-notify';
 import { cleanSource } from '@/lib/phieu';
 import { allow, boughtKey, change, cleanEmail, cleanMachine, cleanName, cleanPhone, ipOf, json, readAll, ready } from '@/lib/key-server';
@@ -10,7 +10,10 @@ export const dynamic = 'force-dynamic';
 
 function view(token, [code, o], bank) {
   const out = { token, code, plugin: o.plugin, amount: o.amount, status: o.paid ? 'paid' : o.said ? 'said' : 'wait' };
-  if (o.paid) return { ...out, canGet: canDownload(o), down: o.down || '', active: Boolean(o.machine) };
+  const pro = o.plugin === 'pro';
+  if (pro) out.term = o.term;
+  if (o.paid) return { ...out, canGet: !pro && canDownload(o), down: o.down || '', active: Boolean(o.machine) };
+  if (!o.amount) return { ...out, via: 'paypal', paypal: paypalOf(bank, o) }; // gói chưa có giá chuyển khoản
   if (!bank.account) return out;
   return { ...out, bank: { name: BANKS[bank.bin], account: bank.account, holder: bank.holder }, via: o.via, paypal: paypalOf(bank, o), qr: qr(payload(bank, o.amount, code)) };
 }
@@ -44,15 +47,23 @@ export async function POST(req) {
   const bank = await readAll('ngan-hang');
 
   if (b.action === 'order') {
-    if (!Object.hasOwn(PAID, String(b.plugin))) return json(400, { error: 'bad_request' });
-    if (!bank.account) return json(503, { error: 'no_bank' });
+    const pro = b.plugin === 'pro';
+    if (!Object.hasOwn(pro ? PRO : PAID, String(pro ? b.term : b.plugin))) return json(400, { error: 'bad_request' });
+    if (pro && !PRO[b.term].price ? !bank.paypal : !bank.account) return json(503, { error: 'no_bank' });
     const name = cleanName(b.name);
     const phone = cleanPhone(b.phone);
     const email = cleanEmail(b.email);
     if (!name || !phone || !email) return json(400, { error: !name ? 'name' : !phone ? 'phone' : 'email' });
     if (!allow(`mua|${ip}`, 40, 36e5)) return json(429, { error: 'limit' });
+    if (pro) {
+      const { price, was } = webPrice(b.term);
+      // sự kiện vừa bắt đầu hoặc vừa hết trong lúc trang đang mở: không tạo đơn khác giá khách đang thấy
+      if (b.gia !== undefined && b.gia !== (price ?? 0)) return json(409, { error: 'price' });
+      if (was && boughtPro(await readAll('don'), phone)) return json(409, { error: 'first' });
+    }
     const made = await change((all) => {
-      const token = addOrder(all, b.plugin, { name, phone, email, lang: b.lang === 'en' ? 'en' : 'vi', nguon: cleanSource(b.nguon) });
+      const who = { name, phone, email, lang: b.lang === 'en' ? 'en' : 'vi', nguon: cleanSource(b.nguon) };
+      const token = pro ? addWebPro(all, b.term, who) : addOrder(all, b.plugin, who);
       return token && { token, order: findOrder(all, token) };
     }, 'don');
     if (!made) return json(429, { error: 'limit' });
@@ -70,7 +81,7 @@ export async function POST(req) {
       if (!found) return null;
       const fresh = !found[1].said && !found[1].paid;
       if (fresh) found[1].said = new Date().toISOString();
-      if (fresh && b.via === 'paypal' && bank.paypal) Object.assign(found[1], { via: 'paypal', usd: paypalOf(bank, found[1]).usd });
+      if (fresh && (b.via === 'paypal' || !found[1].amount) && bank.paypal) Object.assign(found[1], { via: 'paypal', usd: paypalOf(bank, found[1]).usd });
       return { found, fresh };
     }, 'don');
     if (!r) return json(404, { error: 'no_order' });

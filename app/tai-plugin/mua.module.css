@@ -18,3 +18,13 @@
 .help { justify-self: center; min-height: 40px; display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: 5px; text-decoration-color: var(--line-strong); }
 .helps { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 20px; margin: 0; }
 .zalo { display: inline-flex; align-items: center; min-height: 50px; padding: 0 26px; border-radius: 6px; background: #c9a574; color: #262422; font-weight: 500; text-decoration: none; }
+.plans { display: grid; gap: 8px; margin: 0 0 4px; padding: 0; border: 0; min-width: 0; }
+.plans legend { margin-bottom: 8px; padding: 0; font-weight: 500; font-size: 0.9375rem; }
+.plans label { display: grid; grid-template-columns: 20px 1fr auto; gap: 12px; align-items: center; padding: 10px 14px; border: 1px solid var(--line-strong); border-radius: 6px; cursor: pointer; }
+.plans label:has(input:checked) { border-color: var(--ink); background: #fff; }
+.plans label:has(input:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px; }
+.plans input { width: 18px; height: 18px; margin: 0; accent-color: var(--ink); }
+.plans b { font-weight: 500; text-align: right; font-variant-numeric: tabular-nums; }
+.plans small { display: block; color: var(--ink-muted); font-size: 0.8125rem; font-weight: 400; }
+.steps { list-style: decimal; display: grid; gap: 8px; margin: 0; padding-left: 1.3em; line-height: 1.55; }
+.plans s { display: block; color: var(--ink-muted); font-size: 0.875rem; font-weight: 400; }

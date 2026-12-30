@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import { downloadReady, newest } from '@/lib/key-download';
-import { PRO, money, priceNow, usdOf } from '@/lib/don-hang';
+import { PRO, money, priceNow, usdOf, usdPro, webPrice } from '@/lib/don-hang';
 import { readAll } from '@/lib/key-server';
 import { downloads } from '@/lib/luot-tai';
 import Logo from '@/components/Logo';
@@ -8,6 +8,7 @@ import { site } from '@/content/site';
 import { Compare, Download, Slide, Tool } from './TaiPlugin';
 import { Dock } from './Dock';
 import { Gia } from './Gia';
+import { Buy } from './Mua';
 import { Phim } from './Phim';
 import { PLUGINS } from './plugins';
 import { TEXT, pickLang } from './text';
@@ -36,8 +37,17 @@ export default async function Page({ searchParams }) {
   const files = await newest();
   const orders = await readAll('don');
   const luot = await downloads();
-  const { paypal } = await readAll('ngan-hang'); // chưa bật PayPal thì bảng giá chỉ có chuyển khoản
-  const usd = (id) => `${Number(usdOf(paypal, id))} USD`;
+  const { paypal, account } = await readAll('ngan-hang'); // chưa bật PayPal thì bảng giá chỉ có chuyển khoản, chưa nhập tài khoản thì mời nhắn Zalo
+  // các gói Pro kèm giá đang bán; có sự kiện (SU_KIEN trong lib/don-hang.js) thì tự về giá sự kiện, hết ngày tự về giá cũ
+  const plans = Object.keys(PRO).filter((id) => PRO[id].price || paypal).map((id) => {
+    const { price, was, to } = webPrice(id);
+    const usd = (n) => (paypal ? `${Number(n)} USD` : '');
+    return {
+      id, name: t.price.pro[id][0], amount: price ?? 0, price: price ? money(price) : '', was: was ? money(was) : '',
+      sub: to ? t.price.event(to, PRO[id].may || 1) : t.price.pro[id][1],
+      usd: usd(usdPro(paypal, id, price, was)), usdWas: was ? usd(usdOf(paypal, id)) : '',
+    };
+  });
   const zalo = `https://zalo.me/${site.zalo}`;
   const phone = site.phone.replace('+84 ', '0');
   const info = (f) => (f ? { version: f.version, mb: Math.max(0.1, f.size / 1048576) } : null);
@@ -117,20 +127,24 @@ export default async function Page({ searchParams }) {
           <p>{t.price.lead}</p>
         </div>
         <div className={s.priceCols}>
+          <div>
           <table>
             <thead>
               <tr><th scope="col">1001 AI Render Pro</th><th scope="col">{t.price.cols[0]}</th>{paypal && <th scope="col">{t.price.cols[1]}</th>}</tr>
             </thead>
             <tbody>
-              {Object.entries(PRO).filter(([, x]) => x.price || paypal).map(([id, x]) => (
-                <tr key={id}>
-                  <th scope="row">{t.price.pro[id][0]}<small>{t.price.pro[id][1]}</small></th>
-                  <td>{x.price ? <b>{money(x.price)}</b> : <small>{t.price.onlyPp}</small>}</td>
-                  {paypal && <td><b>{usd(id)}</b></td>}
+              {plans.map((p) => (
+                <tr key={p.id}>
+                  <th scope="row">{p.name}<small>{p.sub}</small></th>
+                  <td>{p.price ? <b>{p.price}</b> : <small>{t.price.onlyPp}</small>}{p.was && <s>{p.was}</s>}</td>
+                  {paypal && <td><b>{p.usd}</b>{p.usdWas && <s>{p.usdWas}</s>}</td>}
                 </tr>
               ))}
             </tbody>
           </table>
+          <Buy id="pro" name="1001 AI Render Pro" anchor="pro" lang={lang} open={Boolean(account)} zalo={zalo}
+            plans={plans} />
+          </div>
           <div>
             <h3>{t.price.waysH}</h3>
             <ol>{t.price.ways.map((x) => <li key={x}>{x}</li>)}</ol>

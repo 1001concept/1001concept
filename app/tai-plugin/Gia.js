@@ -1,13 +1,14 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
-// Bảng giá 1001 AI Render Pro: ẩn cho tới khi khách bấm Xem chi tiết ở thẻ 1001 AI Render (#tai) hoặc mở link #gia.
+// Bảng giá 1001 AI Render Pro: ẩn cho tới khi khách bấm Xem chi tiết ở thẻ 1001 AI Render (#tai) hoặc mở link #gia, #tai-pro (mua Pro), #don-... (đơn Pro đã đặt).
 export function Gia({ className, children }) {
   const [open, setOpen] = useState(false);
   const box = useRef(null);
-  useEffect(() => {
-    const look = () => ['#tai', '#gia'].includes(location.hash) && setOpen(true);
+  // chạy trước Buy ở trong, vì Buy đọc xong thì xóa # khỏi địa chỉ
+  useLayoutEffect(() => {
+    const look = () => /^#(tai|gia|tai-pro|don-.+)$/.test(location.hash) && setOpen(true);
     look();
     addEventListener('hashchange', look);
     return () => removeEventListener('hashchange', look);
