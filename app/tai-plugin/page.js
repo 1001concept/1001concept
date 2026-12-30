@@ -7,6 +7,7 @@ import { site } from '@/content/site';
 import { Compare, Download, Slide, Tool } from './TaiPlugin';
 import { Dock } from './Dock';
 import { Gia } from './Gia';
+import { Phim } from './Phim';
 import { PLUGINS } from './plugins';
 import { TEXT, pickLang } from './text';
 import s from './tai.module.css';
@@ -100,6 +101,13 @@ export default async function Page({ searchParams }) {
         <Compare lang={lang} />
       </section>
 
+      <Phim className={s.filmBox}>
+        <div className={`${s.row} ${s.film}`}>
+          <Say x={t.show.film} />
+          <video key={lang} src={`/images/plugin/ai-render-${lang}.mp4`} poster={`/images/plugin/ai-render-${lang}.webp`} aria-label={t.show.film[0]} width="960" height="960" controls playsInline preload="none" />
+        </div>
+      </Phim>
+
       <Gia className={s.price}>
         <div className={s.showHead}>
           <h2>{t.price.h2}</h2>
@@ -132,11 +140,6 @@ export default async function Page({ searchParams }) {
         <div className={s.showHead}>
           <h2>{t.show.h2}</h2>
           <p>{t.show.lead}</p>
-        </div>
-
-        <div className={`${s.row} ${s.film}`}>
-          <Say x={t.show.film} />
-          <video key={lang} src={`/images/plugin/ai-render-${lang}.mp4`} poster={`/images/plugin/ai-render-${lang}.webp`} aria-label={t.show.film[0]} width="960" height="960" controls playsInline preload="none" />
         </div>
 
         <div className={s.row}>

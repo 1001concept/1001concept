@@ -71,6 +71,7 @@
 .row { display: grid; grid-template-columns: 4fr 8fr; gap: 32px clamp(32px, 4vw, 72px); align-items: center; }
 .flip { grid-template-columns: 7fr 5fr; }
 .flip .say { order: 2; }
+.filmBox { padding: clamp(64px, 8vw, 120px) var(--gutter) 0; }
 .film { grid-template-columns: 5fr 7fr; }
 .film video { display: block; width: 100%; max-width: 680px; height: auto; aspect-ratio: 1; justify-self: end; border-radius: 6px; background: #1d0a0c; }
 .sync { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: auto 1fr 1fr; gap: 20px; }
