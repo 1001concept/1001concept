@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import { downloadReady, newest } from '@/lib/key-download';
 import { PRO, money, priceNow, usdOf } from '@/lib/don-hang';
 import { readAll } from '@/lib/key-server';
+import { downloads } from '@/lib/luot-tai';
 import Logo from '@/components/Logo';
 import { site } from '@/content/site';
 import { Compare, Download, Slide, Tool } from './TaiPlugin';
@@ -34,6 +35,7 @@ export default async function Page({ searchParams }) {
   const t = TEXT[lang];
   const files = await newest();
   const orders = await readAll('don');
+  const luot = await downloads();
   const { paypal } = await readAll('ngan-hang'); // chưa bật PayPal thì bảng giá chỉ có chuyển khoản
   const usd = (id) => `${Number(usdOf(paypal, id))} USD`;
   const zalo = `https://zalo.me/${site.zalo}`;
@@ -64,6 +66,7 @@ export default async function Page({ searchParams }) {
                 <div className={s.shot}>
                   <img src={x.img} alt={x.alt} width="960" height="600" />
                   <span>{x.code}</span>
+                  {luot[x.id || 'airender'] > 0 && <b>{t.store.downloads(luot[x.id || 'airender'])}</b>}
                 </div>
                 <div className={s.body}>
                   <h2>{x.name}</h2>

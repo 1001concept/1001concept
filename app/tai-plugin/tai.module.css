@@ -161,6 +161,7 @@
 .shot { position: relative; }
 .shot img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 45%; }
 .shot span { position: absolute; top: 12px; left: 12px; padding: 4px 9px; border-radius: 4px; background: rgba(20, 17, 14, 0.78); color: #c9a574; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.04em; }
+.shot b { position: absolute; right: 12px; bottom: 12px; padding: 5px 11px; border-radius: 4px; background: rgba(20, 17, 14, 0.82); color: #fff; font-size: 0.875rem; font-weight: 500; line-height: 1.4; }
 .card .body { display: grid; gap: 12px; padding: 22px 22px 24px; }
 .page .card h2 { font-family: var(--font-display); font-weight: 500; font-size: 1.9rem; line-height: 1.1; }
 .page .card p { font-size: 0.9375rem; line-height: 1.55; }

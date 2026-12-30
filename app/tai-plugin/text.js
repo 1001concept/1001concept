@@ -12,6 +12,7 @@ export const TEXT = {
       lead: 'Công cụ 1001Concept làm cho chính đội thiết kế của mình. 1001 SmartTile, 1001 Door, 1001 Moulding và 1001CAD2SU đang giảm 100%, 1001 UV Map, 1001SMARTLED và 1001 SmartCeiling mua một lần, 1001 AI Render có bản Classic miễn phí và bản Pro.',
       group: 'Nhóm Zalo',
       detail: 'Xem chi tiết',
+      downloads: (n) => `Hơn ${n.toLocaleString('vi-VN')} lượt tải`,
     },
     hero: {
       h2: 'Dựng trong SketchUp, render ngay tại chỗ',
@@ -316,6 +317,7 @@ export const TEXT = {
       lead: 'Tools 1001Concept builds for its own design team. 1001 SmartTile, 1001 Door, 1001 Moulding and 1001CAD2SU are 100% off, 1001 UV Map, 1001SMARTLED and 1001 SmartCeiling are one-time purchases, and 1001 AI Render comes as free Classic or paid Pro.',
       group: 'Zalo group',
       detail: 'See details',
+      downloads: (n) => `${n.toLocaleString('en-US')}+ downloads`,
     },
     hero: {
       h2: 'Model in SketchUp, render right there',
