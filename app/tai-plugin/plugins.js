@@ -6,6 +6,7 @@
 // - first: dòng gói khi còn giá cho những lượt mua đầu (first, slots trong PAID).
 // - sale: plugin bán trả một lần, không cần key; giá lấy từ PAID trong lib/don-hang.js, nút chính mở trang mua.
 // - pro: có bản Classic miễn phí và Pro trả phí; thẻ không ghi giá Pro, bảng giá (Gia.js) chỉ hiện sau khi bấm Xem chi tiết.
+// - fresh: plugin mới, nhãn ghi "Mới ra mắt" cho tới khi quá 20 lượt tải.
 // - detail: link xem chi tiết; download: link tải ('#tai-bo-cai' mở hộp tải của 1001 AI Render).
 export const PLUGINS = [
   {
@@ -47,6 +48,7 @@ export const PLUGINS = [
       buy: 'Buy and download',
     },
     id: 'uvmap',
+    fresh: true,
     detail: '/tai-plugin/uvmap',
     download: '/tai-plugin/uvmap#tai-uv',
   },
@@ -92,6 +94,7 @@ export const PLUGINS = [
       buy: 'Buy and download',
     },
     id: 'ceiling',
+    fresh: true,
     detail: '/tai-plugin/ceiling',
     download: '/tai-plugin/ceiling#tai-tran',
   },

@@ -37,6 +37,7 @@ export default async function Page({ searchParams }) {
   const files = await newest();
   const orders = await readAll('don');
   const luot = await downloads();
+  const isNew = (x) => x.fresh && !luot[x.id]?.more;
   const { paypal, account } = await readAll('ngan-hang'); // chưa bật PayPal thì bảng giá chỉ có chuyển khoản, chưa nhập tài khoản thì mời nhắn Zalo
   // các gói Pro kèm giá đang bán; có sự kiện (SU_KIEN trong lib/don-hang.js) thì tự về giá sự kiện, hết ngày tự về giá cũ
   const plans = Object.keys(PRO).filter((id) => PRO[id].price || paypal).map((id) => {
@@ -76,10 +77,10 @@ export default async function Page({ searchParams }) {
                 <div className={s.shot}>
                   <img src={x.img} alt={x.alt} width="960" height="600" />
                   <span>{x.code}</span>
-                  {luot[x.id || 'airender'] && (
+                  {(luot[x.id || 'airender'] || x.fresh) && (
                     <b>
-                      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14" /></svg>
-                      {t.store.downloads(luot[x.id || 'airender'])}
+                      {!isNew(x) && <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14" /></svg>}
+                      {isNew(x) ? t.store.fresh : t.store.downloads(luot[x.id || 'airender'])}
                     </b>
                   )}
                 </div>
