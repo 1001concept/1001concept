@@ -5,7 +5,7 @@
 // - free: plugin miễn phí, không cần key nhưng phải điền thông tin mới tải được. File nằm trong bo-cai-mien-phi/, ra bản mới thì thay file. was: giá gốc gạch ngang, giá hiện tại là 0đ.
 // - first: dòng gói khi còn giá cho những lượt mua đầu (first, slots trong PAID).
 // - sale: plugin bán trả một lần, không cần key; giá lấy từ PAID trong lib/don-hang.js, nút chính mở trang mua.
-// - pro: có bản Classic miễn phí và Pro trả phí; giá Pro lấy từ PRO trong lib/don-hang.js, bảng giá ở mục #gia.
+// - pro: có bản Classic miễn phí và Pro trả phí; thẻ không ghi giá Pro, bảng giá (Gia.js) chỉ hiện sau khi bấm Xem chi tiết.
 // - detail: link xem chi tiết; download: link tải ('#tai-bo-cai' mở hộp tải của 1001 AI Render).
 export const PLUGINS = [
   {

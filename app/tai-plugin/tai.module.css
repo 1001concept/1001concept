@@ -113,9 +113,9 @@
 .plans td svg { display: block; }
 .none { color: var(--ink-muted); }
 /* giá và cách thanh toán */
-.price { scroll-margin-top: 48px; padding: 0 var(--gutter) clamp(80px, 10vw, 150px); }
+.price { scroll-margin-top: 0; padding: clamp(64px, 8vw, 120px) var(--gutter) 0; }
 .price .showHead { margin-bottom: 44px; }
-.priceTables, .ways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px clamp(32px, 5vw, 88px); align-items: start; }
+.priceCols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px clamp(32px, 5vw, 88px); align-items: start; }
 .price table { width: 100%; border-collapse: collapse; }
 .price th, .price td { padding: 16px 12px; border-bottom: 1px solid var(--line-strong); text-align: left; vertical-align: top; font-weight: 400; }
 .price th:first-child { padding-left: 0; }
@@ -126,8 +126,7 @@
 .price small { display: block; margin-top: 3px; color: var(--ink-muted); font-size: 0.875rem; }
 .price td b { font-weight: 500; font-size: 1.1875rem; font-variant-numeric: tabular-nums; }
 .price td s { display: block; margin-top: 3px; color: var(--ink-muted); font-size: 0.875rem; }
-.page .price h3 { margin: 64px 0 24px; font-family: var(--font-display); font-weight: 500; font-size: clamp(1.7rem, 2.3vw, 2.2rem); }
-.price h4 { font-size: 1.125rem; font-weight: 500; }
+.price h3 { padding-top: 14px; font-size: 1.125rem; font-weight: 500; }
 .price ol { list-style: decimal; display: grid; gap: 12px; margin: 16px 0 0; padding-left: 1.3em; line-height: 1.6; }
 .price ol li::marker { color: var(--accent-strong); font-weight: 500; }
 .price > ul { display: grid; gap: 8px; max-width: 78ch; margin: 40px 0 0; padding: 0; list-style: none; color: var(--ink-muted); font-size: 0.9375rem; line-height: 1.6; }
@@ -224,7 +223,7 @@
   .tool { padding-top: 72px; }
   .page .storeHead { grid-template-columns: minmax(0, 1fr); margin-top: 40px; }
   .tool, .plans, .setup, .update, .contact { grid-template-columns: minmax(0, 1fr); }
-  .priceTables, .ways { grid-template-columns: minmax(0, 1fr); }
+  .priceCols { grid-template-columns: minmax(0, 1fr); }
   .more { grid-template-columns: 1fr 1fr; margin-top: 8px; }
   .get .cta { width: 100%; }
   .sheet { padding: 26px 20px 24px; }

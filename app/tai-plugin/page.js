@@ -1,11 +1,12 @@
 import { notFound } from 'next/navigation';
 import { downloadReady, newest } from '@/lib/key-download';
-import { PAID, PRO, money, priceNow, usdOf } from '@/lib/don-hang';
+import { PRO, money, priceNow, usdOf } from '@/lib/don-hang';
 import { readAll } from '@/lib/key-server';
 import Logo from '@/components/Logo';
 import { site } from '@/content/site';
 import { Compare, Download, Slide, Tool } from './TaiPlugin';
 import { Dock } from './Dock';
+import { Gia } from './Gia';
 import { PLUGINS } from './plugins';
 import { TEXT, pickLang } from './text';
 import s from './tai.module.css';
@@ -68,7 +69,7 @@ export default async function Page({ searchParams }) {
                   <p>{x.text}</p>
                   <p className={s.plan}>
                     <span>{x.now?.left ? x.first : x.plan[0]}</span>
-                    {x.pro ? <b>{t.price.from(money(PRO.thang.price))}</b> : <b>{x.sale ? <>{x.now.was && <><s>{money(x.now.was)}</s> </>}{money(x.now.price)}</> : x.was ? <><s>{money(x.was)}</s> {money(0)}</> : x.plan[1]}</b>}
+                    {!x.pro && <b>{x.sale ? <>{x.now.was && <><s>{money(x.now.was)}</s> </>}{money(x.now.price)}</> : x.was ? <><s>{money(x.was)}</s> {money(0)}</> : x.plan[1]}</b>}
                   </p>
                   <div className={s.pair2}>
                     <a className={s.cta} {...(x.pro ? { href: x.download } : x.free || x.sale ? { href: x.download.replace('#', `?lang=${lang}#`) } : { href: zalo, ...out })}>{x.buy}</a>
@@ -77,7 +78,6 @@ export default async function Page({ searchParams }) {
                   {x.trial && <a className={s.trial} href={zalo} {...out}>{x.trial}</a>}
                   <div className={s.links}>
                     <a href={x.detail.startsWith('/') ? `${x.detail}?lang=${lang}` : x.detail} {...(x.detail.startsWith('/') ? out : {})}>{t.store.detail}</a>
-                    {(x.pro || x.sale) && <a href="#gia">{t.price.link}</a>}
                   </div>
                 </div>
               </article>
@@ -99,6 +99,34 @@ export default async function Page({ searchParams }) {
         </div>
         <Compare lang={lang} />
       </section>
+
+      <Gia className={s.price}>
+        <div className={s.showHead}>
+          <h2>{t.price.h2}</h2>
+          <p>{t.price.lead}</p>
+        </div>
+        <div className={s.priceCols}>
+          <table>
+            <thead>
+              <tr><th scope="col">1001 AI Render Pro</th><th scope="col">{t.price.cols[0]}</th>{paypal && <th scope="col">{t.price.cols[1]}</th>}</tr>
+            </thead>
+            <tbody>
+              {Object.entries(PRO).filter(([, x]) => x.price || paypal).map(([id, x]) => (
+                <tr key={id}>
+                  <th scope="row">{t.price.pro[id][0]}<small>{t.price.pro[id][1]}</small></th>
+                  <td>{x.price ? <b>{money(x.price)}</b> : <small>{t.price.onlyPp}</small>}</td>
+                  {paypal && <td><b>{usd(id)}</b></td>}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <div>
+            <h3>{t.price.waysH}</h3>
+            <ol>{t.price.ways.map((x) => <li key={x}>{x}</li>)}</ol>
+          </div>
+        </div>
+        <ul>{t.price.notes.map((x) => <li key={x}>{x}</li>)}</ul>
+      </Gia>
 
       <section className={s.show} id="tinh-nang">
         <div className={s.showHead}>
@@ -163,44 +191,6 @@ export default async function Page({ searchParams }) {
             ))}
           </tbody>
         </table>
-      </section>
-
-      <section className={s.price} id="gia">
-        <div className={s.showHead}>
-          <h2>{t.price.h2}</h2>
-          <p>{t.price.lead}</p>
-        </div>
-        <div className={s.priceTables}>
-          {[
-            [t.price.proH, Object.entries(PRO).filter(([, x]) => x.price || paypal).map(([id, x]) => [id, ...t.price.pro[id], x])],
-            [t.price.onceH, PLUGINS.filter((x) => PAID[x.id]).map((x) => { const now = priceNow(orders, x.id); return [x.id, x.name, now.left ? t.price.left(now.left) : t.price.once, now]; })],
-          ].map(([name, rows]) => (
-            <table key={name}>
-              <thead>
-                <tr><th scope="col">{name}</th><th scope="col">{t.price.cols[0]}</th>{paypal && <th scope="col">{t.price.cols[1]}</th>}</tr>
-              </thead>
-              <tbody>
-                {rows.map(([id, title, note, x]) => (
-                  <tr key={id}>
-                    <th scope="row">{title}<small>{note}</small></th>
-                    <td>{x.price ? <b>{money(x.price)}</b> : <small>{t.price.onlyPp}</small>}{x.was && <s>{money(x.was)}</s>}</td>
-                    {paypal && <td><b>{usd(id)}</b></td>}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          ))}
-        </div>
-        <h3>{t.price.waysH}</h3>
-        <div className={s.ways}>
-          {t.price.ways.map(([name, steps]) => (
-            <div key={name}>
-              <h4>{name}</h4>
-              <ol>{steps.map((x) => <li key={x}>{x}</li>)}</ol>
-            </div>
-          ))}
-        </div>
-        <ul>{t.price.notes.map((x) => <li key={x}>{x}</li>)}</ul>
       </section>
 
       <section className={s.setup} id="cai-dat">
