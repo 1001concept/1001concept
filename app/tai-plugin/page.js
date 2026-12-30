@@ -134,6 +134,11 @@ export default async function Page({ searchParams }) {
           <p>{t.show.lead}</p>
         </div>
 
+        <div className={`${s.row} ${s.film}`}>
+          <Say x={t.show.film} />
+          <video key={lang} src={`/images/plugin/ai-render-${lang}.mp4`} poster={`/images/plugin/ai-render-${lang}.webp`} aria-label={t.show.film[0]} width="960" height="960" controls playsInline preload="none" />
+        </div>
+
         <div className={s.row}>
           <Say x={t.show.match} />
           <Slide files={['tn-bam-khung', 'tn-bam-anh']} tags={t.show.matchTags} alts={t.show.matchTags} w={1400} h={1045} drag={t.show.drag} />

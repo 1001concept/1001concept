@@ -71,6 +71,8 @@
 .row { display: grid; grid-template-columns: 4fr 8fr; gap: 32px clamp(32px, 4vw, 72px); align-items: center; }
 .flip { grid-template-columns: 7fr 5fr; }
 .flip .say { order: 2; }
+.film { grid-template-columns: 5fr 7fr; }
+.film video { display: block; width: 100%; max-width: 680px; height: auto; aspect-ratio: 1; justify-self: end; border-radius: 6px; background: #1d0a0c; }
 .sync { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: auto 1fr 1fr; gap: 20px; }
 .sync .say { grid-column: 1 / -1; display: grid; grid-template-columns: 5fr 6fr; gap: 12px clamp(32px, 7vw, 120px); margin-bottom: 16px; }
 .sync .say p { margin: 0; max-width: 58ch; }
@@ -213,7 +215,7 @@
   .page .lead, .page .onphone, .get { order: 2; margin: 28px var(--gutter) 0; }
   .get { margin-top: 24px; gap: 12px 28px; }
   .frame { flex: none; aspect-ratio: 1; } .pair img { object-position: 50% 100%; } /* giữ dấu ✦ ở góc dưới ảnh */
-  .page .showHead, .row, .flip, .sync .say, .duo { grid-template-columns: minmax(0, 1fr); }
+  .page .showHead, .row, .flip, .film, .sync .say, .duo { grid-template-columns: minmax(0, 1fr); }
   .flip .say { order: 0; }
   .slide { flex: none; } .slide .pair img { object-position: 50% 50%; }
   .sync { gap: 10px; grid-template-columns: 1fr 1fr; grid-template-rows: none; }
