@@ -26,6 +26,10 @@ export function Footer({ lang, dict }) {
                   <Link href={`/${lang}/${key}`}>{dict.nav[key]}</Link>
                 </li>
               ))}
+              {/* trang plugin có khung riêng nên dùng thẻ a, không dùng Link */}
+              <li>
+                <a href={lang === 'en' ? '/tai-plugin?lang=en' : '/tai-plugin'}>{dict.footer.plugins}</a>
+              </li>
             </ul>
           </nav>
           <div>
