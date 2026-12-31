@@ -72,7 +72,7 @@ export async function POST(req) {
       return before === f.version ? 'again' : 'new';
     }
     const before = all[phone]?.version;
-    all[phone] = { ...all[phone], ...from, name, email, first: all[phone]?.first || at, last: at, times: (all[phone]?.times || 0) + 1, version: f.version };
+    all[phone] = { ...all[phone], ...from, name, email, first: all[phone]?.first || at, last: at, times: (all[phone]?.times || 0) + 1, version: f.version, air: all[phone]?.air || (before ? all[phone].first : at) };
     return before === f.version ? 'again' : 'new'; // tải lại cùng bản thì không báo nữa
   }, 'nguoi');
   if (!saved) return json(429, { error: 'limit' });

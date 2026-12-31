@@ -43,7 +43,8 @@ vi:{terms:['3 ngày','7 ngày','30 ngày','90 ngày','6 tháng','1 năm','Không
   empty:{wait:['Không còn ai','Hệ thống tự lọc lại mỗi khi mở app.'],ok:['Chưa nhắn ai','Người bạn đã nhắn nằm ở đây.']},
   loai:{don:'Đặt mua, chưa thanh toán',het:'Vừa hết dùng thử Pro',thu:'Sắp hết dùng thử Pro',pro:'Pro sắp hết hoặc vừa hết hạn',moi:'Mới tải 1001 AI Render',cheo:'Mới tải plugin miễn phí'},
   fWhy:'Lý do',fPlug:'Plugin',fCode:'Mã đơn',fAt:'Nhắn lúc',msg:'Tin nhắn',zalo:'Chép tin và mở Zalo',wa:'Chép tin và mở WhatsApp',copied:'Đã chép tin. Dán vào khung chat rồi gửi.',done:'Đã nhắn xong',okDone:n=>'Đã ghi là đã nhắn '+n+'.',stop:'Đừng gợi ý nữa',sureStop:'Chắc chắn không nhắn nữa',okStop:n=>'Sẽ không gợi ý '+n+' nữa.',undo:'Bỏ dấu đã nhắn',okUndo:'Đã bỏ dấu.',stopped:'Không gợi ý nữa',
-  f30:'30 ngày qua',steps:['Tải','Dùng thử','Đặt mua','Trả tiền'],money:(v,u)=>'Thu '+v+(u?' và '+u+' USD qua PayPal':'')+'.',src:'Khách đến từ đâu',none:'Không rõ',srcRow:(a,b)=>a+' tải, '+b+' trả tiền',srcNote:'Thêm ?nguon=ten vào link đăng bài để biết bài nào ra khách.'},
+  f30:'30 ngày qua',steps:['Tải','Dùng thử','Đặt mua','Trả tiền'],money:(v,u)=>'Thu '+v+(u?' và '+u+' USD qua PayPal':'')+'.',src:'Khách đến từ đâu',none:'Không rõ',srcRow:(a,b)=>a+' tải, '+b+' trả tiền',srcNote:'Thêm ?nguon=ten vào link đăng bài để biết bài nào ra khách.',
+  tuan:'7 ngày qua, từng plugin',tuanRow:r=>r.xem+' xem, '+r.tai+' tải'+(r.ban?', '+r.dat+' đặt, '+r.tra+' trả tiền':''),tuanCopy:'Chép báo cáo',tuanCopied:'Đã chép báo cáo',tuanFrom:d=>d?'Lượt xem đếm từ '+d+'. Mỗi trình duyệt mỗi ngày tính một lần. Trang chính tính cho 1001 AI Render.':'Chưa có lượt xem nào được đếm.',tuanSrc:'Nguồn',tuanSrcRow:r=>r.xem+' xem, '+r.tai+' tải, '+r.tra+' trả tiền',tuanTrial:n=>n+' máy bắt đầu dùng thử Pro'},
  gop:{tabs:['Chưa xử lý','Đã xử lý'],
   title:{wait:n=>n?n+' góp ý chưa xử lý':'Không còn góp ý nào chờ',ok:n=>n+' góp ý đã xử lý'},
   sub:{wait:n=>n?'Gửi từ trang 1001concept.com/gop-y. Chạm vào để đọc và xem ảnh.':'Góp ý gửi từ 1001concept.com/gop-y sẽ hiện ở đây.',ok:()=>'Các góp ý bạn đã xem xong.'},
@@ -110,7 +111,8 @@ en:{terms:['3 days','7 days','30 days','90 days','6 months','1 year','No limit']
   empty:{wait:['No one left','The list refreshes each time you open the app.'],ok:['No one messaged yet','People you have messaged appear here.']},
   loai:{don:'Ordered, not paid',het:'Pro trial just ended',thu:'Pro trial ending',pro:'Pro ending or just ended',moi:'New 1001 AI Render download',cheo:'New free plugin download'},
   fWhy:'Reason',fPlug:'Plugin',fCode:'Order code',fAt:'Messaged',msg:'Message',zalo:'Copy and open Zalo',wa:'Copy and open WhatsApp',copied:'Message copied. Paste it into the chat and send.',done:'Message sent',okDone:n=>'Marked '+n+' as messaged.',stop:'Stop suggesting',sureStop:'Confirm stop',okStop:n=>n+' will not be suggested again.',undo:'Undo',okUndo:'Mark removed.',stopped:'No longer suggested',
-  f30:'Last 30 days',steps:['Downloads','Trials','Orders','Paid'],money:(v,u)=>'Received '+v+(u?' and '+u+' USD by PayPal':'')+'.',src:'Where buyers come from',none:'Unknown',srcRow:(a,b)=>a+' downloads, '+b+' paid',srcNote:'Add ?nguon=name to a link to see which post brings buyers.'},
+  f30:'Last 30 days',steps:['Downloads','Trials','Orders','Paid'],money:(v,u)=>'Received '+v+(u?' and '+u+' USD by PayPal':'')+'.',src:'Where buyers come from',none:'Unknown',srcRow:(a,b)=>a+' downloads, '+b+' paid',srcNote:'Add ?nguon=name to a link to see which post brings buyers.',
+  tuan:'Last 7 days, by plugin',tuanRow:r=>r.xem+' views, '+r.tai+' downloads'+(r.ban?', '+r.dat+' orders, '+r.tra+' paid':''),tuanCopy:'Copy report',tuanCopied:'Report copied',tuanFrom:d=>d?'Views counted from '+d+'. One per browser per day. The main page counts for 1001 AI Render.':'No views counted yet.',tuanSrc:'Source',tuanSrcRow:r=>r.xem+' views, '+r.tai+' downloads, '+r.tra+' paid',tuanTrial:n=>n+' computers started a Pro trial'},
  gop:{tabs:['Open','Handled'],
   title:{wait:n=>n?n+(n===1?' open message':' open messages'):'No open feedback',ok:n=>n+' handled'},
   sub:{wait:n=>n?'Sent from 1001concept.com/gop-y. Tap one to read it and see the images.':'Feedback sent from 1001concept.com/gop-y appears here.',ok:()=>'Feedback you have finished with.'},
@@ -323,7 +325,16 @@ function pheuBar(){
   const x=el('details'),ul=el('ul');x.open=!!(b.querySelector('details')||{}).open;
   for(const r of pheu.nguon){const li=el('li');li.append(el('b',r.ten||s.none),el('span',s.srcRow(r.tai,r.tra)));ul.append(li)}
   x.append(el('summary',s.src),ul,el('p',s.srcNote,'meta'));
-  b.replaceChildren(el('h2',s.f30),g,el('p',s.money(money(pheu.tien),pheu.usd),'meta'),x);
+  b.replaceChildren(el('h2',s.f30),g,el('p',s.money(money(pheu.tien),pheu.usd),'meta'),x,...(pheu.tuan?[tuanBox(pheu.tuan,!!(b.querySelector('.tuan')||{}).open)]:[]));
+}
+// Báo cáo 7 ngày: từng plugin xem, tải, đặt, trả tiền. Nút chép chỉ chép con số, không có tên hay số điện thoại khách.
+function tuanBox(w,open){
+  const s=T.sale,x=el('details',null,'tuan'),ul=el('ul'),day=d=>d.split('-').reverse().join('/');x.open=open;
+  const thu=r=>r.tra?' · '+[r.tien?money(r.tien):'',r.usd?r.usd+' USD':''].filter(Boolean).join(' + '):'';
+  for(const r of w.ds){const li=el('li');li.append(el('b',r.ten),el('span',s.tuanRow(r)+thu(r)));ul.append(li)}
+  const text=[s.tuan+' ('+day(w.tu)+' - '+day(w.den)+')',...w.ds.map(r=>r.ten+': '+s.tuanRow(r)+thu(r)),s.tuanTrial(w.thu),'',s.tuanSrc+':',...w.nguon.map(r=>(r.ten||s.none)+': '+s.tuanSrcRow(r)),'',s.tuanFrom(w.demTu&&day(w.demTu))].join('\n');
+  x.append(el('summary',s.tuan),ul,el('p',s.tuanFrom(w.demTu&&day(w.demTu)),'meta'),btn(s.tuanCopy,'ghost',async()=>{try{await navigator.clipboard.writeText(text);say(s.tuanCopied)}catch{say(T.copyFail,true)}}));
+  return x;
 }
 function leadRow(a){
   const s=T.sale,li=el('li'),b=btn(null,'who',()=>leadOpen(a)),t=el('span');

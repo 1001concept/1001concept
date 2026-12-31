@@ -8,7 +8,7 @@ import { give, onTrial, spend } from '@/lib/qua';
 import { cleanId, listAsks, reply } from '@/lib/cau-hoi';
 import { cleanId as cleanIdeaId, dropImages, listIdeas } from '@/lib/gop-y';
 import { newest } from '@/lib/key-download';
-import { cleanLead, funnel, leads, mark } from '@/lib/phieu';
+import { cleanLead, funnel, leads, mark, week } from '@/lib/phieu';
 import { BAN } from '@/app/quan-ly-key/ban';
 import { cleanSub, publicKey, push, subscribe, unsubscribe } from '@/lib/key-push';
 
@@ -27,7 +27,7 @@ const asks = async () => listAsks(await readAll('cau-hoi'), await readAll(), (aw
 
 const sale = async () => {
   const [may, nguoi, don, cham] = [await readAll(), await readAll('nguoi'), await readAll('don'), await readAll('cham')];
-  return { leads: leads(may, nguoi, don, cham), pheu: funnel(may, nguoi, don) };
+  return { leads: leads(may, nguoi, don, cham), pheu: { ...funnel(may, nguoi, don), tuan: week(may, nguoi, don, await readAll('xem')) } };
 };
 
 const ACTIONS = {
@@ -59,7 +59,7 @@ export async function POST(req) {
   }
   if (!signedIn(req)) return json(401, { error: 'login' });
   if (b.action === 'logout') return json(200, { ok: true }, { 'Set-Cookie': sessionCookie(req, true) });
-  if (b.action === 'backup') return json(200, { at: new Date().toISOString(), may: await readAll(), nguoi: await readAll('nguoi'), don: await readAll('don'), nganHang: await readAll('ngan-hang'), cauHoi: await readAll('cau-hoi'), bxh: await readAll('bxh'), uuDai: await readAll('uu-dai'), gopY: await readAll('gop-y'), cham: await readAll('cham') });
+  if (b.action === 'backup') return json(200, { at: new Date().toISOString(), may: await readAll(), nguoi: await readAll('nguoi'), don: await readAll('don'), nganHang: await readAll('ngan-hang'), cauHoi: await readAll('cau-hoi'), bxh: await readAll('bxh'), uuDai: await readAll('uu-dai'), gopY: await readAll('gop-y'), cham: await readAll('cham'), xem: await readAll('xem') });
   if (b.action === 'list') { const bank = await readAll('ngan-hang'); return json(200, { ban: BAN, list: list(await readAll()), people: people(await readAll('nguoi')), orders: orders(await readAll('don')), bank, banks: BANKS, ppFee: PP_FEE, prices: Object.keys({ ...PAID, ...PRO }).map((id) => [id, FREE[id] || PLUGINS[id] || id, usdOf(bank.paypal, id)]), asks: await asks(), ideas: listIdeas(await readAll('gop-y')), ...(await sale()) }); }
 
   // Bảng xếp hạng Xây tháp: xem tháng này và tháng trước, loại máy có điểm không thật

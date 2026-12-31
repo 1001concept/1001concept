@@ -10,6 +10,7 @@ import { Dock } from './Dock';
 import { Gia } from './Gia';
 import { Buy } from './Mua';
 import { Phim } from './Phim';
+import { Xem } from './Xem';
 import { PLUGINS } from './plugins';
 import { pluginMeta } from '@/lib/seo-plugin';
 import { TEXT, pickLang } from './text';
@@ -57,6 +58,7 @@ export default async function Page({ searchParams }) {
 
   return (
     <main className={s.page}>
+      <Xem id="air" />
       <section className={s.store}>
         <div className={s.top}>
           <a href={`/${lang}`} className={s.logo}>

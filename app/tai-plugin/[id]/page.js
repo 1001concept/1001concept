@@ -5,6 +5,7 @@ import { site } from '@/content/site';
 import { money, priceNow, usdOf } from '@/lib/don-hang';
 import { readAll } from '@/lib/key-server';
 import { Buy } from '../Mua';
+import { Xem } from '../Xem';
 import { Download } from '../TaiPlugin';
 import { PLUGINS } from '../plugins';
 import { pluginMeta } from '@/lib/seo-plugin';
@@ -44,6 +45,7 @@ export default async function Page({ params, searchParams }) {
 
   return (
     <main className={`${s.page} ${d.page}`} id={o.anchor}>
+      <Xem id={id} />
       <header className={d.head}>
         <div className={d.top}>
           <a href={`/${lang}`} className={d.logo}>

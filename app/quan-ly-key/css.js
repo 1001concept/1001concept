@@ -194,6 +194,9 @@ a.ghost{border:1px solid var(--edge)}
 #pheu li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
 #pheu li b{overflow-wrap:anywhere}
 #pheu li span{color:var(--mute);text-align:right}
+#pheu .tuan li{display:block}
+#pheu .tuan li b,#pheu .tuan li span{display:block;text-align:left}
+#pheu .tuan .meta{margin-bottom:12px}
 a.cta{color:var(--paper)}
 
 /* đổi ngôn ngữ */
