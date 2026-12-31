@@ -18,12 +18,14 @@ export async function generateMetadata({ params }) {
   const p = getOutsource(slug);
   if (!p || !p[lang]) return {};
   const t = p[lang];
-  return pageMeta({
+  const meta = pageMeta({
     lang,
     path: `/services/rendering/${slug}`,
     title: `${outsourceTitle(p, lang)} · Outsource Design`,
     description: t.text?.[0] || `${outsourceCategories[p.category]?.[lang] || ''} · Outsource Design`,
   });
+  // Trang chỉ có ảnh, gần như không có chữ: khách vẫn xem được, nhưng không đưa lên Google để khỏi làm loãng các trang chính.
+  return { ...meta, robots: { index: false, follow: true } };
 }
 
 // Ảnh ngang chiếm cả hàng, ảnh dọc đứng hai cái một hàng. Để không hàng nào bị trống một bên,

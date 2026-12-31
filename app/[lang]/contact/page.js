@@ -3,11 +3,11 @@ import { PageHero } from '@/components/ui';
 import { site } from '@/content/site';
 import { getDict } from '@/lib/dict';
 import { pageMeta } from '@/lib/seo';
+import { trangMeta } from '@/lib/seo-trang';
 
 export async function generateMetadata({ params }) {
   const { lang } = await params;
-  const t = getDict(lang).contact;
-  return pageMeta({ lang, path: '/contact', title: t.kicker, description: t.lead });
+  return pageMeta({ lang, path: '/contact', ...trangMeta('contact', lang) });
 }
 
 export default async function ContactPage({ params }) {

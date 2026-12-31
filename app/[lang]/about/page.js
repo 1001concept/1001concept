@@ -1,11 +1,11 @@
 import { CtaBand, Img, PageHero } from '@/components/ui';
 import { getDict } from '@/lib/dict';
 import { pageMeta } from '@/lib/seo';
+import { trangMeta } from '@/lib/seo-trang';
 
 export async function generateMetadata({ params }) {
   const { lang } = await params;
-  const t = getDict(lang).about;
-  return pageMeta({ lang, path: '/about', title: t.kicker, description: t.lead });
+  return pageMeta({ lang, path: '/about', ...trangMeta('about', lang) });
 }
 
 // Một khối nội dung: tiêu đề bên trái, câu dẫn lớn và các đoạn văn bên phải.

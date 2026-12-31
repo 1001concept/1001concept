@@ -1,11 +1,11 @@
 import { ArrowLink, CtaBand, Img, PageHero } from '@/components/ui';
 import { getDict } from '@/lib/dict';
 import { pageMeta } from '@/lib/seo';
+import { trangMeta } from '@/lib/seo-trang';
 
 export async function generateMetadata({ params }) {
   const { lang } = await params;
-  const t = getDict(lang).services;
-  return pageMeta({ lang, path: '/services', title: t.kicker, description: t.lead });
+  return pageMeta({ lang, path: '/services', ...trangMeta('services', lang) });
 }
 
 export default async function ServicesPage({ params }) {

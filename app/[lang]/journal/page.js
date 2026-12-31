@@ -2,11 +2,11 @@ import { CtaBand, PageHero, PostCard } from '@/components/ui';
 import { getDict } from '@/lib/dict';
 import { formatDate, getPosts } from '@/lib/journal';
 import { pageMeta } from '@/lib/seo';
+import { trangMeta } from '@/lib/seo-trang';
 
 export async function generateMetadata({ params }) {
   const { lang } = await params;
-  const t = getDict(lang).journal;
-  return pageMeta({ lang, path: '/journal', title: t.kicker, description: t.lead });
+  return pageMeta({ lang, path: '/journal', ...trangMeta('journal', lang) });
 }
 
 export default async function JournalPage({ params }) {

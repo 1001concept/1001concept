@@ -1,11 +1,11 @@
 import { CtaBand, PageHero } from '@/components/ui';
 import { getDict } from '@/lib/dict';
 import { pageMeta } from '@/lib/seo';
+import { trangMeta } from '@/lib/seo-trang';
 
 export async function generateMetadata({ params }) {
   const { lang } = await params;
-  const t = getDict(lang).process;
-  return pageMeta({ lang, path: '/process', title: t.kicker, description: t.lead });
+  return pageMeta({ lang, path: '/process', ...trangMeta('process', lang) });
 }
 
 // Một quy trình: tiêu đề + danh sách các bước. Bước nào không có `time` thì ẩn dòng thời gian.

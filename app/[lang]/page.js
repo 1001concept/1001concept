@@ -7,11 +7,12 @@ import { site } from '@/content/site';
 import { getDict } from '@/lib/dict';
 import { formatDate, getPosts } from '@/lib/journal';
 import { pageMeta } from '@/lib/seo';
+import { trangMeta } from '@/lib/seo-trang';
 
 export async function generateMetadata({ params }) {
   const { lang } = await params;
-  const dict = getDict(lang);
-  return { ...pageMeta({ lang, description: dict.meta.description }), title: { absolute: dict.meta.title } };
+  const m = trangMeta('home', lang);
+  return { ...pageMeta({ lang, ...m }), title: { absolute: `${m.title} — ${site.name}` } };
 }
 
 

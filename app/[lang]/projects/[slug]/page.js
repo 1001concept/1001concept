@@ -8,6 +8,7 @@ import { getProject, projects } from '@/content/projects';
 import { locales, site } from '@/content/site';
 import { getDict } from '@/lib/dict';
 import { pageMeta } from '@/lib/seo';
+import { breadcrumb, projectMeta } from '@/lib/seo-trang';
 
 export const dynamicParams = false;
 
@@ -20,8 +21,7 @@ export async function generateMetadata({ params }) {
   const { lang, slug } = await params;
   const project = getProject(slug);
   if (!project || !project[lang]) return {};
-  const t = project[lang];
-  return pageMeta({ lang, path: `/projects/${slug}`, title: t.title, description: t.tagline || t.intro?.[0] });
+  return pageMeta({ lang, path: `/projects/${slug}`, image: project.hero || project.cover, ...projectMeta(project, lang) });
 }
 
 // Ba kiểu bố cục chương, tự luân phiên theo thứ tự chương.
@@ -67,6 +67,11 @@ export default async function ProjectPage({ params }) {
   const prev = projects.length > 2 ? projects[(index - 1 + projects.length) % projects.length] : null;
   const next = projects.length > 1 ? projects[(index + 1) % projects.length] : null;
   const related = projects.filter((p) => p !== project).slice(0, 3);
+  const { title: seoTitle } = projectMeta(project, lang);
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    ...breadcrumb(site.url, lang, [[dict.nav.projects, '/projects'], [t.title, `/projects/${slug}`]]),
+  };
   const slideLabels = { prev: l.prevImage, next: l.nextImage };
 
   const facts = [
@@ -79,6 +84,7 @@ export default async function ProjectPage({ params }) {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       {project.layout === 'editorial' ? <ProjectEditorial project={project} lang={lang} l={l} /> : null}
 
       {project.layout !== 'editorial' && (
@@ -96,7 +102,7 @@ export default async function ProjectPage({ params }) {
           ))}
         </div>
         <div className="pj-intro__media">
-          <Img name={project.cover} alt={t.title} priority sizes="(min-width: 900px) 55vw, 100vw" />
+          <Img name={project.cover} alt={seoTitle} priority sizes="(min-width: 900px) 55vw, 100vw" />
         </div>
       </section>
 

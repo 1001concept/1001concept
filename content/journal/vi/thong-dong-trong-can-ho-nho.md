@@ -1,5 +1,6 @@
 ---
 title: "Thong dong trong căn hộ nhỏ: năm nguyên tắc để không gian thanh lịch và liền mạch"
+seoTitle: 5 nguyên tắc thiết kế nội thất căn hộ nhỏ
 excerpt: Sự thong dong của một căn hộ không đến từ diện tích. Nó đến từ những điều được chọn lọc, và những điều được lược bỏ.
 date: 2026-12-11
 cover: mori-apartment-k19

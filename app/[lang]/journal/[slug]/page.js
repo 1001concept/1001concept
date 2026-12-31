@@ -1,9 +1,11 @@
 import { notFound } from 'next/navigation';
 import { ArrowLink, CtaBand, Img, PostCard } from '@/components/ui';
-import { locales } from '@/content/site';
+import { locales, site } from '@/content/site';
 import { getDict } from '@/lib/dict';
 import { formatDate, getPost, getPosts } from '@/lib/journal';
+import { imageSrc } from '@/content/images';
 import { pageMeta } from '@/lib/seo';
+import { breadcrumb } from '@/lib/seo-trang';
 
 export const dynamicParams = false;
 
@@ -15,7 +17,7 @@ export async function generateMetadata({ params }) {
   const { lang, slug } = await params;
   const post = getPost(lang, slug);
   if (!post) return {};
-  return pageMeta({ lang, path: `/journal/${slug}`, title: post.title, description: post.excerpt });
+  return pageMeta({ lang, path: `/journal/${slug}`, title: post.seoTitle || post.title, description: post.excerpt, image: post.cover, type: 'article' });
 }
 
 export default async function ArticlePage({ params }) {
@@ -25,12 +27,31 @@ export default async function ArticlePage({ params }) {
 
   const dict = getDict(lang);
   const t = dict.journal;
+  const url = `${site.url}/${lang}/journal/${slug}`;
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BlogPosting',
+        headline: post.title,
+        description: post.excerpt,
+        image: `${site.url}${imageSrc(post.cover, 1200)}`,
+        datePublished: post.date,
+        inLanguage: lang,
+        mainEntityOfPage: url,
+        author: { '@id': `${site.url}/#organization` },
+        publisher: { '@id': `${site.url}/#organization` },
+      },
+      breadcrumb(site.url, lang, [[dict.nav.journal, '/journal'], [post.title, `/journal/${slug}`]]),
+    ],
+  };
   const others = getPosts(lang)
     .filter((p) => p.slug !== slug)
     .slice(0, 3);
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <article>
         <header className="wrap article__head">
           <p className="kicker">{t.kicker}</p>

@@ -5,11 +5,11 @@ import { categories, projects } from '@/content/projects';
 import { site } from '@/content/site';
 import { getDict } from '@/lib/dict';
 import { pageMeta } from '@/lib/seo';
+import { trangMeta } from '@/lib/seo-trang';
 
 export async function generateMetadata({ params }) {
   const { lang } = await params;
-  const t = getDict(lang).projects;
-  return pageMeta({ lang, path: '/projects', title: t.kicker, description: t.lead });
+  return pageMeta({ lang, path: '/projects', ...trangMeta('projects', lang) });
 }
 
 export default async function ProjectsPage({ params }) {

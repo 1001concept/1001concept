@@ -6,11 +6,11 @@ import { outsourceCategories, outsourceProjects, outsourceTabs } from '@/content
 import { site } from '@/content/site';
 import { getDict } from '@/lib/dict';
 import { pageMeta } from '@/lib/seo';
+import { trangMeta } from '@/lib/seo-trang';
 
 export async function generateMetadata({ params }) {
   const { lang } = await params;
-  const t = getDict(lang).rendering;
-  return pageMeta({ lang, path: '/services/rendering', title: t.title, description: t.lead });
+  return pageMeta({ lang, path: '/services/rendering', ...trangMeta('rendering', lang) });
 }
 
 // Dịch vụ B2B: Outsource Design cho doanh nghiệp cùng ngành.
