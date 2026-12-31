@@ -1,15 +1,16 @@
 import '../fonts.css';
 import '../globals.css';
 import FontPreload from '@/components/FontPreload';
+import { site } from '@/content/site';
 
 
 export const viewport = { themeColor: '#f6f2ec', colorScheme: 'light' };
 
-// Trang nội bộ: không nằm trong menu, sitemap hay kết quả tìm kiếm
+// Trang bán plugin: cho Google tìm thấy từ 31/12/2026; tiêu đề, mô tả từng trang ở lib/seo-plugin.js
 export const metadata = {
   title: 'Tải 1001 AI Render',
   description: 'Plugin render AI cho SketchUp của 1001Concept.',
-  robots: { index: false, follow: false },
+  metadataBase: new URL(site.url),
   referrer: 'no-referrer',
   icons: { icon: '/icon.svg' },
 };

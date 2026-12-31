@@ -11,6 +11,7 @@ import { Gia } from './Gia';
 import { Buy } from './Mua';
 import { Phim } from './Phim';
 import { PLUGINS } from './plugins';
+import { pluginMeta } from '@/lib/seo-plugin';
 import { TEXT, pickLang } from './text';
 import s from './tai.module.css';
 
@@ -27,7 +28,7 @@ const Say = ({ x: [name, text], pro }) => (
 
 export async function generateMetadata({ searchParams }) {
   const lang = pickLang((await searchParams)?.lang);
-  return { title: TEXT[lang].title };
+  return pluginMeta(lang);
 }
 
 export default async function Page({ searchParams }) {

@@ -7,6 +7,7 @@ import { readAll } from '@/lib/key-server';
 import { Buy } from '../Mua';
 import { Download } from '../TaiPlugin';
 import { PLUGINS } from '../plugins';
+import { pluginMeta } from '@/lib/seo-plugin';
 import { TEXT, pickLang } from '../text';
 import s from '../tai.module.css';
 import d from '../detail.module.css';
@@ -19,7 +20,7 @@ const OWN = { door: '1001 Door', moulding: '1001 Moulding', led: '1001SMARTLED',
 export async function generateMetadata({ params, searchParams }) {
   const { id } = await params;
   const lang = pickLang((await searchParams)?.lang);
-  return { title: OWN[id] ? (lang === 'en' ? `Download ${OWN[id]}` : `Tải ${OWN[id]}`) : TEXT[lang].title };
+  return Object.hasOwn(OWN, id) ? pluginMeta(lang, id) : { title: TEXT[lang].title };
 }
 
 export default async function Page({ params, searchParams }) {
