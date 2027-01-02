@@ -207,9 +207,9 @@ async function load(quiet){
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('#app').hidden)load(true)});
 
 // Mỗi plugin một mục riêng: máy xin key Door có mã bắt đầu bằng 'door:', người tải Door có mục 'door'
-const PLUGS=[['sale','Nhắn ai hôm nay'],['air','1001 AI Render'],['pro','Đơn Pro 1001 AI Render'],['hoi','Khách hỏi trợ lý'],['gopy','Góp ý và báo lỗi'],['door','1001 Door'],['moulding','1001 Moulding'],['led','1001SMARTLED'],['ceiling','1001 SmartCeiling'],['uvmap','1001 UV Map'],['tile','1001 SmartTile'],['cad','1001CAD2SU']];
+const PLUGS=[['sale','Nhắn ai hôm nay'],['air','1001 AI Render'],['pro','Đơn Pro 1001 AI Render'],['hoi','Khách hỏi trợ lý'],['gopy','Góp ý và báo lỗi'],['door','1001 Door'],['moulding','1001 Moulding'],['led','1001SMARTLED'],['ceiling','1001 SmartCeiling'],['uvmap','1001 UV Map'],['smax','1001 SMAX2SU'],['tile','1001 SmartTile'],['cad','1001CAD2SU']];
 const FREE=['door','moulding','cad','tile']; // miễn phí: chỉ có danh sách người tải, không có key
-const PAID=['led','ceiling','uvmap','pro']; // bán trả một lần: có đơn mua và danh sách người tải, không có key
+const PAID=['led','ceiling','uvmap','smax','pro']; // bán trả một lần: có đơn mua và danh sách người tải, không có key
 const sell=()=>PAID.includes(plug);
 const hoi=()=>plug==='hoi'; // câu khách hỏi mà trợ lý trong plugin chưa trả lời được
 const gop=()=>plug==='gopy'; // góp ý gửi từ trang /gop-y

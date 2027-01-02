@@ -15,8 +15,8 @@ import d from '../detail.module.css';
 
 export const dynamic = 'force-dynamic';
 
-// Trang riêng của từng plugin (door, moulding, led, ceiling, uvmap, tile, cad): ảnh, giá, nút nhắn Zalo, điểm nổi bật, bước cài, nút tải
-const OWN = { door: '1001 Door', moulding: '1001 Moulding', led: '1001SMARTLED', ceiling: '1001 SmartCeiling', uvmap: '1001 UV Map', tile: '1001 SmartTile', cad: '1001CAD2SU' };
+// Trang riêng của từng plugin (door, moulding, led, ceiling, uvmap, smax, tile, cad): ảnh, giá, nút nhắn Zalo, điểm nổi bật, bước cài, nút tải
+const OWN = { door: '1001 Door', moulding: '1001 Moulding', led: '1001SMARTLED', ceiling: '1001 SmartCeiling', uvmap: '1001 UV Map', smax: '1001 SMAX2SU', tile: '1001 SmartTile', cad: '1001CAD2SU' };
 
 export async function generateMetadata({ params, searchParams }) {
   const { id } = await params;

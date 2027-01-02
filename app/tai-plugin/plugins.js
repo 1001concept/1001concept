@@ -31,6 +31,28 @@ export const PLUGINS = [
     download: '#tai-bo-cai',
   },
   {
+    code: 'M2S',
+    name: '1001 SMAX2SU',
+    img: '/images/plugin/smax2su-the.webp',
+    sale: true,
+    vi: {
+      text: 'Kéo thẳng file .max hoặc .zip vào SketchUp, không cần 3ds Max. Giữ màu, ảnh vật liệu, tự giảm lưới.',
+      alt: 'Sofa dạng lưới từ file .max bên trái và sofa đủ màu trong SketchUp bên phải',
+      plan: ['Cho 1 máy', ''],
+      buy: 'Mua và tải',
+    },
+    en: {
+      text: 'Drop a .max or .zip file straight into SketchUp, no 3ds Max. Keeps colors and textures, lightens the mesh.',
+      alt: 'Wireframe sofa from a .max file on the left and the finished sofa in SketchUp on the right',
+      plan: ['1 computer', ''],
+      buy: 'Buy and download',
+    },
+    id: 'smax',
+    fresh: true,
+    detail: '/tai-plugin/smax',
+    download: '/tai-plugin/smax#tai-max',
+  },
+  {
     code: 'UVM',
     name: '1001 UV Map',
     img: '/images/plugin/uvmap-the.webp',
